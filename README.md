@@ -4,13 +4,13 @@ MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapın�
 
 ## 🔗 Siteyi görüntüle
 
-**[▶ Siteyi aç — https://burcu-bot.github.io/mayt_web/](https://burcu-bot.github.io/mayt_web/)**
+**[▶ Siteyi aç — https://hakanaydemir20.github.io/mayt-web/](https://hakanaydemir20.github.io/mayt-web/)**
 
-- [Ana sayfa](https://burcu-bot.github.io/mayt_web/)
-- [Kapını Tasarla (2B/3B stüdyo)](https://burcu-bot.github.io/mayt_web/kapini-tasarla.html)
-- [İç kapı imalatı](https://burcu-bot.github.io/mayt_web/ic-kapi-imalati.html)
-- [Blog](https://burcu-bot.github.io/mayt_web/blog/)
-- [Sık sorulan sorular](https://burcu-bot.github.io/mayt_web/sss.html)
+- [Ana sayfa](https://hakanaydemir20.github.io/mayt-web/)
+- [Kapını Tasarla (2B/3B stüdyo)](https://hakanaydemir20.github.io/mayt-web/kapini-tasarla.html)
+- [İç kapı imalatı](https://hakanaydemir20.github.io/mayt-web/ic-kapi-imalati.html)
+- [Blog](https://hakanaydemir20.github.io/mayt-web/blog/)
+- [Sık sorulan sorular](https://hakanaydemir20.github.io/mayt-web/sss.html)
 
 ## Klasörler
 
