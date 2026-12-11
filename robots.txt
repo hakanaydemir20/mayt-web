@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /yedek-2026-12-11-onceki-surum/
 
 Sitemap: https://www.mayt.com.tr/sitemap.xml

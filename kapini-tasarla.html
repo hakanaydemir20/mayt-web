@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapını Tasarla: 3B İç Kapı Tasarım Aracı | MAYT</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Kapınızı 2B veya 3B önizlemede tasarlayın. Renk, RAL kodu, desen, kulp ve kasa seçin ya da kendi deseninizi çizin.">
+<link rel="canonical" href="https://www.mayt.com.tr/kapini-tasarla.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="MAYT">
+<meta property="og:title" content="Kapını Tasarla | MAYT">
+<meta property="og:description" content="Renk, desen, kulp ve kasa seçip kapınızı 2B ve 3B olarak önizleyin.">
+<meta property="og:url" content="https://www.mayt.com.tr/kapini-tasarla.html">
+<meta property="og:image" content="https://www.mayt.com.tr/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Zilla+Slab:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f6eee3;--muted:#c9bcb0;--rule:#504640;--accent:#e3a987}
+*{box-sizing:border-box}body{margin:0;background:#211c19;color:var(--ink);font:16px "Hanken Grotesk",sans-serif}a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffcbab;outline-offset:3px}
+.site-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px clamp(16px,5vw,72px);border-bottom:1px solid var(--rule)}.brand{font:600 1.9rem "Zilla Slab",serif;letter-spacing:.12em;text-decoration:none}.site-head nav{display:flex;gap:18px;flex-wrap:wrap}.site-head nav a{color:var(--muted)}
+main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h1,h2{font-family:"Zilla Slab",serif;font-weight:500}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1;margin:0 0 12px}.intro{color:var(--muted);margin:0 0 28px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:20px;align-items:start}.preview,.config{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#29221e}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px}.toolbar span{color:var(--muted)}.model-note{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.83rem}button,select,input{border:1px solid #77675b;border-radius:5px;background:#352c26;color:var(--ink);min-height:42px;padding:7px 11px}button[aria-pressed=true]{background:#ebbea4;color:#241a16;border-color:#ebbea4}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}.controls[hidden]{display:none}
+#stage{height:clamp(290px,45vw,535px);position:relative;display:grid;place-items:center;overflow:hidden;perspective:1050px;background:radial-gradient(ellipse at 42% 22%,#eee1ce,#b59e85);--door:#eee8dc;--frame:#4d4035;--metal:#3b3935}
+#stage[data-view="2d"] :is(.wall,.floor){display:none}
+.room{position:relative;width:auto;max-width:70%;height:86%;aspect-ratio:1/2;transform-style:preserve-3d;transform-origin:center 55%;transition:transform .5s ease}.wall{position:absolute;inset:-8% -42%;transform:translateZ(-15px);background:linear-gradient(110deg,#d3c2aa,#e4d3b9 55%,#baa286);clip-path:polygon(0 0,100% 0,100% 100%,69% 100%,69% 9%,31% 9%,31% 100%,0 100%)}.floor{position:absolute;left:-72%;right:-72%;bottom:-1%;height:90%;background:repeating-linear-gradient(90deg,#8e6e52 0 12%,#a68465 12% 24%);transform-origin:center bottom;transform:rotateX(90deg);opacity:.62}
+.opening,.leaf{position:absolute;inset:0}.opening{background:linear-gradient(140deg,#2a201c,#675744 62%,#b19a79);border:var(--frame-width,9px) solid var(--frame);box-shadow:0 15px 33px #38251650;transform:translateZ(1px)}.leaf{inset:var(--frame-width,9px);background:linear-gradient(115deg,#ffffff33,transparent 44%,#0002),var(--door);box-shadow:inset 0 0 0 1px #3d302a65;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(4px);transition:transform .6s ease,background-color .2s}.leaf::after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;background:var(--door);filter:brightness(.7);transform-origin:right center;transform:rotateY(-90deg)}
+#stage[data-view="3d"]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#3a312b}#stage[data-view="3d"][data-drag]{cursor:grabbing}#stage[data-view="3d"][data-drag="pan"]{cursor:move}
+#stage[data-view="3d"] .room{visibility:hidden}
+#real-stage{position:absolute;inset:0;display:none}
+#stage[data-view="3d"] #real-stage{display:block}
+#real-stage canvas{display:block;width:100%;height:100%}
+#stage[data-view="3d"] .webgl-message{display:grid;place-items:center;padding:24px;text-align:center;color:#29221e}
+.pattern{position:absolute;inset:8% 12%;pointer-events:none}#stage[data-pattern="atlas"] .pattern{background:linear-gradient(145deg,transparent 29%,#291c244b 29.3% 29.8%,#fff4 30% 30.4%,transparent 31% 53%,#291c2455 53.3% 53.8%,#fff4 54% 54.4%,transparent 55%)}#stage[data-pattern="panel"] .pattern{border:2px solid #30231250;box-shadow:inset 0 0 0 2px #fff3}#stage[data-pattern="panel"] .pattern::after{content:"";position:absolute;top:52%;left:0;right:0;border-top:2px solid #30231250}#stage[data-pattern="line"] .pattern{background:repeating-linear-gradient(90deg,transparent 0 11%,#31251554 11.2% 12%,#fff3 12.2% 13%,transparent 13.2% 20%)}#stage[data-finish="walnut"] .leaf{background:repeating-linear-gradient(94deg,#40241b14 0 3px,#cfad791a 3px 8px,transparent 8px 15px),linear-gradient(118deg,#fff2,#0002),var(--door)}
+.hardware{position:absolute;right:7%;top:52%;width:36px;height:16px;transform:translateZ(5px);background:linear-gradient(#fff5,transparent),var(--metal);border-radius:3px;box-shadow:1px 2px 3px #0006}.hardware::after{content:"";position:absolute;right:0;top:-5px;width:11px;height:26px;border-radius:3px;background:var(--metal)}#stage[data-handle="round"] .hardware{width:18px;height:18px;border-radius:50%}#stage[data-handle="round"] .hardware::after{display:none}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware{width:9px;height:66px;border-radius:4px}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware::after{display:none}
+.config{padding:20px}.config h2{font-size:1.55rem;margin:0 0 12px}.config fieldset{border:0;padding:0;margin:0 0 18px;min-inline-size:0}.config legend,.config label{font-weight:700}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{width:44px;height:44px;min-height:0;padding:0;background:var(--chip);border:2px solid #89796c}.swatches button[aria-pressed=true]{background:var(--chip);outline:2px solid #eeb69c;outline-offset:2px}.color-note{display:block;color:var(--muted);margin:7px 0;font-size:.88rem}.color-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-extra label{display:grid;gap:4px;min-width:0}.color-extra input,#finish,.config select{width:100%}.color-extra input[type=color]{padding:4px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices label{display:grid;gap:4px;min-width:0}.quote{display:block;margin-top:16px;padding:12px 16px;border-radius:5px;background:#ebbea4;color:#2b1d17;text-decoration:none;font-weight:700;text-align:center}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.config{padding:16px}}
+@media(prefers-reduced-motion:reduce){.leaf,.room{transition:none}}
+#pattern-editor{width:min(1180px,calc(100vw - 16px));height:min(94dvh,1040px);max-width:none;max-height:none;background:#211c19;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:0;overflow:hidden}
+#pattern-editor[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+#pattern-editor::backdrop{background:#130e0bd9}
+.sk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule)}.sk-head h2{margin:0;font-size:1.3rem}
+.sk-tools{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px;background:#2b241f;border-bottom:1px solid var(--rule)}
+.sk-sep{width:1px;align-self:stretch;margin:2px 6px;background:var(--rule)}
+.sk-tools button{position:relative;display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-color:transparent;background:transparent;color:var(--ink)}
+.sk-tools button:hover:not(:disabled){background:#3d332c;border-color:#5e5148}.sk-tools button[aria-pressed=true]{background:#ebbea4;color:#241a16;border-color:#ebbea4}.sk-tools button:disabled{opacity:.35;cursor:default}
+.sk-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sk-tools button[data-tip]:hover::after,.sk-tools button[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:5px 8px;border-radius:4px;background:#f6eee3;color:#211c19;font-size:.8rem;font-weight:600;box-shadow:0 3px 10px #0007;pointer-events:none}
+.sk-tools button[data-tip]:first-child:hover::after{left:0;transform:none}
+#sk-board{display:block;width:100%;height:100%;min-height:0;background:#1a1613;touch-action:none;outline:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#sk-board[data-tool=select]{cursor:default}
+#sk-board .door{fill:#dcc8ad}#sk-board .safe{fill:none;stroke:#8a6c52;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;stroke-width:1.2}
+#sk-board .axis{fill:none;stroke:#5b7fa8;stroke-dasharray:14 5 3 5;vector-effect:non-scaling-stroke;stroke-width:1}
+#sk-board .g1{stroke:#b89f84;stroke-width:.5}#sk-board .g2{stroke:#a88d71;stroke-width:1.2}
+#sk-board [data-ents] path{fill:none;stroke:#2a1d14;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}#sk-board [data-ents] path.sel{stroke:#1f7ae0;stroke-width:3}
+#sk-board [data-pts] rect,#sk-board [data-pts] circle{fill:#2a1d14}
+#sk-board [data-prev] path{fill:none;stroke:#d9480f;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}#sk-board [data-prev] path.ghost{stroke-dasharray:5 4;stroke-width:1.2}#sk-board [data-prev] path.bad{stroke:#c00}#sk-board [data-prev] .sp{fill:#d9480f}
+#sk-board .guide{fill:none;stroke:#1f7ae0;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;stroke-width:1}#sk-board .snap{fill:#ffb703;stroke:#5a3b00;vector-effect:non-scaling-stroke;stroke-width:1}
+#sk-board text{fill:#1f3c64;font-family:"Hanken Grotesk",sans-serif;font-weight:700;paint-order:stroke;stroke:#f6eee3;stroke-width:3px;vector-effect:non-scaling-stroke}#sk-board text.hv{fill:#1f7ae0}
+.sk-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:#2b241f;border-top:1px solid var(--rule);font-size:.86rem}
+#sk-hint{flex:1 1 260px;margin:0;color:var(--muted)}#sk-hint.warn{color:#ffb38a;font-weight:600}#sk-coord{font-variant-numeric:tabular-nums;color:var(--muted);min-width:170px}
+#sk-value{width:150px;min-height:34px;padding:4px 8px}
+.editor-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--rule)}.editor-actions .note{margin:0 auto 0 0;color:var(--muted);font-size:.82rem;align-self:center;max-width:520px}
+@media(max-width:640px){#pattern-editor{width:100vw;height:100dvh;border-radius:0}.sk-tools button{width:38px;height:38px}#sk-coord{display:none}.editor-actions .note{display:none}}
+#custom-pattern path{vector-effect:non-scaling-stroke}
+#custom-pattern{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:absolute;inset:0;width:100%;height:100%;stroke:#24180ec0;filter:drop-shadow(0 1px 0 #fff5)}
+#custom-pattern[hidden]{display:none}.edit-pattern{margin-top:12px}
+#stage.gl-ok #real-stage{display:block}#stage.gl-ok .room{visibility:hidden}
+.dims{display:none;position:absolute;left:50%;top:50%;--ppm:var(--px-per-m,200px);width:calc(.9px*var(--px-per-m,200));height:calc(2.1px*var(--px-per-m,200));transform:translate(-50%,calc(-50% + .102px*var(--px-per-m,200)));pointer-events:none;font:600 12px "Hanken Grotesk",sans-serif;color:#3b2f27}
+#stage.gl-ok[data-view="2d"] .dims{display:block}
+.dims span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.dims .dim-w{left:0;right:0;top:-34px;height:14px;border:solid #5b4a3dcc;border-width:0 1px;background:linear-gradient(#5b4a3dcc,#5b4a3dcc) center/100% 1px no-repeat}
+.dims .dim-w::after,.dims .dim-h::after{content:"";position:absolute;inset:0;z-index:-1}
+.dims .dim-w{text-shadow:0 0 4px #efe6d8,0 0 4px #efe6d8}
+.dims .dim-h{top:0;bottom:0;right:calc(-.2px*var(--px-per-m,200) - 14px);width:14px;border:solid #5b4a3dcc;border-width:1px 0;background:linear-gradient(90deg,#5b4a3dcc,#5b4a3dcc) center/1px 100% no-repeat;text-shadow:0 0 4px #efe6d8,0 0 4px #efe6d8}
+.dims .dim-h{writing-mode:vertical-rl;transform:rotate(180deg)}
+.sk-close{width:40px;height:40px;min-height:0;padding:0;font-size:1.6rem;line-height:1;border-color:transparent;background:transparent}
+#editor-apply.primary:not(:disabled){background:#ebbea4;color:#241a16;border-color:#ebbea4;font-weight:700}
+@media(max-width:640px){
+#pattern-editor{border:0}
+.sk-head{padding:6px 8px 6px 14px}.sk-head h2{font-size:1.1rem}
+.sk-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:5px 6px;gap:2px;scroll-snap-type:x proximity}
+.sk-tools::-webkit-scrollbar{display:none}
+.sk-tools{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.sk-tools button{flex:0 0 auto;width:44px;height:44px;scroll-snap-align:start}
+.sk-tools button[data-tip]::after,.sk-tools button[data-tip]::before{display:none!important}
+.sk-sep{flex:0 0 1px;margin:4px 3px}
+.sk-status{flex-wrap:nowrap;gap:8px;padding:6px 10px;font-size:.8rem}
+#sk-hint{flex:1 1 auto;min-width:0;line-height:1.25}
+#sk-value{flex:0 0 112px;width:112px;min-height:38px;padding:5px 8px;font-size:16px}
+.editor-actions{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+.editor-actions button{flex:1 1 0;min-height:46px}
+}
+.wall-pick{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}.wall-pick select{min-height:42px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pattern-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 2px}
+.pattern-cards button{display:grid;justify-items:center;gap:5px;min-height:0;padding:8px 4px 7px;background:#30282300;border:2px solid #5e5148;border-radius:7px;color:var(--muted);font-size:.76rem;line-height:1.15;text-align:center}
+.pattern-cards button:hover:not(:disabled){border-color:#9a8676;color:var(--ink)}
+.pattern-cards button[aria-pressed=true]{border-color:#ebbea4;color:var(--ink);background:#3a2f28;outline:0}
+.pattern-cards button:disabled{opacity:.4;cursor:default}
+.pattern-cards svg{width:34px;height:68px;border-radius:2px;box-shadow:0 2px 5px #0006}
+.pattern-cards svg .leafbg{fill:var(--door,#eee8dc)}
+.pattern-cards svg .g{fill:none;stroke:#00000073;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.pattern-cards svg .h{fill:none;stroke:#ffffff59;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:translate(2px,3px)}
+.handle-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.handle-cards svg{width:58px;height:58px;border-radius:5px;background:var(--door,#eee8dc);box-shadow:inset 0 0 0 1px #0002,0 2px 5px #0006}
+.handle-cards svg .m{fill:var(--metal,#262626);stroke:#0000004d;stroke-width:.6}
+.handle-cards svg .hl{fill:none;stroke:#ffffff6b;stroke-width:1.2;stroke-linecap:round}
+.handle-cards svg .kh{fill:#0009}
+#frame-swatches button.match{background:linear-gradient(135deg,var(--door,#eee8dc) 50%,var(--door,#eee8dc) 50%);position:relative}
+#frame-swatches button.match::after{content:"=";position:absolute;inset:0;display:grid;place-items:center;font:700 1.1rem "Hanken Grotesk",sans-serif;color:#0008;mix-blend-mode:multiply}
+</style>
+</head>
+<body>
+<header class="site-head"><a class="brand" href="index.html">MAYT</a><nav aria-label="Site"><a href="index.html">Ana sayfa</a><a href="koleksiyon.html">Koleksiyon</a><a href="ic-kapi-imalati.html">İç Kapı İmalatı</a><a href="blog/">Blog</a><a href="sss.html">SSS</a></nav></header>
+<main>
+<h1>Kapını Tasarla</h1>
+<p class="intro">İç mekan kapını online tasarla: rengi, deseni, kulpu ve kasayı seç; oda kapını önden veya üç boyutlu olarak incele. Beğendiğin tasarım için <a href="ic-kapi-imalati.html">özel ölçü iç kapı imalatı</a> teklifi al.</p>
+<div class="layout">
+<section class="preview" aria-label="Kapı önizlemesi">
+<div class="toolbar"><span id="view-label">Önden görünüm</span><div role="group" aria-label="Görünüm"><button type="button" id="view-2d" aria-pressed="true">2B</button> <button type="button" id="view-3d" aria-pressed="false">3B</button></div></div>
+<div id="stage" data-view="2d" data-open="false" aria-hidden="true"><div id="real-stage"></div><div class="dims" aria-hidden="true"><span class="dim-w">900 mm</span><span class="dim-h">2100 mm</span></div><div class="room"><div class="wall"></div><div class="floor"></div><div class="opening"></div><div class="leaf"><div class="pattern"></div><svg id="custom-pattern" viewBox="0 0 900 2100" preserveAspectRatio="none" hidden><g></g></svg><div class="hardware"></div></div></div></div>
+<div class="controls" id="orbit" hidden aria-label="3B görünüm kontrolleri"><button type="button" data-turn="-30">Sola döndür</button><button type="button" data-turn="30">Sağa döndür</button><button type="button" id="detail-view" aria-pressed="false">Kulp detay&#305;</button><button type="button" id="camera-reset">G&#246;r&#252;n&#252;m&#252; s&#305;f&#305;rla</button><button type="button" id="door-action">Kapıyı aç</button><button type="button" id="light-toggle" aria-pressed="true">Oda ışığı: açık</button><label class="wall-pick">Duvar <select id="wall-color" aria-label="Duvar rengi"><option value="cream">Krem</option><option value="white">Kırık beyaz</option><option value="greige">Gri bej</option><option value="sage">Adaçayı</option><option value="blue">Puslu mavi</option><option value="anthracite">Antrasit</option></select></label><button type="button" id="snapshot">Görüntüyü indir</button></div>
+<p class="model-note" id="model-note" hidden>Kapıya tıkla: aç/kapat · Tekerlek: yakınlaştır · Orta tuş + sürükle: döndür · Shift + orta tuş: yatır · Ctrl + orta tuş / sağ tuş: kaydır · Çift tık: sıfırla<br>Dokunmatik: tek parmak döndür · iki parmak yakınlaştır/kaydır<br>Referans kanat · 900 × 2100 × 42 mm</p>
+</section>
+<section class="config" aria-labelledby="config-title">
+<h2 id="config-title">Tasarım seçimleri</h2>
+<fieldset>
+<legend>Kapı rengi</legend>
+<div class="swatches" aria-label="Hazır renkler">
+<button type="button" data-finish="white" style="--chip:#f1ede2" aria-label="Kırık beyaz · RAL 9010"></button>
+<button type="button" data-finish="beige" style="--chip:#a48f7a" aria-label="Gri bej · RAL 1019"></button>
+<button type="button" data-finish="anthracite" style="--chip:#383e42" aria-label="Antrasit · RAL 7016"></button>
+<button type="button" data-finish="walnut" style="--chip:#80583c" aria-label="Ceviz"></button>
+<button type="button" data-finish="black" style="--chip:#18191a" aria-label="Siyah · RAL 9005"></button>
+</div>
+<select id="finish" aria-label="Renk ve yüzey">
+<option value="white">Kırık beyaz · RAL 9010</option><option value="beige">Gri bej · RAL 1019</option><option value="anthracite">Antrasit · RAL 7016</option><option value="walnut">Ceviz</option><option value="black">Siyah · RAL 9005</option><option value="custom">Özel renk</option><option value="ral">RAL kodu</option>
+</select>
+<div class="color-extra">
+<label for="custom">Özel ton<input id="custom" type="color" value="#f1ede2"></label>
+<label for="ral">RAL kodu<input id="ral" type="text" inputmode="numeric" maxlength="14" placeholder="Örn. 7016" aria-describedby="ral-note"></label>
+</div>
+<small class="color-note" id="ral-note" aria-live="polite">Ekrandaki renkler yaklaşık tonlardır.</small>
+</fieldset>
+<fieldset class="pattern-pick"><legend>Kapı deseni</legend><div class="pattern-cards" id="pattern-cards" role="group" aria-label="Kapı deseni"></div><label for="pattern" class="sr-only">Kapı deseni<select id="pattern"><option value="plain">Düz</option><option value="atlas">Atlas · Çapraz çizgiler</option><option value="panel">İki panelli</option><option value="line">Dikey çizgili</option><option value="custom" disabled>Kendi çizimim</option></select></label></fieldset>
+<fieldset class="pattern-pick"><legend>Kulp modeli</legend><div class="pattern-cards handle-cards" id="handle-cards" role="group" aria-label="Kulp modeli"></div><label for="handle" class="sr-only">Kulp modeli<select id="handle"><option value="lever">Klasik L kol</option><option value="roundbar">Yuvarlak çubuk kol</option><option value="flat">Yassı kol</option><option value="square">Kare rozetli kol</option><option value="round">Topuz</option><option value="pull">Dikey çekme kulbu · yuvarlak</option><option value="pullsq">Dikey çekme kulbu · köşeli</option></select></label></fieldset>
+<fieldset class="pattern-pick"><legend>Kasa rengi</legend><div class="swatches" id="frame-swatches" role="group" aria-label="Kasa rengi"></div><small class="color-note" id="frame-note"></small><label for="frame-color" class="sr-only">Kasa rengi<select id="frame-color"><option value="match">Kapıyla aynı ton</option><option value="white" data-color="#f1ede2">Kırık beyaz</option><option value="beige" data-color="#a48f7a">Gri bej</option><option value="anthracite" data-color="#383e42">Antrasit</option><option value="black" data-color="#18191a">Siyah</option><option value="walnut" data-color="#80583c">Ceviz</option><option value="oak" data-color="#b48a5e">Meşe</option></select></label></fieldset>
+<div class="choices">
+<label for="handle-finish">Kulp rengi<select id="handle-finish"><option value="black" data-metal="#262626" data-r=".55" data-m=".25">Mat siyah</option><option value="chrome" data-metal="#e8ebee" data-r=".1" data-m="1">Parlak krom</option><option value="satin" data-metal="#c4c7c9" data-r=".38" data-m="1">Saten nikel / inox</option><option value="brass" data-metal="#e6cd8e" data-r=".2" data-m="1">Parlak pirinç</option><option value="gold" data-metal="#dcc69c" data-r=".45" data-m="1">Mat altın</option><option value="bronze" data-metal="#6f4f36" data-r=".5" data-m="1">Antik bronz</option><option value="graphite" data-metal="#55585b" data-r=".4" data-m="1">Füme grafit</option><option value="white" data-metal="#efeee9" data-r=".5" data-m="0">Mat beyaz</option></select></label>
+<label for="frame">Kasa modeli<select id="frame"><option value="flat" data-width="9px">Düz pervaz · 70 mm</option><option value="wide" data-width="13px">Geniş düz pervaz · 100 mm</option><option value="classic" data-width="10px">Klasik profilli pervaz</option><option value="bombe" data-width="9px">Bombeli pervaz</option><option value="bevel" data-width="10px">Pahlı modern pervaz</option><option value="flush" data-width="3px">Gizli kasa · pervazsız</option></select></label>
+</div>
+<button type="button" class="edit-pattern" id="open-editor">Kendi desenini oluştur</button>
+<small class="color-note">Tasarım önizlemesidir. Üretim seçeneklerini ve renk numunesini MAYT ile netleştirebilirsin.</small>
+<a class="quote" id="quote" href="https://wa.me/905352418906" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
+</section>
+</div>
+</main>
+<dialog id="pattern-editor" aria-labelledby="editor-title">
+<div class="sk-head"><h2 id="editor-title">Kendi desenini oluştur</h2><button type="button" class="sk-close" id="sk-close" aria-label="Kapat">&#215;</button></div>
+<div class="sk-tools" role="toolbar" aria-label="Çizim araçları"><button type="button" data-tool="select" data-tip="Seç (Esc)" aria-label="Seç (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 9-5.5 1L10 19z"/></svg></button><button type="button" data-tool="line" data-tip="Çizgi (L)" aria-label="Çizgi (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></svg></button><button type="button" data-tool="rect" data-tip="Köşe dikdörtgen (R)" aria-label="Köşe dikdörtgen (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/><circle cx="4" cy="6" r="1.4"/><circle cx="20" cy="18" r="1.4"/></svg></button><button type="button" data-tool="crect" data-tip="Merkez dikdörtgen" aria-label="Merkez dikdörtgen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/><path d="M10 12h4M12 10v4"/></svg></button><button type="button" data-tool="circle" data-tip="Daire (C)" aria-label="Daire (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l5.6-5.6"/><circle cx="12" cy="12" r=".8"/></svg></button><button type="button" data-tool="carc" data-tip="Merkez noktalı yay (A)" aria-label="Merkez noktalı yay (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M12 16L5 16" stroke-dasharray="2 2"/><circle cx="12" cy="16" r="1"/></svg></button><button type="button" data-tool="arc3" data-tip="3 noktalı yay" aria-label="3 noktalı yay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 0 1 16 0"/><circle cx="4" cy="17" r="1.6"/><circle cx="12" cy="8.2" r="1.6"/><circle cx="20" cy="17" r="1.6"/></svg></button><button type="button" data-tool="spline" data-tip="Spline (S)" aria-label="Spline (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-11 7 5 10-3s5-8 8-6"/><circle cx="3" cy="17" r="1.5"/><circle cx="21" cy="8" r="1.5"/></svg></button><span class="sk-sep" aria-hidden="true"></span><button type="button" id="sk-finish" data-tip="Komutu bitir (Esc / çift tık)" aria-label="Komutu bitir (Esc / çift tık)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" id="sk-mirror" data-tip="Orta eksene göre aynala" aria-label="Orta eksene göre aynala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2.5 2"/><path d="M9 7L4 17h5zM15 7l5 10h-5z"/></svg></button><button type="button" id="sk-delete" data-tip="Seçileni sil (Delete)" aria-label="Seçileni sil (Delete)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button><button type="button" id="sk-clear" data-tip="Tümünü temizle" aria-label="Tümünü temizle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16l9-9 3 3-9 9H7z"/><path d="M5 5l4 4M9 5L5 9"/></svg></button><span class="sk-sep" aria-hidden="true"></span><button type="button" id="sk-undo" data-tip="Geri al (Ctrl+Z)" aria-label="Geri al (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -5)"/></svg></button><button type="button" id="sk-redo" data-tip="Yinele (Ctrl+Y)" aria-label="Yinele (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12" transform="translate(0 -5)"/></svg></button><span class="sk-sep" aria-hidden="true"></span><button type="button" id="sk-grid" aria-pressed="true" data-tip="Izgara ve 5 mm adım (G)" aria-label="Izgara ve 5 mm adım (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg></button><button type="button" id="sk-snap" aria-pressed="true" data-tip="Otomatik yakalama (uç, orta, merkez, yatay/dikey)" aria-label="Otomatik yakalama (uç, orta, merkez, yatay/dikey)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v7a6 6 0 0 0 12 0V4h-4v7a2 2 0 0 1-4 0V4z"/><path d="M6 7h4M14 7h4"/></svg></button><button type="button" id="sk-fit" data-tip="Ekrana sığdır (F)" aria-label="Ekrana sığdır (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="9" y="9" width="6" height="6"/></svg></button></div>
+<svg id="sk-board" tabindex="0" viewBox="-70 -70 1040 2240" preserveAspectRatio="xMidYMid meet" aria-label="Kapı çizim alanı, 900 × 2100 mm">
+<defs><pattern id="sk-g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="g1" fill="none"/></pattern><pattern id="sk-g2" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#sk-g1)"/><path d="M100 0H0V100" class="g2" fill="none"/></pattern></defs>
+<rect class="door" x="0" y="0" width="900" height="2100"/><rect data-grid x="0" y="0" width="900" height="2100" fill="url(#sk-g2)"/>
+<rect class="safe" x="50" y="50" width="800" height="2000"/><path class="axis" d="M450 -40V2140M-40 1050H940"/>
+<g data-ents></g><g data-pts></g><g data-prev></g><g data-inf></g><g data-dims></g>
+</svg>
+<div class="sk-status"><p id="sk-hint" aria-live="polite"></p><span id="sk-coord">X —  Y — mm</span><input id="sk-value" type="text" inputmode="decimal" autocomplete="off" placeholder="Ölçü (mm) ↵" aria-label="Ölçü gir, mm"></div>
+<div class="editor-actions"><p class="note">Kapı 900 × 2100 mm · kesik çizgi 50 mm güvenli kenar payı · çizim 45° V-oluk merkez hattıdır. Tekerlek: yakınlaştır · Orta tuş: kaydır · Sağ tık: komutu bitir.</p>
+<button type="button" id="editor-cancel">Vazgeç</button>
+<button type="button" id="editor-apply" class="primary" disabled>Çizimi oluştur</button></div>
+</dialog>
+<script>
+const stage = document.getElementById("stage");
+function notifyStudio3D(){
+  window.dispatchEvent(new Event("mayt:studio-change"));
+}
+const room = stage.querySelector(".room");
+const finish = document.getElementById("finish");
+const pattern = document.getElementById("pattern");
+const handle = document.getElementById("handle");
+const handleFinish = document.getElementById("handle-finish");
+const frame = document.getElementById("frame");
+const frameColor = document.getElementById("frame-color");
+const custom = document.getElementById("custom");
+const ral = document.getElementById("ral");
+const note = document.getElementById("ral-note");
+const chips = document.querySelectorAll("[data-finish]");
+const orbit = document.getElementById("orbit");
+const doorAction = document.getElementById("door-action");
+const detailView = document.getElementById("detail-view");
+detailView.addEventListener("click", () => {
+  const active = stage.dataset.detail !== "true";
+  stage.dataset.detail = String(active);
+  detailView.setAttribute("aria-pressed", String(active));
+  notifyStudio3D();
+});
+const palette = {
+  white:"#f1ede2", beige:"#a48f7a", anthracite:"#383e42", walnut:"#80583c", black:"#18191a"
+};
+const ralColours = {
+  "1013":"#e9e5d1","1015":"#e6d2b5","1019":"#a48f7a","3005":"#5e2028",
+  "5003":"#26364b","6003":"#50533c","6005":"#2c463f","7016":"#383e42",
+  "7021":"#303438","7030":"#928e85","7035":"#c5c7c4","7044":"#b7b3a8",
+  "8017":"#45312b","8019":"#403a3a","9001":"#ece5d8","9005":"#18191a",
+  "9010":"#f1ede2","9016":"#f2f2ed"
+};
+let yaw = -12;
+
+function render(){
+  const code = ral.value.trim().replace(/^ral\s*/i,"").replace(/\s+/g,"");
+  const usableCode = /^(?:\d{4}|\d{7}|\d{3}-[1-6M])$/i.test(code);
+  const ralShade = Object.hasOwn(ralColours,code) ? ralColours[code] : "";
+  const shade = finish.value === "ral" ? ralShade || custom.value : palette[finish.value] || custom.value;
+  const frameOption = frame.selectedOptions[0];
+  stage.style.setProperty("--door", shade);
+  document.getElementById("pattern-cards")?.style.setProperty("--door", shade);
+  document.getElementById("handle-cards")?.style.setProperty("--door", shade);
+  document.getElementById("frame-swatches")?.style.setProperty("--door", shade);
+  document.getElementById("handle-cards")?.style.setProperty("--metal", handleFinish.selectedOptions[0]?.dataset.metal || "#262626");
+  stage.style.setProperty("--frame", frameColor.selectedOptions[0].dataset.color || shade);
+  stage.style.setProperty("--frame-width", frameOption.dataset.width || "9px");
+  stage.style.setProperty("--metal", handleFinish.selectedOptions[0].dataset.metal);
+  stage.dataset.finish = finish.value;
+  stage.dataset.pattern = pattern.value;
+  document.getElementById("custom-pattern").toggleAttribute("hidden", pattern.value !== "custom");
+  stage.dataset.handle = handle.value;
+  chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.finish === finish.value)));
+  let colourLabel = finish.selectedOptions[0].textContent;
+  if(finish.value === "custom") colourLabel += " " + custom.value.toUpperCase();
+  if(finish.value === "ral" && usableCode) colourLabel = "RAL " + code.toUpperCase();
+  let hint = "Ekrandaki renkler yaklaşık tonlardır.";
+  if(finish.value === "ral"){
+    if(!usableCode) hint = "Örn. 7016 gibi bir RAL kodu gir.";
+    else if(!ralShade) hint = "Bu kod teklifine eklendi. Önizleme için özel ton seçebilirsin.";
+  }
+  if(note.textContent !== hint) note.textContent = hint;
+  const message = [
+    "Merhaba, tasarladığım kapı için teklif almak istiyorum.",
+    "Renk: " + colourLabel,
+    "Desen: " + pattern.selectedOptions[0].textContent,
+    "Kulp: " + handle.selectedOptions[0].textContent + " · " + handleFinish.selectedOptions[0].textContent,
+    "Kasa: " + frameOption.textContent + " · " + frameColor.selectedOptions[0].textContent
+  ].join("\n");
+  document.getElementById("quote").href = "https://wa.me/905352418906?text=" + encodeURIComponent(message);
+  notifyStudio3D();
+}
+
+function setView(is3D){
+  stage.dataset.view = is3D ? "3d" : "2d";
+  document.getElementById("view-2d").setAttribute("aria-pressed", String(!is3D));
+  document.getElementById("view-3d").setAttribute("aria-pressed", String(is3D));
+  document.getElementById("view-label").textContent = is3D ? "Üç boyutlu görünüm" : "Önden görünüm";
+  orbit.hidden = !is3D;
+  document.getElementById("model-note").hidden = !is3D;
+  notifyStudio3D();
+}
+
+chips.forEach(chip => chip.addEventListener("click", () => {
+  finish.value = chip.dataset.finish;
+  render();
+}));
+[finish, pattern, handle, handleFinish, frame, frameColor].forEach(field => field.addEventListener("change", render));
+/* Desen kartları: seçim kutusu gizli kaynak olarak kalır */
+const patternCards = document.getElementById("pattern-cards");
+const PATTERN_PATHS = {
+  plain: [],
+  atlas: [[106,36],[232,162],[358,288]].map(([a,b]) => `M20 ${a}L180 ${b}`),
+  panel: [[35,188],[213,365]].map(([t,b]) => `M25 ${t}H175V${b}H25Z`),
+  line: [35,61,87,113,139,165].map(x => `M${x} 31V370`)
+};
+function patternThumb(value){
+  let inner;
+  if (value === "custom") {
+    const src = document.querySelector("#custom-pattern g");
+    const k = 200 / 900;
+    inner = `<g transform="scale(${k} ${400/2100})">` + [...(src?.querySelectorAll("path") || [])].map(p => `<path d="${p.getAttribute("d")}" vector-effect="non-scaling-stroke"/>`).join("") + "</g>";
+    inner = inner.replace(/<g /, '<g class="g" ') + inner.replace(/<g /, '<g class="h" ');
+  } else {
+    const d = PATTERN_PATHS[value].join("");
+    inner = d ? `<path class="g" d="${d}"/><path class="h" d="${d}"/>` : "";
+  }
+  return `<svg viewBox="0 0 200 400" aria-hidden="true"><rect class="leafbg" width="200" height="400"/>${inner}</svg>`;
+}
+function buildPatternCards(){
+  patternCards.innerHTML = "";
+  for (const opt of pattern.options) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.value = opt.value;
+    b.disabled = opt.disabled;
+    b.setAttribute("aria-pressed", String(opt.value === pattern.value));
+    b.title = opt.disabled ? "Önce 'Kendi desenini oluştur' ile çiz" : opt.textContent;
+    b.innerHTML = patternThumb(opt.value) + `<span>${opt.textContent.split(" · ")[0]}</span>`;
+    b.addEventListener("click", () => { pattern.value = opt.value; pattern.dispatchEvent(new Event("change", { bubbles: true })); });
+    patternCards.append(b);
+  }
+}
+pattern.addEventListener("change", buildPatternCards);
+buildPatternCards();
+
+/* Kulp kartları */
+const handleCards = document.getElementById("handle-cards");
+const HANDLE_SVG = {
+  lever: '<circle class="m" cx="22" cy="28" r="8"/><path class="m" d="M20 25h26q5 0 5 4t-5 3H20z"/><path class="hl" d="M24 26.5h21"/><circle class="kh" cx="22" cy="44" r="2"/>',
+  roundbar: '<circle class="m" cx="22" cy="28" r="8"/><path class="m" d="M21 25.5h27a3.5 3.5 0 0 1 0 7H21z"/><path class="hl" d="M24 27h23"/><circle class="kh" cx="22" cy="44" r="2"/>',
+  flat: '<rect class="m" x="17" y="22" width="10" height="13" rx="2"/><path class="m" d="M22 26.5l28-1.5v6l-28-1z"/><path class="hl" d="M25 27l22-1.2"/><rect class="kh" x="20.5" y="41" width="3" height="5" rx="1"/>',
+  square: '<rect class="m" x="14" y="20" width="16" height="16" rx="1.5"/><rect class="m" x="21" y="25" width="30" height="6" rx="1"/><path class="hl" d="M24 26.5h25"/><rect class="kh" x="20.5" y="41" width="3" height="5" rx="1"/>',
+  round: '<circle class="m" cx="30" cy="30" r="12"/><circle class="m" cx="30" cy="30" r="8"/><path class="hl" d="M24 25a8 8 0 0 1 8-3"/>',
+  pull: '<rect class="m" x="26" y="10" width="8" height="5" rx="1"/><rect class="m" x="26" y="45" width="8" height="5" rx="1"/><rect class="m" x="27.5" y="6" width="5" height="48" rx="2.5"/><path class="hl" d="M29 9v42"/>',
+  pullsq: '<rect class="m" x="25" y="10" width="10" height="5"/><rect class="m" x="25" y="45" width="10" height="5"/><rect class="m" x="27" y="6" width="6" height="48" rx=".5"/><path class="hl" d="M28.6 8v44"/>'
+};
+function buildHandleCards(){
+  handleCards.innerHTML = "";
+  for (const opt of handle.options) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = opt.textContent;
+    b.setAttribute("aria-pressed", String(opt.value === handle.value));
+    const name = opt.textContent.replace("Dikey çekme kulbu", "Çekme").replace(" · ", " ");
+    b.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">${HANDLE_SVG[opt.value] || ""}</svg><span>${name}</span>`;
+    b.addEventListener("click", () => { handle.value = opt.value; handle.dispatchEvent(new Event("change", { bubbles: true })); });
+    handleCards.append(b);
+  }
+}
+handle.addEventListener("change", buildHandleCards);
+buildHandleCards();
+
+/* Kasa rengi kartları */
+const frameSwatches = document.getElementById("frame-swatches");
+function buildFrameSwatches(){
+  frameSwatches.innerHTML = "";
+  for (const opt of frameColor.options) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = opt.textContent;
+    b.setAttribute("aria-label", opt.textContent);
+    b.setAttribute("aria-pressed", String(opt.value === frameColor.value));
+    if (opt.value === "match") b.className = "match"; else b.style.setProperty("--chip", opt.dataset.color);
+    b.addEventListener("click", () => { frameColor.value = opt.value; frameColor.dispatchEvent(new Event("change", { bubbles: true })); });
+    frameSwatches.append(b);
+  }
+  document.getElementById("frame-note").textContent = frameColor.selectedOptions[0].textContent;
+}
+frameColor.addEventListener("change", buildFrameSwatches);
+buildFrameSwatches();
+
+custom.addEventListener("input", () => {
+  if(finish.value !== "ral" || Object.hasOwn(ralColours, ral.value.trim().replace(/^ral\s*/i,""))) finish.value = "custom";
+  render();
+});
+ral.addEventListener("input", () => { finish.value = ral.value.trim() ? "ral" : "custom"; render(); });
+document.getElementById("view-2d").addEventListener("click", () => setView(false));
+document.getElementById("view-3d").addEventListener("click", () => setView(true));
+doorAction.addEventListener("click", () => {
+  const opening = stage.dataset.open !== "true";
+  stage.dataset.open = String(opening);
+  notifyStudio3D();
+  doorAction.textContent = opening ? "Kapıyı kapat" : "Kapıyı aç";
+});
+stage.dataset.sound = "on"; // ses her zaman açık
+document.getElementById("wall-color").addEventListener("change", e => { stage.dataset.wall = e.target.value; notifyStudio3D(); });
+document.getElementById("snapshot").addEventListener("click", () => window.dispatchEvent(new Event("mayt:snapshot")));
+const lightToggle = document.getElementById("light-toggle");
+lightToggle.addEventListener("click", () => {
+  const night = stage.dataset.night !== "true";
+  stage.dataset.night = String(night);
+  lightToggle.setAttribute("aria-pressed", String(!night));
+  lightToggle.textContent = night ? "Oda ışığı: kapalı" : "Oda ışığı: açık";
+  notifyStudio3D();
+});
+function rotateTo(angle){
+  yaw = angle % 360;
+  room.style.setProperty("--yaw", yaw + "deg");
+  notifyStudio3D();
+}
+
+orbit.querySelectorAll("[data-turn]").forEach(button => button.addEventListener("click", () => {
+  rotateTo(yaw + Number(button.dataset.turn));
+}));
+
+// 3B kamera girişi. Fare: sol/orta tuş = orbit, Shift+orta = roll, Ctrl+orta veya sağ tuş = kaydır,
+// tekerlek = zoom, çift tık = sıfırla. Dokunmatik: tek parmak = orbit, iki parmak = sıkıştır-zoom + kaydır.
+let pitch = 8, roll = 0, zoom = 1, panX = 0, panY = 0;
+let drag;
+const touches = new Map();
+let pinch;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function updateCamera(){
+  stage.dataset.pitch = pitch;
+  stage.dataset.roll = roll;
+  stage.dataset.zoom = zoom;
+  stage.dataset.panX = panX;
+  stage.dataset.panY = panY;
+  notifyStudio3D();
+}
+function resetCamera(){
+  pitch = 8; roll = 0; zoom = 1; panX = 0; panY = 0;
+  rotateTo(-12);
+  updateCamera();
+}
+document.getElementById("camera-reset").addEventListener("click", resetCamera);
+stage.addEventListener("dblclick", event => { if(stage.dataset.view === "3d"){ event.preventDefault(); resetCamera(); } });
+stage.addEventListener("wheel", event => {
+  if(stage.dataset.view !== "3d") return;
+  event.preventDefault();
+  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.clientHeight : 1);
+  zoom = clamp(zoom * Math.exp(clamp(delta, -300, 300) * .0012), .3, 2.8);
+  updateCamera();
+}, {passive:false});
+stage.addEventListener("contextmenu", event => { if(stage.dataset.view === "3d") event.preventDefault(); });
+stage.addEventListener("auxclick", event => {
+  if(stage.dataset.view === "3d" && event.button === 1) event.preventDefault();
+});
+function pinchState(){
+  const [a, b] = [...touches.values()];
+  return {dist:Math.hypot(a.x - b.x, a.y - b.y) || 1, cx:(a.x + b.x) / 2, cy:(a.y + b.y) / 2, zoom, panX, panY};
+}
+stage.addEventListener("pointerdown", event => {
+  if(stage.dataset.view !== "3d") return;
+  if(event.pointerType === "touch"){
+    touches.set(event.pointerId, {x:event.clientX, y:event.clientY});
+    stage.setPointerCapture(event.pointerId);
+    if(touches.size === 2){ drag = undefined; pinch = pinchState(); }
+    else if(touches.size === 1) drag = {x:event.clientX, y:event.clientY, yaw, pitch, roll, mode:"orbit"};
+    return;
+  }
+  if(![0, 1, 2].includes(event.button)) return;
+  event.preventDefault();
+  stage.setPointerCapture(event.pointerId);
+  const mode = event.button === 2 || (event.button === 1 && (event.ctrlKey || event.metaKey)) ? "pan"
+    : event.button === 1 && event.shiftKey ? "roll" : "orbit";
+  drag = {x:event.clientX, y:event.clientY, yaw, pitch, roll, panX, panY, mode};
+  stage.dataset.drag = mode;
+});
+stage.addEventListener("pointermove", event => {
+  if(!stage.hasPointerCapture(event.pointerId)) return;
+  if(event.pointerType === "touch"){
+    if(!touches.has(event.pointerId)) return;
+    touches.set(event.pointerId, {x:event.clientX, y:event.clientY});
+    if(pinch && touches.size === 2){
+      const now = pinchState(), h = stage.clientHeight || 1;
+      zoom = clamp(pinch.zoom * pinch.dist / now.dist, .3, 2.8);
+      panX = clamp(pinch.panX + (now.cx - pinch.cx) / h * 2, -1.5, 1.5);
+      panY = clamp(pinch.panY + (now.cy - pinch.cy) / h * 2, -1.5, 1.5);
+      updateCamera();
+      return;
+    }
+  }
+  if(!drag) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if(drag.mode === "roll") roll = drag.roll + dx * .35;
+  else if(drag.mode === "pan"){
+    const h = stage.clientHeight || 1;
+    panX = clamp(drag.panX + dx / h * 2, -1.5, 1.5);
+    panY = clamp(drag.panY + dy / h * 2, -1.5, 1.5);
+  } else {
+    pitch = clamp(drag.pitch + dy * .35, -60, 80);
+    rotateTo(drag.yaw + dx * .4);
+  }
+  updateCamera();
+});
+function endPointer(event){
+  if(touches.delete(event.pointerId)){
+    pinch = undefined;
+    const [rest] = [...touches.values()];
+    drag = rest ? {x:rest.x, y:rest.y, yaw, pitch, roll, mode:"orbit"} : undefined;
+    return;
+  }
+  drag = undefined;
+  delete stage.dataset.drag;
+}
+stage.addEventListener("lostpointercapture", endPointer);
+stage.addEventListener("pointercancel", endPointer);
+
+render();
+</script>
+<script type="module" src="sketch-editor.js"></script>
+<script type="module" src="studio-3d.js"></script>
+</body>
+</html>
