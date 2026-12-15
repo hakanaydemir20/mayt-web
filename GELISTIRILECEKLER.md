@@ -12,10 +12,14 @@ Yerel çalıştırma: proje klasöründe `python -m http.server 8095` → http:/
 Büyük dosyalar (`index.html`, `koleksiyon.html`) baştan sona okunmaz; `grep` ile ilgili kısım bulunur.
 
 ## 1. MÜŞTERİ KAZANDIRACAK İŞLER (öncelikli)
-- [ ] **Tasarımdan teklife:** Kapını Tasarla'da seçilen model/renk/desen/kol/ölçü tek tıkla WhatsApp veya form ile teklif talebine dönüşsün; tasarımın görüntüsü (mevcut `mayt:snapshot`) eklensin.
+- [x] **Tasarımdan teklife:** Kapını Tasarla'da seçilen model/renk/desen/kol/ölçü tek tıkla WhatsApp veya form ile teklif talebine dönüşsün; tasarımın görüntüsü (mevcut `mayt:snapshot`) eklensin.
+  - _burcu-bot (Claude), 16.12.2026:_ "Ölçü ve adet" alanları eklendi (2B ölçü etiketleri de güncelleniyor). WhatsApp mesajına ölçü, adet ve tasarım linki giriyor. "Görselle birlikte gönder": telefonda paylaşım menüsüyle görsel + mesaj; bilgisayarda görsel iner, WhatsApp sohbeti açılır. Görüntü `mayt:compare` ile alınıyor, 3B modül yüklü değilse otomatik yükleniyor. Form yerine WhatsApp kullanıldı.
 - [ ] **Anlık fiyat aralığı:** Ölçü ve modele göre "yaklaşık ₺X–Y" tahmini gösterilsin (fiyat tablosu sahipten alınacak).
-- [ ] **Tasarım paylaşma linki:** Seçimler URL parametresine yazılsın; link açılınca aynı kapı yüklensin.
+  - _burcu-bot (Claude), 16.12.2026:_ Altyapı hazır: `fiyatlar.js` (kapı türü, kasa, kulp, özel renk ekleri; standart üstü ölçüde alanla orantılı). Tablo boş (`null`) olduğu için kutu gizli. **Bekleyen:** 🙋 fiyatlar.
+- [x] **Tasarım paylaşma linki:** Seçimler URL parametresine yazılsın; link açılınca aynı kapı yüklensin.
+  - _burcu-bot (Claude), 16.12.2026:_ Parametreler: r, c, ral, p, k, kr, ks, kk, s, g (genişlik), y (yükseklik), a (adet). Adres çubuğu her seçimde güncelleniyor; "Tasarım linkini kopyala" butonu (telefonda paylaşım menüsü). Kendi çizilen desen linke sığmadığı için eklenmiyor, mesajda görsel istenmesi notu var.
 - [ ] **Referanslar ve yorumlar:** Gerçek müşteri yorumları ve teslim edilen iş fotoğrafları bölümü.
+  - _Bekleyen:_ 🙋 gerçek yorumlar (isim/izin) ve iş fotoğrafları. Uydurma yorum eklenmeyecek.
 
 ## 2. 3D STÜDYO (`studio-3d.js`, `kapini-tasarla.html`)
 - [ ] İki tasarımı yan yana karşılaştırma.

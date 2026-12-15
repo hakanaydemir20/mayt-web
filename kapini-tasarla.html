@@ -50,6 +50,9 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 .pattern{position:absolute;inset:8% 12%;pointer-events:none}#stage[data-pattern="atlas"] .pattern{background:linear-gradient(145deg,transparent 29%,#291c244b 29.3% 29.8%,#fff4 30% 30.4%,transparent 31% 53%,#291c2455 53.3% 53.8%,#fff4 54% 54.4%,transparent 55%)}#stage[data-pattern="panel"] .pattern{border:2px solid #30231250;box-shadow:inset 0 0 0 2px #fff3}#stage[data-pattern="panel"] .pattern::after{content:"";position:absolute;top:52%;left:0;right:0;border-top:2px solid #30231250}#stage[data-pattern="line"] .pattern{background:repeating-linear-gradient(90deg,transparent 0 11%,#31251554 11.2% 12%,#fff3 12.2% 13%,transparent 13.2% 20%)}#stage[data-finish="walnut"] .leaf{background:repeating-linear-gradient(94deg,#40241b14 0 3px,#cfad791a 3px 8px,transparent 8px 15px),linear-gradient(118deg,#fff2,#0002),var(--door)}
 .hardware{position:absolute;right:7%;top:52%;width:36px;height:16px;transform:translateZ(5px);background:linear-gradient(#fff5,transparent),var(--metal);border-radius:3px;box-shadow:1px 2px 3px #0006}.hardware::after{content:"";position:absolute;right:0;top:-5px;width:11px;height:26px;border-radius:3px;background:var(--metal)}#stage[data-handle="round"] .hardware{width:18px;height:18px;border-radius:50%}#stage[data-handle="round"] .hardware::after{display:none}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware{width:9px;height:66px;border-radius:4px}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware::after{display:none}
 .config{padding:20px}.config h2{font-size:1.55rem;margin:0 0 12px}.config fieldset{border:0;padding:0;margin:0 0 18px;min-inline-size:0}.config legend,.config label{font-weight:700}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{width:44px;height:44px;min-height:0;padding:0;background:var(--chip);border:2px solid #89796c}.swatches button[aria-pressed=true]{background:var(--chip);outline:2px solid #eeb69c;outline-offset:2px}.color-note{display:block;color:var(--muted);margin:7px 0;font-size:.88rem}.color-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-extra label{display:grid;gap:4px;min-width:0}.color-extra input,#finish,.config select{width:100%}.color-extra input[type=color]{padding:4px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skirting-choice{display:grid;gap:4px;margin-top:12px}.choices label{display:grid;gap:4px;min-width:0}.quote{display:block;margin-top:16px;padding:12px 16px;border-radius:5px;background:#ebbea4;color:#2b1d17;text-decoration:none;font-weight:700;text-align:center}
+.size-pick{margin-top:16px!important}.size-grid{display:grid;grid-template-columns:1fr 1fr .7fr;gap:10px;margin-top:6px}.size-grid label{display:grid;gap:4px;min-width:0;font-weight:600;font-size:.9rem}.size-grid input{width:100%;min-width:0}
+.price-estimate{margin-top:12px;padding:12px 14px;border:1px solid #ebbea466;border-radius:5px;display:grid;gap:2px}.price-estimate[hidden]{display:none}.price-estimate span{font-size:.85rem;color:var(--muted)}.price-estimate strong{font-size:1.25rem}.price-estimate small{color:var(--muted);font-size:.8rem}
+.quote-extra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.quote-extra button{font-size:.88rem}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.config{padding:16px}}
 @media(prefers-reduced-motion:reduce){.leaf,.room{transition:none}}
 #pattern-editor{width:min(1180px,calc(100vw - 16px));height:min(94dvh,1040px);max-width:none;max-height:none;background:#211c19;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:0;overflow:hidden}
@@ -202,8 +205,22 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 <label for="frame">Kasa modeli<select id="frame"><option value="flat" data-width="9px">Düz pervaz · 70 mm</option><option value="wide" data-width="13px">Geniş düz pervaz · 100 mm</option><option value="classic" data-width="10px">Klasik profilli pervaz</option><option value="bombe" data-width="9px">Bombeli pervaz</option><option value="bevel" data-width="10px">Pahlı modern pervaz</option><option value="flush" data-width="3px">Gizli kasa · pervazsız</option></select></label>
 </div>
 <label class="skirting-choice" for="skirting-color">Süpürgelik rengi<select id="skirting-color"><option value="cream" data-color="#ebe4d8">Kırık beyaz</option><option value="match">Kasayla aynı ton</option><option value="beige" data-color="#a48f7a">Gri bej</option><option value="oak" data-color="#b48a5e">Meşe</option><option value="walnut" data-color="#80583c">Ceviz</option><option value="anthracite" data-color="#383e42">Antrasit</option><option value="black" data-color="#18191a">Siyah</option></select></label><button type="button" class="edit-pattern" id="open-editor">Kendi desenini oluştur</button>
+<fieldset class="size-pick"><legend>Ölçü ve adet</legend>
+<div class="size-grid">
+<label for="door-width">Genişlik (mm)<input id="door-width" type="number" inputmode="numeric" min="500" max="1300" step="10" value="900"></label>
+<label for="door-height">Yükseklik (mm)<input id="door-height" type="number" inputmode="numeric" min="1800" max="2800" step="10" value="2100"></label>
+<label for="door-count">Adet<input id="door-count" type="number" inputmode="numeric" min="1" max="99" step="1" value="1"></label>
+</div>
+<small class="color-note" id="size-note">Kapı boşluğunun ölçüsünü bilmiyorsan varsayılanı bırak; keşifte ölçüyü biz alırız.</small>
+</fieldset>
+<div class="price-estimate" id="price-estimate" hidden aria-live="polite"><span>Yaklaşık fiyat</span><strong id="price-range"></strong><small id="price-note"></small></div>
 <small class="color-note">Tasarım önizlemesidir. Üretim seçeneklerini ve renk numunesini MAYT ile netleştirebilirsin.</small>
 <a class="quote" id="quote" href="https://wa.me/905352418906" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
+<div class="quote-extra">
+<button type="button" id="quote-image">Görselle birlikte gönder</button>
+<button type="button" id="share-link">Tasarım linkini kopyala</button>
+</div>
+<small class="color-note" id="quote-status" role="status"></small>
 </section>
 </div>
 </main>
@@ -221,6 +238,7 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 <button type="button" id="editor-cancel">Vazgeç</button>
 <button type="button" id="editor-apply" class="primary" disabled>Çizimi oluştur</button></div>
 </dialog>
+<script src="fiyatlar.js?v=20261216"></script>
 <script>
 const stage = document.getElementById("stage");
 function notifyStudio3D(){
@@ -293,16 +311,178 @@ function render(){
     else if(!ralShade) hint = "Bu kod teklifine eklendi. Önizleme için özel ton seçebilirsin.";
   }
   if(note.textContent !== hint) note.textContent = hint;
-  const message = [
+  const size = readSize();
+  document.querySelector(".dims .dim-w").textContent = size.w + " mm";
+  document.querySelector(".dims .dim-h").textContent = size.h + " mm";
+  const link = designLink();
+  if (!restoring) history.replaceState(null, "", link);
+  const price = estimatePrice(size);
+  const lines = [
     "Merhaba, tasarladığım kapı için teklif almak istiyorum.",
     "Renk: " + colourLabel,
     "Desen: " + pattern.selectedOptions[0].textContent,
     "Kulp: " + handle.selectedOptions[0].textContent + " · " + handleFinish.selectedOptions[0].textContent,
     "Kasa: " + frameOption.textContent + " · " + frameColor.selectedOptions[0].textContent,
-    "Süpürgelik rengi: " + skirtingColor.selectedOptions[0].textContent
-  ].join("\n");
-  document.getElementById("quote").href = "https://wa.me/905352418906?text=" + encodeURIComponent(message);
+    "Süpürgelik rengi: " + skirtingColor.selectedOptions[0].textContent,
+    "Ölçü: " + size.w + " × " + size.h + " mm · " + size.n + " adet"
+  ];
+  if (price) lines.push("Sitedeki tahmini fiyat: " + price.text);
+  if (pattern.value === "custom") lines.push("(Kendi çizdiğim deseni görsel olarak ekliyorum.)");
+  lines.push("Tasarımım: " + link);
+  quoteMessage = lines.join("\n");
+  document.getElementById("quote").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(quoteMessage);
   notifyStudio3D();
+}
+
+/* ---- Ölçü, paylaşım linki, fiyat tahmini, görselli teklif ---- */
+const WHATSAPP = "905352418906";
+let quoteMessage = "";
+let restoring = location.search.length > 1; // gelen linki ilk çizimde silmemek için
+const sizeInputs = {w: document.getElementById("door-width"), h: document.getElementById("door-height"), n: document.getElementById("door-count")};
+function readSize(){
+  const val = (input, fallback) => {
+    const v = Math.round(Number(input.value));
+    return Number.isFinite(v) && v >= Number(input.min) && v <= Number(input.max) ? v : fallback;
+  };
+  return {w: val(sizeInputs.w, 900), h: val(sizeInputs.h, 2100), n: val(sizeInputs.n, 1)};
+}
+Object.values(sizeInputs).forEach(input => {
+  input.addEventListener("input", () => {
+    const bad = input.value !== "" && (Number(input.value) < Number(input.min) || Number(input.value) > Number(input.max));
+    input.setAttribute("aria-invalid", String(bad));
+    document.getElementById("size-note").textContent = bad
+      ? "Geçerli aralık: genişlik 500–1300 mm, yükseklik 1800–2800 mm, adet 1–99."
+      : "Kapı boşluğunun ölçüsünü bilmiyorsan varsayılanı bırak; keşifte ölçüyü biz alırız.";
+    render();
+  });
+});
+
+// Paylaşım linki: seçimler URL parametresine yazılır, link açılınca aynı kapı yüklenir.
+const LINK_FIELDS = {r: finish, p: pattern, k: handle, kr: handleFinish, ks: frame, kk: frameColor, s: skirtingColor};
+function designLink(){
+  const q = new URLSearchParams();
+  for (const [key, field] of Object.entries(LINK_FIELDS)) {
+    if (key === "p" && field.value === "custom") continue; // çizim linke sığmaz
+    q.set(key, field.value);
+  }
+  if (finish.value === "custom") q.set("c", custom.value.replace("#", ""));
+  if (finish.value === "ral" && ral.value.trim()) q.set("ral", ral.value.trim());
+  const size = readSize();
+  if (size.w !== 900) q.set("g", size.w);
+  if (size.h !== 2100) q.set("y", size.h);
+  if (size.n !== 1) q.set("a", size.n);
+  return location.origin + location.pathname + "?" + q.toString();
+}
+function applyLink(){
+  const q = new URLSearchParams(location.search);
+  if (![...q.keys()].length) return;
+  restoring = true;
+  for (const [key, field] of Object.entries(LINK_FIELDS)) {
+    const v = q.get(key);
+    if (v && [...field.options].some(o => o.value === v && !o.disabled)) field.value = v;
+  }
+  if (/^[0-9a-f]{6}$/i.test(q.get("c") || "")) custom.value = "#" + q.get("c");
+  if (q.get("ral")) ral.value = q.get("ral").slice(0, 14);
+  if (q.get("g")) sizeInputs.w.value = q.get("g");
+  if (q.get("y")) sizeInputs.h.value = q.get("y");
+  if (q.get("a")) sizeInputs.n.value = q.get("a");
+  [pattern, handle, frameColor].forEach(f => f.dispatchEvent(new Event("change", {bubbles:true})));
+  restoring = false;
+  render();
+}
+// Koleksiyon desenleri modül betiğiyle eklendiği için link, sayfa hazır olunca uygulanır.
+document.addEventListener("DOMContentLoaded", applyLink);
+
+const quoteStatus = document.getElementById("quote-status");
+function say(text){ quoteStatus.textContent = text; }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select();
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  }
+}
+document.getElementById("share-link").addEventListener("click", async () => {
+  const link = designLink();
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({title: "MAYT kapı tasarımım", url: link}); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  say(await copyText(link) ? "Link kopyalandı. Açan kişi aynı kapıyı görür." : "Kopyalanamadı. Adres çubuğundaki linki paylaşabilirsin.");
+});
+
+// Görselli teklif: tasarımın görüntüsü alınır; telefonda paylaşım menüsüyle WhatsApp'a görsel + mesaj gider,
+// bilgisayarda görsel indirilir ve WhatsApp mesajı açılır (görseli sohbete eklemek yeterli).
+function captureDesign(){
+  return new Promise(resolve => {
+    const run = () => window.dispatchEvent(new CustomEvent("mayt:compare", {detail: resolve}));
+    if (stage.classList.contains("gl-ok")) return run();
+    if (!sceneModule) {
+      sceneModule = import("./studio-3d.js?v=20261211f").catch(() => { sceneModule = undefined; });
+    }
+    let tries = 0;
+    const wait = () => {
+      if (stage.classList.contains("gl-ok")) return requestAnimationFrame(() => requestAnimationFrame(run));
+      if (++tries > 100) return resolve(null);
+      setTimeout(wait, 100);
+    };
+    wait();
+  });
+}
+const quoteImage = document.getElementById("quote-image");
+quoteImage.addEventListener("click", async () => {
+  // Pencereyi tıklama anında aç: tarayıcılar sonradan açılan pencereyi engeller.
+  const mobile = matchMedia("(pointer: coarse)").matches;
+  const waWindow = mobile ? null : window.open("about:blank", "_blank");
+  quoteImage.disabled = true;
+  say("Tasarım görüntüsü hazırlanıyor…");
+  const blob = await captureDesign();
+  quoteImage.disabled = false;
+  const waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(quoteMessage);
+  if (!blob) {
+    say("Görüntü alınamadı; mesaj görselsiz açılıyor.");
+    if (waWindow) waWindow.location = waUrl; else location.href = waUrl;
+    return;
+  }
+  const file = new File([blob], "mayt-kapi-tasarimi.png", {type: "image/png"});
+  if (mobile && navigator.canShare?.({files: [file]})) {
+    try {
+      await navigator.share({files: [file], text: quoteMessage});
+      say("Paylaşım menüsünden WhatsApp'ı seçtiysen teklifin bize ulaştı.");
+      return;
+    } catch (e) { if (e.name === "AbortError") { say(""); return; } }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (waWindow) waWindow.location = waUrl; else window.open(waUrl, "_blank");
+  say("Görsel indirildi (mayt-kapi-tasarimi.png). Açılan WhatsApp sohbetine ekleyip gönder.");
+});
+
+// Fiyat tahmini: fiyatlar.js'teki tablo doluysa gösterilir, boşsa kutu gizli kalır.
+function doorType(){
+  const v = pattern.value;
+  if (v.startsWith("catalog-")) return window.MAYT_MODEL_TYPES?.[v] || "lake";
+  return "lake";
+}
+function estimatePrice(size){
+  const box = document.getElementById("price-estimate");
+  const t = window.MAYT_FIYAT;
+  const base = t?.kapi?.[doorType()];
+  if (!base || !(base[1] > 0)) { box.hidden = true; return null; }
+  const area = size.w * size.h / 1e6, std = (t.standartAlan || 1.89);
+  const scale = Math.max(1, area / std);
+  const extra = (t.kasa?.[frame.value] || 0) + (t.kulp?.[handleFinish.value] || 0) + (finish.value === "ral" || finish.value === "custom" ? (t.ozelRenk || 0) : 0);
+  const lo = (base[0] * scale + extra) * size.n, hi = (base[1] * scale + extra) * size.n;
+  const fmt = v => "₺" + (Math.round(v / 100) * 100).toLocaleString("tr-TR");
+  const text = fmt(lo) + " – " + fmt(hi);
+  document.getElementById("price-range").textContent = text;
+  document.getElementById("price-note").textContent = (t.not || "Kesin fiyat keşif ve ölçüden sonra verilir.") + (size.n > 1 ? " · " + size.n + " adet toplamı" : "");
+  box.hidden = false;
+  return {text};
 }
 
 let sceneModule;
@@ -622,6 +802,6 @@ stage.addEventListener("pointercancel", endPointer);
 render();
 </script>
 <script type="module" src="sketch-editor.js?v=20261211c"></script>
-<script type="module" src="studio-catalog-cards.js"></script>
+<script type="module" src="studio-catalog-cards.js?v=20261216"></script>
 </body>
 </html>

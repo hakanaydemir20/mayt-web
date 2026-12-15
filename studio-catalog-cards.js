@@ -7,6 +7,8 @@ const preview = document.getElementById("catalog-pattern-preview");
 const note = document.getElementById("catalog-pattern-note");
 const categories = {lake:"Lake",panel:"Panel",pvc:"PVC",melamin:"Melamin",kaplama:"Kaplama"};
 const buttons = new Map();
+// Fiyat tahmini için model → kapı türü eşlemesi
+window.MAYT_MODEL_TYPES = Object.fromEntries(models.map(m => [m.id, m.type]));
 
 for (const model of models) {
   selection.add(new Option(model.name + " · Koleksiyon", model.id));
