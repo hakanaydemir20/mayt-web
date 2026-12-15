@@ -1,9 +1,11 @@
-# GELİŞTİRİLECEK KISIMLAR
+# GELİŞTİRİLECEK KISIMLAR / YAPILACAKLAR LİSTESİ
 
 > **Yeni bir Claude / AI oturumu için:** Bu repoyu çektiysen önce bu dosyayı oku.
 > Listeyi kullanıcıya özetle ve **hangi maddeyle başlanacağını sorup onay al.**
 > Onay gelmeden kod değiştirme. Bitirdiğin maddeyi `[x]` yap ve altına kısa not düş.
 > Push yalnızca sahibin açık onayıyla yapılır.
+> 🙋 işaretli (manuel/fiziksel) işleri AI yapmaz; kullanıcıya hatırlatır ve ne gerektiğini söyler.
+> 1–4. bölümlerdeki işaretsiz maddeler varsayılan olarak 🤖 (AI) işidir; fiyat, yorum, fotoğraf gibi veriler sahipten istenir.
 
 Canlı site: https://hakanaydemir20.github.io/mayt-web/
 Yerel çalıştırma: proje klasöründe `python -m http.server 8095` → http://127.0.0.1:8095/
@@ -31,6 +33,35 @@ Büyük dosyalar (`index.html`, `koleksiyon.html`) baştan sona okunmaz; `grep` 
 - [ ] Blog'a düzenli yeni yazılar.
 - [ ] İmalat / showroom videosu.
 - [ ] İngilizce dil desteğinin tüm sayfalarda eksiksiz çalışması.
+
+## 5. ÜRÜN, KATALOG VE KATEGORİLER
+Etiketler: 🤖 AI yapar · 🙋 Manuel/fiziksel (sahip yapar) · 🤝 Birlikte
+
+- [ ] 🤖 **Daha fazla kapı modeli:** Yeni kapı tasarımlarıyla seçenekleri artırma (3D stüdyo dahil).
+- [ ] 🤖 **3D hazır tasarım kütüphanesi:** Stüdyodaki hazır kapı tasarımları kütüphanesini genişletme, filtrelenebilir hale getirme.
+- [ ] 🤖 **Ürün kategorileri:** Sadece kapı değil; Kapı, Mutfak, Dolap, Masa vb. ahşap mobilya kategorileri ve sayfaları açılacak.
+- [ ] 🤝 **Kategorilere ürün yükleme:** Yeni kategorilere ürün ve görseller eklenecek. AI sayfa/kart yapısını kurar; ürün bilgisi ve görseller sahipten gelir.
+- [ ] 🙋 **Ürün fotoğrafları:** Mutfak, dolap, masa vb. işlerin fotoğrafları çekilip `gorseller/` klasörüne (veya AI'ya) iletilecek.
+- [ ] 🤖 **E-katalog:** Sayfaları çevrilebilen (flipbook) dijital katalog sayfası; kategorilere göre bölümler, PDF indirme.
+- [ ] 🤝 **Kapı animasyonları (Google Flow + Nano Banana):** AI prompt ve sahne senaryolarını hazırlar; üretim Google Flow stüdyosunda manuel yapılır; çıkan videoları AI siteye yerleştirir.
+
+## 6. MUTFAK TASARLA (3D MUTFAK OLUŞTURUCU)
+Kapını Tasarla'ya benzer; ölç → gir → mutfak oluşsun.
+
+- [ ] 🤖 **Ölçü alma animasyonu:** Mutfak yaptırmak isteyenlere hangi ölçüleri alacağını adım adım gösteren animasyon (duvar uzunlukları, tavan yüksekliği, pencere/kapı yeri ve ölçüsü, su/gider, ocak/doğalgaz ve priz konumları, kolon/girinti). Sonunda "Ölçülerini gir" butonu oluşturucuya götürür.
+- [ ] 🤖 **Ölçü giriş ekranı:** Mutfak şekli seçimi (düz, L, U, ada) ve ölçü alanları; mobilde rahat kullanım.
+- [ ] 🤖 **3D mutfak oluşturucu:** Girilen ölçülere göre alt/üst dolaplar, tezgâh ve beyaz eşya boşlukları otomatik yerleşsin (Three.js, `studio-3d.js` altyapısından yararlanılabilir).
+- [ ] 🤖 **Seçim pencereleri (mini kartlar):** Hazır renk temaları, tezgâh/mermer seçimi, dolap (kapak) rengi, kulp modeli, kapak modeli, tezgâh arası (fayans) seçimi.
+- [ ] 🤖 **Gerçekçi oda:** Gece/gündüz ışığı, duvar rengi, ekran görüntüsü indirme (kapı stüdyosundaki gibi).
+- [ ] 🤖 **Tasarımdan teklife:** Mutfak tasarımı ve ölçüleri tek tıkla WhatsApp/form ile teklif talebine dönüşsün.
+- [ ] 🙋 Gerçek mermer/tezgâh, kapak renkleri ve kulp seçeneklerinin listesi ve fotoğrafları sahipten alınacak.
+
+## MANUEL / FİZİKSEL İŞLER (sahip)
+- [ ] 🙋 Fiyat tablosu (fiyat aralığı özelliği için).
+- [ ] 🙋 Müşteri yorumları ve teslim edilen iş fotoğrafları.
+- [ ] 🙋 Google İşletme Profili açma/doğrulama.
+- [ ] 🙋 Alan adı satın alma (ör. mayt.com.tr).
+- [ ] 🙋 İmalat/showroom video çekimi.
 
 ## TAMAMLANANLAR
 - [x] Ana sayfa: "Kapını Tasarla" kutusu yerine animasyonlu kapı imalatı (ölçü → kesim → freze → boya → montaj → teslim).
