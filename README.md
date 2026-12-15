@@ -29,3 +29,6 @@ MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapın�
 python -m http.server 8095 --bind 127.0.0.1
 ```
 Ardından http://127.0.0.1:8095/ adresini aç.
+
+## Geliştirilecek kısımlar
+Yol haritası: [GELISTIRILECEKLER.md](GELISTIRILECEKLER.md). Claude oturumları önce bu dosyayı okur (bkz. `CLAUDE.md`).

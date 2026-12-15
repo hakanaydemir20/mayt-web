@@ -1,0 +1,59 @@
+﻿import { models, catalogPattern } from "./studio-catalog-patterns.js";
+
+const grid = document.getElementById("catalog-pattern-cards");
+const filter = document.getElementById("catalog-pattern-filter");
+const selection = document.getElementById("pattern");
+const preview = document.getElementById("catalog-pattern-preview");
+const note = document.getElementById("catalog-pattern-note");
+const categories = {lake:"Lake",panel:"Panel",pvc:"PVC",melamin:"Melamin",kaplama:"Kaplama"};
+const buttons = new Map();
+
+for (const model of models) {
+  selection.add(new Option(model.name + " · Koleksiyon", model.id));
+  const card = document.createElement("button");
+  card.type = "button";
+  card.dataset.model = model.id;
+  const image = document.createElement("img");
+  image.src = model.image;
+  image.alt = "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  const title = document.createElement("strong");
+  title.textContent = model.name;
+  const type = document.createElement("small");
+  type.textContent = categories[model.type] || model.type;
+  card.append(image, title, type);
+  card.addEventListener("click", () => {
+    selection.value = model.id;
+    selection.dispatchEvent(new Event("change", {bubbles:true}));
+  });
+  grid.append(card);
+  buttons.set(model, card);
+}
+
+function updateCards() {
+  for (const [model, card] of buttons) {
+    card.hidden = Boolean(filter.value && model.type !== filter.value);
+    card.setAttribute("aria-pressed", String(model.id === selection.value));
+  }
+}
+
+function showPattern() {
+  updateCards();
+  const paths = catalogPattern(selection.value);
+  const model = models.find(item => item.id === selection.value);
+  const geometry = paths.map(({pts, closed}) => {
+    const element = document.createElementNS("http://www.w3.org/2000/svg","path");
+    element.setAttribute("d", "M" + pts.map(point => point.join(" ")).join("L") + (closed ? "Z" : ""));
+    return element;
+  });
+  preview.replaceChildren(...geometry);
+  preview.toggleAttribute("hidden", !model);
+  note.textContent = model
+    ? model.name + " seçildi. Önizleme fotoğraftaki desenin sadeleştirilmiş yorumudur."
+    : "Fotoğraflar katalogdan. 2B ve 3B desenler görsel referansa dayanır.";
+}
+
+filter.addEventListener("change", updateCards);
+selection.addEventListener("change", showPattern);
+showPattern();

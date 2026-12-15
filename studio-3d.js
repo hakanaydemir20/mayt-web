@@ -1,4 +1,5 @@
 import * as THREE from "./vendor/three/three.module.min.js";
+import { catalogPattern } from "./studio-catalog-patterns.js";
 
 // MAYT stüdyo 3B sahnesi. Ölçüler metre; 900×2100×42 mm temsilidir, imalat kesiti değildir.
 const stage = document.getElementById("stage");
@@ -20,7 +21,8 @@ function init() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  host.append(renderer.domElement);
+  host.classList.remove("webgl-message");
+  host.replaceChildren(renderer.domElement);
   const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), mobile ? 4 : 8);
 
   const scene = new THREE.Scene();
@@ -546,6 +548,7 @@ function init() {
     return [x / W * TW, yFromTop / H * TH];
   }
   function patternPaths(kind) {
+    if (kind.startsWith("catalog-")) return catalogPattern(kind);
     const paths = []; // her biri {pts, closed}
     if (kind === "atlas") for (const [a, b] of [[106, 36], [232, 162], [358, 288]]) paths.push({ pts: [[20, a], [180, b]] });
     if (kind === "panel") for (const [t, b] of [[35, 188], [213, 365]]) paths.push({ pts: [[25, t], [175, t], [175, b], [25, b]], closed: true });
@@ -871,7 +874,9 @@ function init() {
   function num(v, fallback) { const n = Number.parseFloat(v); return Number.isFinite(n) ? n : fallback; }
   const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 20);
   const WALLS = { cream: "#cbbfae", white: "#e6e2da", greige: "#b9b0a4", sage: "#a9b3a0", blue: "#9eabb5", anthracite: "#5b5a58" };
+  const FLOOR_TONES = {honey:"#a89279", pale:"#dedfdb", dark:"#67584f"};
   function sync() {
+    floorMat.color.set(FLOOR_TONES[stage.dataset.floor] || FLOOR_TONES.honey);
     const wc = WALLS[stage.dataset.wall] || WALLS.cream;
     wall.color.set(wc); frontWall.color.set(wc).offsetHSL(0, 0, .02); backWall.color.set(wc).offsetHSL(0, 0, -.05);
     nightGoal = stage.dataset.night === "true" ? 1 : 0;
@@ -881,6 +886,7 @@ function init() {
     leafEdge.color.set(shade);
     const frameColor = vars.getPropertyValue("--frame").trim() || shade;
     jamb.color.set(frameColor);
+    skirting.color.set(vars.getPropertyValue("--skirting").trim() || "#ebe4d8");
     if (lastHandle !== stage.dataset.handle) { lastHandle = stage.dataset.handle; buildHardware(lastHandle); }
     applyHandleFinish();
     if (lastFinish !== stage.dataset.finish) {
@@ -948,17 +954,22 @@ function init() {
     host.style.cursor = ray.intersectObject(pivot, true).length ? "pointer" : "";
   });
   // Görüntüyü PNG olarak indir (2B veya 3B, o anki kadraj)
-  window.addEventListener("mayt:snapshot", () => {
-    frameId && cancelAnimationFrame(frameId); frameId = 0;
+  function capture(callback) {
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
     draw(performance.now());
-    renderer.domElement.toBlob(b => {
+    renderer.domElement.toBlob(callback, "image/png");
+  }
+  window.addEventListener("mayt:compare", event => capture(event.detail));
+  window.addEventListener("mayt:snapshot", () => {
+    capture(b => {
       if (!b) return;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
       a.download = "mayt-kapi-tasarimi.png";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }, "image/png");
+    });
   });
   function request() { if (!frameId) { last = performance.now(); frameId = requestAnimationFrame(draw); } }
 

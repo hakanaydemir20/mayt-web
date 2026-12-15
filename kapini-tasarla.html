@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kapını Tasarla: 3B İç Kapı Tasarım Aracı | MAYT</title>
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="description" content="Kapınızı 2B veya 3B önizlemede tasarlayın. Renk, RAL kodu, desen, kulp ve kasa seçin ya da kendi deseninizi çizin.">
 <link rel="canonical" href="https://www.mayt.com.tr/kapini-tasarla.html">
 <meta property="og:type" content="website">
@@ -14,7 +14,19 @@
 <meta property="og:description" content="Renk, desen, kulp ve kasa seçip kapınızı 2B ve 3B olarak önizleyin.">
 <meta property="og:url" content="https://www.mayt.com.tr/kapini-tasarla.html">
 <meta property="og:image" content="https://www.mayt.com.tr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahşap iç kapı ve MAYT Kapı logosu">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kapını Tasarla: 3B İç Kapı Tasarım Aracı | MAYT">
+<meta name="twitter:description" content="Renk, desen, kulp ve kasa seçip kapınızı 2B ve 3B olarak önizleyin.">
+<meta name="twitter:image" content="https://www.mayt.com.tr/og-image.jpg">
+<meta name="twitter:image:alt" content="Ahşap iç kapı ve MAYT Kapı logosu">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.mayt.com.tr/"},{"@type":"ListItem","position":2,"name":"Kapını Tasarla","item":"https://www.mayt.com.tr/kapini-tasarla.html"}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Zilla+Slab:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f6eee3;--muted:#c9bcb0;--rule:#504640;--accent:#e3a987}
@@ -25,6 +37,8 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px}.toolbar span{color:var(--muted)}.model-note{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.83rem}button,select,input{border:1px solid #77675b;border-radius:5px;background:#352c26;color:var(--ink);min-height:42px;padding:7px 11px}button[aria-pressed=true]{background:#ebbea4;color:#241a16;border-color:#ebbea4}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}.controls[hidden]{display:none}
 #stage{height:clamp(290px,45vw,535px);position:relative;display:grid;place-items:center;overflow:hidden;perspective:1050px;background:radial-gradient(ellipse at 42% 22%,#eee1ce,#b59e85);--door:#eee8dc;--frame:#4d4035;--metal:#3b3935}
 #stage[data-view="2d"] :is(.wall,.floor){display:none}
+.skirting-preview{display:none}
+#stage[data-view="2d"] .skirting-preview{display:block;position:absolute;inset:auto 0 0;height:calc(7% + 14px);pointer-events:none;background:linear-gradient(to bottom,#fff5 0 1px,transparent 1px 11px,#0003 11px 14px,transparent 14px),linear-gradient(to bottom,var(--skirting,#ebe4d8) 14px,transparent 14px),repeating-linear-gradient(100deg,#a68161 0 1px,#bc9b7c 1px 15%,#b08d6d 15% 29%)}
 .room{position:relative;width:auto;max-width:70%;height:86%;aspect-ratio:1/2;transform-style:preserve-3d;transform-origin:center 55%;transition:transform .5s ease}.wall{position:absolute;inset:-8% -42%;transform:translateZ(-15px);background:linear-gradient(110deg,#d3c2aa,#e4d3b9 55%,#baa286);clip-path:polygon(0 0,100% 0,100% 100%,69% 100%,69% 9%,31% 9%,31% 100%,0 100%)}.floor{position:absolute;left:-72%;right:-72%;bottom:-1%;height:90%;background:repeating-linear-gradient(90deg,#8e6e52 0 12%,#a68465 12% 24%);transform-origin:center bottom;transform:rotateX(90deg);opacity:.62}
 .opening,.leaf{position:absolute;inset:0}.opening{background:linear-gradient(140deg,#2a201c,#675744 62%,#b19a79);border:var(--frame-width,9px) solid var(--frame);box-shadow:0 15px 33px #38251650;transform:translateZ(1px)}.leaf{inset:var(--frame-width,9px);background:linear-gradient(115deg,#ffffff33,transparent 44%,#0002),var(--door);box-shadow:inset 0 0 0 1px #3d302a65;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(4px);transition:transform .6s ease,background-color .2s}.leaf::after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;background:var(--door);filter:brightness(.7);transform-origin:right center;transform:rotateY(-90deg)}
 #stage[data-view="3d"]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:#3a312b}#stage[data-view="3d"][data-drag]{cursor:grabbing}#stage[data-view="3d"][data-drag="pan"]{cursor:move}
@@ -35,7 +49,7 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 #stage[data-view="3d"] .webgl-message{display:grid;place-items:center;padding:24px;text-align:center;color:#29221e}
 .pattern{position:absolute;inset:8% 12%;pointer-events:none}#stage[data-pattern="atlas"] .pattern{background:linear-gradient(145deg,transparent 29%,#291c244b 29.3% 29.8%,#fff4 30% 30.4%,transparent 31% 53%,#291c2455 53.3% 53.8%,#fff4 54% 54.4%,transparent 55%)}#stage[data-pattern="panel"] .pattern{border:2px solid #30231250;box-shadow:inset 0 0 0 2px #fff3}#stage[data-pattern="panel"] .pattern::after{content:"";position:absolute;top:52%;left:0;right:0;border-top:2px solid #30231250}#stage[data-pattern="line"] .pattern{background:repeating-linear-gradient(90deg,transparent 0 11%,#31251554 11.2% 12%,#fff3 12.2% 13%,transparent 13.2% 20%)}#stage[data-finish="walnut"] .leaf{background:repeating-linear-gradient(94deg,#40241b14 0 3px,#cfad791a 3px 8px,transparent 8px 15px),linear-gradient(118deg,#fff2,#0002),var(--door)}
 .hardware{position:absolute;right:7%;top:52%;width:36px;height:16px;transform:translateZ(5px);background:linear-gradient(#fff5,transparent),var(--metal);border-radius:3px;box-shadow:1px 2px 3px #0006}.hardware::after{content:"";position:absolute;right:0;top:-5px;width:11px;height:26px;border-radius:3px;background:var(--metal)}#stage[data-handle="round"] .hardware{width:18px;height:18px;border-radius:50%}#stage[data-handle="round"] .hardware::after{display:none}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware{width:9px;height:66px;border-radius:4px}#stage:is([data-handle="pull"],[data-handle="pullsq"]) .hardware::after{display:none}
-.config{padding:20px}.config h2{font-size:1.55rem;margin:0 0 12px}.config fieldset{border:0;padding:0;margin:0 0 18px;min-inline-size:0}.config legend,.config label{font-weight:700}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{width:44px;height:44px;min-height:0;padding:0;background:var(--chip);border:2px solid #89796c}.swatches button[aria-pressed=true]{background:var(--chip);outline:2px solid #eeb69c;outline-offset:2px}.color-note{display:block;color:var(--muted);margin:7px 0;font-size:.88rem}.color-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-extra label{display:grid;gap:4px;min-width:0}.color-extra input,#finish,.config select{width:100%}.color-extra input[type=color]{padding:4px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices label{display:grid;gap:4px;min-width:0}.quote{display:block;margin-top:16px;padding:12px 16px;border-radius:5px;background:#ebbea4;color:#2b1d17;text-decoration:none;font-weight:700;text-align:center}
+.config{padding:20px}.config h2{font-size:1.55rem;margin:0 0 12px}.config fieldset{border:0;padding:0;margin:0 0 18px;min-inline-size:0}.config legend,.config label{font-weight:700}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatches button{width:44px;height:44px;min-height:0;padding:0;background:var(--chip);border:2px solid #89796c}.swatches button[aria-pressed=true]{background:var(--chip);outline:2px solid #eeb69c;outline-offset:2px}.color-note{display:block;color:var(--muted);margin:7px 0;font-size:.88rem}.color-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-extra label{display:grid;gap:4px;min-width:0}.color-extra input,#finish,.config select{width:100%}.color-extra input[type=color]{padding:4px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skirting-choice{display:grid;gap:4px;margin-top:12px}.choices label{display:grid;gap:4px;min-width:0}.quote{display:block;margin-top:16px;padding:12px 16px;border-radius:5px;background:#ebbea4;color:#2b1d17;text-decoration:none;font-weight:700;text-align:center}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.config{padding:16px}}
 @media(prefers-reduced-motion:reduce){.leaf,.room{transition:none}}
 #pattern-editor{width:min(1180px,calc(100vw - 16px));height:min(94dvh,1040px);max-width:none;max-height:none;background:#211c19;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:0;overflow:hidden}
@@ -110,18 +124,43 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 .handle-cards svg .kh{fill:#0009}
 #frame-swatches button.match{background:linear-gradient(135deg,var(--door,#eee8dc) 50%,var(--door,#eee8dc) 50%);position:relative}
 #frame-swatches button.match::after{content:"=";position:absolute;inset:0;display:grid;place-items:center;font:700 1.1rem "Hanken Grotesk",sans-serif;color:#0008;mix-blend-mode:multiply}
+#catalog-pattern-preview{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#2d231dbf;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #fff5);pointer-events:none}
+#catalog-pattern-preview[hidden],.catalog-pattern-cards button[hidden]{display:none}
+.catalog-patterns{margin-top:14px;border:1px solid var(--rule);border-radius:8px;padding:10px}
+.catalog-patterns summary{cursor:pointer;font-weight:700}
+.catalog-patterns label{display:grid;gap:4px;margin:10px 0 8px;font-size:.9rem}
+.catalog-pattern-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:330px;overflow:auto;padding:3px}
+.catalog-pattern-cards button{display:grid;grid-template-rows:auto auto 1fr;align-content:start;gap:4px;text-align:left;padding:4px;min-width:0}
+.catalog-pattern-cards img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#56483d}
+.catalog-pattern-cards strong{font-size:.78rem;overflow-wrap:anywhere}
+.catalog-pattern-cards small{font-size:.72rem}
+#finish[hidden]{display:none}
+.advanced-colors summary{cursor:pointer;font-size:.9rem;color:var(--muted);width:fit-content;padding:6px 0}
+.advanced-colors .color-extra{margin-top:8px}
+#selected-door-color{color:var(--ink);font-weight:600}
+#compare-reference{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;pointer-events:none;clip-path:inset(0 calc(100% - var(--compare-reveal,50%)) 0 0)}
+#stage:not([data-view="3d"]) #compare-reference,#compare-reference[hidden],#compare-tools[hidden]{display:none}
+#compare-tools{flex:1 0 100%;display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:8px;align-items:center}
+#compare-slider{width:100%;padding:0;min-height:32px;accent-color:var(--accent)}
+@media(max-width:420px){#compare-tools{grid-template-columns:auto minmax(80px,1fr)}#compare-clear{grid-column:1/-1;justify-self:start}}
 </style>
 </head>
 <body>
 <header class="site-head"><a class="brand" href="index.html">MAYT</a><nav aria-label="Site"><a href="index.html">Ana sayfa</a><a href="koleksiyon.html">Koleksiyon</a><a href="ic-kapi-imalati.html">İç Kapı İmalatı</a><a href="blog/">Blog</a><a href="sss.html">SSS</a></nav></header>
 <main>
 <h1>Kapını Tasarla</h1>
+<noscript><p>Etkileşimli 2B ve 3B çizim için JavaScript gerekir. <a href="koleksiyon.html">İç kapı modellerini</a> ve <a href="ic-kapi-imalati.html">özel ölçü üretim sürecini</a> inceleyebilirsiniz.</p></noscript>
 <p class="intro">İç mekan kapını online tasarla: rengi, deseni, kulpu ve kasayı seç; oda kapını önden veya üç boyutlu olarak incele. Beğendiğin tasarım için <a href="ic-kapi-imalati.html">özel ölçü iç kapı imalatı</a> teklifi al.</p>
 <div class="layout">
 <section class="preview" aria-label="Kapı önizlemesi">
 <div class="toolbar"><span id="view-label">Önden görünüm</span><div role="group" aria-label="Görünüm"><button type="button" id="view-2d" aria-pressed="true">2B</button> <button type="button" id="view-3d" aria-pressed="false">3B</button></div></div>
-<div id="stage" data-view="2d" data-open="false" aria-hidden="true"><div id="real-stage"></div><div class="dims" aria-hidden="true"><span class="dim-w">900 mm</span><span class="dim-h">2100 mm</span></div><div class="room"><div class="wall"></div><div class="floor"></div><div class="opening"></div><div class="leaf"><div class="pattern"></div><svg id="custom-pattern" viewBox="0 0 900 2100" preserveAspectRatio="none" hidden><g></g></svg><div class="hardware"></div></div></div></div>
-<div class="controls" id="orbit" hidden aria-label="3B görünüm kontrolleri"><button type="button" data-turn="-30">Sola döndür</button><button type="button" data-turn="30">Sağa döndür</button><button type="button" id="detail-view" aria-pressed="false">Kulp detay&#305;</button><button type="button" id="camera-reset">G&#246;r&#252;n&#252;m&#252; s&#305;f&#305;rla</button><button type="button" id="door-action">Kapıyı aç</button><button type="button" id="light-toggle" aria-pressed="true">Oda ışığı: açık</button><label class="wall-pick">Duvar <select id="wall-color" aria-label="Duvar rengi"><option value="cream">Krem</option><option value="white">Kırık beyaz</option><option value="greige">Gri bej</option><option value="sage">Adaçayı</option><option value="blue">Puslu mavi</option><option value="anthracite">Antrasit</option></select></label><button type="button" id="snapshot">Görüntüyü indir</button></div>
+<div id="stage" data-view="2d" data-open="false" aria-hidden="true"><div id="real-stage"></div><img id="compare-reference" alt="" hidden><div class="skirting-preview"></div><div class="dims" aria-hidden="true"><span class="dim-w">900 mm</span><span class="dim-h">2100 mm</span></div><div class="room"><div class="wall"></div><div class="floor"></div><div class="opening"></div><div class="leaf"><div class="pattern"></div><svg id="catalog-pattern-preview" viewBox="0 0 200 400" preserveAspectRatio="none" hidden></svg><svg id="custom-pattern" viewBox="0 0 900 2100" preserveAspectRatio="none" hidden><g></g></svg><div class="hardware"></div></div></div></div>
+<div class="controls" id="orbit" hidden aria-label="3B görünüm kontrolleri"><label class="wall-pick">Bakış açısı <select id="camera-preset"><option value="">Serbest</option><option value="front">Önden</option><option value="diagonal">Çapraz</option><option value="back">Arkadan</option></select></label>
+<label class="wall-pick">Mekân <select id="room-preset"><option value="">Özel</option><option value="warm">Sıcak meşe</option><option value="light">Aydınlık galeri</option><option value="evening">Akşam antrasit</option></select></label>
+<button type="button" data-turn="-30">Sola döndür</button><button type="button" data-turn="30">Sağa döndür</button><button type="button" id="detail-view" aria-pressed="false">Kulp detay&#305;</button><button type="button" id="camera-reset">G&#246;r&#252;n&#252;m&#252; s&#305;f&#305;rla</button><button type="button" id="door-action">Kapıyı aç</button><button type="button" id="light-toggle" aria-pressed="true">Oda ışığı: açık</button><label class="wall-pick">Duvar <select id="wall-color" aria-label="Duvar rengi"><option value="cream">Krem</option><option value="white">Kırık beyaz</option><option value="greige">Gri bej</option><option value="sage">Adaçayı</option><option value="blue">Puslu mavi</option><option value="anthracite">Antrasit</option></select></label><button type="button" id="snapshot">Görüntüyü indir</button>
+<button type="button" id="compare-save">Karşılaştırma için kaydet</button>
+<small id="compare-status" role="status"></small>
+<div id="compare-tools" hidden><label for="compare-slider">Referans / Canlı</label><input id="compare-slider" type="range" min="0" max="100" value="50"><button type="button" id="compare-clear">Referansı kaldır</button></div></div>
 <p class="model-note" id="model-note" hidden>Kapıya tıkla: aç/kapat · Tekerlek: yakınlaştır · Orta tuş + sürükle: döndür · Shift + orta tuş: yatır · Ctrl + orta tuş / sağ tuş: kaydır · Çift tık: sıfırla<br>Dokunmatik: tek parmak döndür · iki parmak yakınlaştır/kaydır<br>Referans kanat · 900 × 2100 × 42 mm</p>
 </section>
 <section class="config" aria-labelledby="config-title">
@@ -135,23 +174,34 @@ main{width:min(1430px,100%);margin:auto;padding:24px clamp(16px,5vw,72px) 48px}h
 <button type="button" data-finish="walnut" style="--chip:#80583c" aria-label="Ceviz"></button>
 <button type="button" data-finish="black" style="--chip:#18191a" aria-label="Siyah · RAL 9005"></button>
 </div>
-<select id="finish" aria-label="Renk ve yüzey">
+<select id="finish" hidden>
 <option value="white">Kırık beyaz · RAL 9010</option><option value="beige">Gri bej · RAL 1019</option><option value="anthracite">Antrasit · RAL 7016</option><option value="walnut">Ceviz</option><option value="black">Siyah · RAL 9005</option><option value="custom">Özel renk</option><option value="ral">RAL kodu</option>
 </select>
+<p class="color-note" id="selected-door-color" aria-live="polite"></p>
+<details class="advanced-colors">
+<summary>Diğer renk seçenekleri</summary>
 <div class="color-extra">
 <label for="custom">Özel ton<input id="custom" type="color" value="#f1ede2"></label>
 <label for="ral">RAL kodu<input id="ral" type="text" inputmode="numeric" maxlength="14" placeholder="Örn. 7016" aria-describedby="ral-note"></label>
 </div>
 <small class="color-note" id="ral-note" aria-live="polite">Ekrandaki renkler yaklaşık tonlardır.</small>
+</details>
 </fieldset>
-<fieldset class="pattern-pick"><legend>Kapı deseni</legend><div class="pattern-cards" id="pattern-cards" role="group" aria-label="Kapı deseni"></div><label for="pattern" class="sr-only">Kapı deseni<select id="pattern"><option value="plain">Düz</option><option value="atlas">Atlas · Çapraz çizgiler</option><option value="panel">İki panelli</option><option value="line">Dikey çizgili</option><option value="custom" disabled>Kendi çizimim</option></select></label></fieldset>
+<fieldset class="pattern-pick"><legend>Kapı deseni</legend><div class="pattern-cards" id="pattern-cards" role="group" aria-label="Kapı deseni"></div><label for="pattern" class="sr-only">Kapı deseni<select id="pattern"><option value="plain">Düz</option><option value="atlas">Atlas · Çapraz çizgiler</option><option value="panel">İki panelli</option><option value="line">Dikey çizgili</option><option value="custom" disabled>Kendi çizimim</option></select></label>
+<details class="catalog-patterns" open>
+<summary>Koleksiyon desenleri</summary>
+<label for="catalog-pattern-filter">Kapı türü<select id="catalog-pattern-filter"><option value="">Tüm modeller</option><option value="lake">Lake</option><option value="panel">Panel</option><option value="pvc">PVC</option><option value="melamin">Melamin</option><option value="kaplama">Kaplama</option></select></label>
+<div class="catalog-pattern-cards" id="catalog-pattern-cards" role="group" aria-label="Koleksiyon modelleri"></div>
+<p class="color-note" id="catalog-pattern-note" aria-live="polite"></p>
+</details>
+</fieldset>
 <fieldset class="pattern-pick"><legend>Kulp modeli</legend><div class="pattern-cards handle-cards" id="handle-cards" role="group" aria-label="Kulp modeli"></div><label for="handle" class="sr-only">Kulp modeli<select id="handle"><option value="lever">Klasik L kol</option><option value="roundbar">Yuvarlak çubuk kol</option><option value="flat">Yassı kol</option><option value="square">Kare rozetli kol</option><option value="round">Topuz</option><option value="pull">Dikey çekme kulbu · yuvarlak</option><option value="pullsq">Dikey çekme kulbu · köşeli</option></select></label></fieldset>
 <fieldset class="pattern-pick"><legend>Kasa rengi</legend><div class="swatches" id="frame-swatches" role="group" aria-label="Kasa rengi"></div><small class="color-note" id="frame-note"></small><label for="frame-color" class="sr-only">Kasa rengi<select id="frame-color"><option value="match">Kapıyla aynı ton</option><option value="white" data-color="#f1ede2">Kırık beyaz</option><option value="beige" data-color="#a48f7a">Gri bej</option><option value="anthracite" data-color="#383e42">Antrasit</option><option value="black" data-color="#18191a">Siyah</option><option value="walnut" data-color="#80583c">Ceviz</option><option value="oak" data-color="#b48a5e">Meşe</option></select></label></fieldset>
 <div class="choices">
 <label for="handle-finish">Kulp rengi<select id="handle-finish"><option value="black" data-metal="#262626" data-r=".55" data-m=".25">Mat siyah</option><option value="chrome" data-metal="#e8ebee" data-r=".1" data-m="1">Parlak krom</option><option value="satin" data-metal="#c4c7c9" data-r=".38" data-m="1">Saten nikel / inox</option><option value="brass" data-metal="#e6cd8e" data-r=".2" data-m="1">Parlak pirinç</option><option value="gold" data-metal="#dcc69c" data-r=".45" data-m="1">Mat altın</option><option value="bronze" data-metal="#6f4f36" data-r=".5" data-m="1">Antik bronz</option><option value="graphite" data-metal="#55585b" data-r=".4" data-m="1">Füme grafit</option><option value="white" data-metal="#efeee9" data-r=".5" data-m="0">Mat beyaz</option></select></label>
 <label for="frame">Kasa modeli<select id="frame"><option value="flat" data-width="9px">Düz pervaz · 70 mm</option><option value="wide" data-width="13px">Geniş düz pervaz · 100 mm</option><option value="classic" data-width="10px">Klasik profilli pervaz</option><option value="bombe" data-width="9px">Bombeli pervaz</option><option value="bevel" data-width="10px">Pahlı modern pervaz</option><option value="flush" data-width="3px">Gizli kasa · pervazsız</option></select></label>
 </div>
-<button type="button" class="edit-pattern" id="open-editor">Kendi desenini oluştur</button>
+<label class="skirting-choice" for="skirting-color">Süpürgelik rengi<select id="skirting-color"><option value="cream" data-color="#ebe4d8">Kırık beyaz</option><option value="match">Kasayla aynı ton</option><option value="beige" data-color="#a48f7a">Gri bej</option><option value="oak" data-color="#b48a5e">Meşe</option><option value="walnut" data-color="#80583c">Ceviz</option><option value="anthracite" data-color="#383e42">Antrasit</option><option value="black" data-color="#18191a">Siyah</option></select></label><button type="button" class="edit-pattern" id="open-editor">Kendi desenini oluştur</button>
 <small class="color-note">Tasarım önizlemesidir. Üretim seçeneklerini ve renk numunesini MAYT ile netleştirebilirsin.</small>
 <a class="quote" id="quote" href="https://wa.me/905352418906" target="_blank" rel="noopener">WhatsApp’tan teklif iste</a>
 </section>
@@ -183,6 +233,8 @@ const handle = document.getElementById("handle");
 const handleFinish = document.getElementById("handle-finish");
 const frame = document.getElementById("frame");
 const frameColor = document.getElementById("frame-color");
+const skirtingColor = document.getElementById("skirting-color");
+skirtingColor.addEventListener("change", render);
 const custom = document.getElementById("custom");
 const ral = document.getElementById("ral");
 const note = document.getElementById("ral-note");
@@ -191,6 +243,7 @@ const orbit = document.getElementById("orbit");
 const doorAction = document.getElementById("door-action");
 const detailView = document.getElementById("detail-view");
 detailView.addEventListener("click", () => {
+  document.getElementById("camera-preset").value = "";
   const active = stage.dataset.detail !== "true";
   stage.dataset.detail = String(active);
   detailView.setAttribute("aria-pressed", String(active));
@@ -219,7 +272,9 @@ function render(){
   document.getElementById("handle-cards")?.style.setProperty("--door", shade);
   document.getElementById("frame-swatches")?.style.setProperty("--door", shade);
   document.getElementById("handle-cards")?.style.setProperty("--metal", handleFinish.selectedOptions[0]?.dataset.metal || "#262626");
-  stage.style.setProperty("--frame", frameColor.selectedOptions[0].dataset.color || shade);
+  const casingShade = frameColor.selectedOptions[0].dataset.color || shade;
+  stage.style.setProperty("--frame", casingShade);
+  stage.style.setProperty("--skirting", skirtingColor.selectedOptions[0].dataset.color || casingShade);
   stage.style.setProperty("--frame-width", frameOption.dataset.width || "9px");
   stage.style.setProperty("--metal", handleFinish.selectedOptions[0].dataset.metal);
   stage.dataset.finish = finish.value;
@@ -230,6 +285,8 @@ function render(){
   let colourLabel = finish.selectedOptions[0].textContent;
   if(finish.value === "custom") colourLabel += " " + custom.value.toUpperCase();
   if(finish.value === "ral" && usableCode) colourLabel = "RAL " + code.toUpperCase();
+  const selectedDoorColor = document.getElementById("selected-door-color");
+  if(selectedDoorColor.textContent !== colourLabel) selectedDoorColor.textContent = colourLabel;
   let hint = "Ekrandaki renkler yaklaşık tonlardır.";
   if(finish.value === "ral"){
     if(!usableCode) hint = "Örn. 7016 gibi bir RAL kodu gir.";
@@ -241,13 +298,24 @@ function render(){
     "Renk: " + colourLabel,
     "Desen: " + pattern.selectedOptions[0].textContent,
     "Kulp: " + handle.selectedOptions[0].textContent + " · " + handleFinish.selectedOptions[0].textContent,
-    "Kasa: " + frameOption.textContent + " · " + frameColor.selectedOptions[0].textContent
+    "Kasa: " + frameOption.textContent + " · " + frameColor.selectedOptions[0].textContent,
+    "Süpürgelik rengi: " + skirtingColor.selectedOptions[0].textContent
   ].join("\n");
   document.getElementById("quote").href = "https://wa.me/905352418906?text=" + encodeURIComponent(message);
   notifyStudio3D();
 }
 
+let sceneModule;
 function setView(is3D){
+  if (is3D && !sceneModule) {
+    const host = document.getElementById("real-stage");
+    host.textContent = "3B görünüm yükleniyor…";
+    host.classList.add("webgl-message");
+    sceneModule = import("./studio-3d.js?v=20261211f").catch(() => {
+      host.textContent = "3B görünüm yüklenemedi. Yeniden denemek için 2B ve ardından 3B düğmesine basın.";
+      sceneModule = undefined;
+    });
+  }
   stage.dataset.view = is3D ? "3d" : "2d";
   document.getElementById("view-2d").setAttribute("aria-pressed", String(!is3D));
   document.getElementById("view-3d").setAttribute("aria-pressed", String(is3D));
@@ -286,6 +354,7 @@ function patternThumb(value){
 function buildPatternCards(){
   patternCards.innerHTML = "";
   for (const opt of pattern.options) {
+    if (opt.value.startsWith("catalog-")) continue;
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.value = opt.value;
@@ -360,17 +429,80 @@ doorAction.addEventListener("click", () => {
   doorAction.textContent = opening ? "Kapıyı kapat" : "Kapıyı aç";
 });
 stage.dataset.sound = "on"; // ses her zaman açık
-document.getElementById("wall-color").addEventListener("change", e => { stage.dataset.wall = e.target.value; notifyStudio3D(); });
+const wallColor = document.getElementById("wall-color");
+const roomPreset = document.getElementById("room-preset");
+const roomLooks = {
+  warm: {wall:"cream", floor:"honey", night:false},
+  light: {wall:"white", floor:"pale", night:false},
+  evening: {wall:"anthracite", floor:"dark", night:true}
+};
+wallColor.addEventListener("change", () => {
+  roomPreset.value = "";
+  stage.dataset.wall = wallColor.value;
+  notifyStudio3D();
+});
+roomPreset.addEventListener("change", () => {
+  const look = roomLooks[roomPreset.value] || {wall:wallColor.value,floor:"honey",night:stage.dataset.night === "true"};
+  wallColor.value = look.wall;
+  stage.dataset.wall = look.wall;
+  stage.dataset.floor = look.floor;
+  setRoomLight(look.night);
+});
 document.getElementById("snapshot").addEventListener("click", () => window.dispatchEvent(new Event("mayt:snapshot")));
 const lightToggle = document.getElementById("light-toggle");
-lightToggle.addEventListener("click", () => {
-  const night = stage.dataset.night !== "true";
+function setRoomLight(night){
   stage.dataset.night = String(night);
   lightToggle.setAttribute("aria-pressed", String(!night));
   lightToggle.textContent = night ? "Oda ışığı: kapalı" : "Oda ışığı: açık";
   notifyStudio3D();
+}
+lightToggle.addEventListener("click", () => {
+  roomPreset.value = "";
+  setRoomLight(stage.dataset.night !== "true");
+});
+
+const compareImage = document.getElementById("compare-reference");
+const compareTools = document.getElementById("compare-tools");
+const compareSlider = document.getElementById("compare-slider");
+const compareSave = document.getElementById("compare-save");
+const compareStatus = document.getElementById("compare-status");
+const compareClear = document.getElementById("compare-clear");
+let referenceUrl;
+function setCompareReveal(){
+  stage.style.setProperty("--compare-reveal", compareSlider.value + "%");
+}
+compareSlider.addEventListener("input", setCompareReveal);
+compareSave.addEventListener("click", () => {
+  if (!stage.classList.contains("gl-ok")) {
+    compareStatus.textContent = "3B önizleme hazır olduğunda tekrar deneyin.";
+    return;
+  }
+  compareSave.disabled = true;
+  window.dispatchEvent(new CustomEvent("mayt:compare", {detail: blob => {
+    compareSave.disabled = false;
+    if (!blob) {
+      compareStatus.textContent = "Referans görüntüsü alınamadı.";
+      return;
+    }
+    if (referenceUrl) URL.revokeObjectURL(referenceUrl);
+    referenceUrl = URL.createObjectURL(blob);
+    compareImage.src = referenceUrl;
+    compareImage.hidden = compareTools.hidden = false;
+    compareSlider.value = 50;
+    setCompareReveal();
+    compareStatus.textContent = "Referans solda. Tasarımı değiştirerek sağda karşılaştır.";
+  }}));
+});
+compareClear.addEventListener("click", () => {
+  compareImage.hidden = compareTools.hidden = true;
+  compareImage.removeAttribute("src");
+  URL.revokeObjectURL(referenceUrl);
+  referenceUrl = undefined;
+  compareStatus.textContent = "";
+  compareSave.focus();
 });
 function rotateTo(angle){
+  document.getElementById("camera-preset").value = "";
   yaw = angle % 360;
   room.style.setProperty("--yaw", yaw + "deg");
   notifyStudio3D();
@@ -388,6 +520,7 @@ const touches = new Map();
 let pinch;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function updateCamera(){
+  cameraPreset.value = "";
   stage.dataset.pitch = pitch;
   stage.dataset.roll = roll;
   stage.dataset.zoom = zoom;
@@ -395,11 +528,23 @@ function updateCamera(){
   stage.dataset.panY = panY;
   notifyStudio3D();
 }
+const cameraPreset = document.getElementById("camera-preset");
+const cameraAngles = {front:[0,0], diagonal:[-35,10], back:[180,0]};
 function resetCamera(){
   pitch = 8; roll = 0; zoom = 1; panX = 0; panY = 0;
   rotateTo(-12);
   updateCamera();
 }
+cameraPreset.addEventListener("change", () => {
+  const value = cameraPreset.value;
+  if (!value) return;
+  const [angle, elevation] = cameraAngles[value];
+  pitch = elevation; roll = 0; zoom = 1; panX = 0; panY = 0;
+  if(stage.dataset.detail === "true") detailView.click();
+  rotateTo(angle);
+  updateCamera();
+  cameraPreset.value = value;
+});
 document.getElementById("camera-reset").addEventListener("click", resetCamera);
 stage.addEventListener("dblclick", event => { if(stage.dataset.view === "3d"){ event.preventDefault(); resetCamera(); } });
 stage.addEventListener("wheel", event => {
@@ -477,6 +622,6 @@ stage.addEventListener("pointercancel", endPointer);
 render();
 </script>
 <script type="module" src="sketch-editor.js?v=20261211c"></script>
-<script type="module" src="studio-3d.js?v=20261211c"></script>
+<script type="module" src="studio-catalog-cards.js"></script>
 </body>
 </html>

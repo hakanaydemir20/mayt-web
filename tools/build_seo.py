@@ -9,8 +9,8 @@ BIZ = {"@type": "HomeAndConstructionBusiness", "@id": SITE + "#business", "name"
        "address": {"@type": "PostalAddress", "streetAddress": "Seyhan Mah. 643. Sok. No:18", "addressLocality": "Buca",
                    "addressRegion": "İzmir", "postalCode": "35380", "addressCountry": "TR"}}
 
-NAV = [("index.html", "Ana sayfa"), ("koleksiyon.html", "Koleksiyon"), ("ic-kapi-imalati.html", "İç Kapı İmalatı"),
-       ("kapini-tasarla.html", "Kapını Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("index.html#iletisim", "İletişim")]
+NAV = [("./", "Ana sayfa"), ("koleksiyon.html", "Koleksiyon"), ("ic-kapi-imalati.html", "İç Kapı İmalatı"),
+       ("kapini-tasarla.html", "Kapını Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("./#iletisim", "İletişim")]
 
 def page(path, title, desc, body, schema, crumbs, active, og_type="website", extra_head=""):
     depth = path.count("/")
@@ -18,9 +18,9 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
     url = SITE + (path[:-10] if path.endswith("index.html") else path)
     nav = "".join(f'<a href="{pre}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     crumb_html = '<nav class="crumbs" aria-label="Sayfa yolu"><ol>' + "".join(
-        f'<li><a href="{pre}{h}">{t}</a></li>' if h else f'<li aria-current="page">{t}</li>' for h, t in crumbs) + "</ol></nav>"
+        f'<li><a href="{pre}{'./' if h == 'index.html' else h}">{t}</a></li>' if h else f'<li aria-current="page">{t}</li>' for h, t in crumbs) + "</ol></nav>"
     crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": t, **({"item": SITE + (h[:-10] if h.endswith("index.html") else h)} if h else {"item": url})}
+        {"@type": "ListItem", "position": i + 1, "name": t, **({"item": SITE + ("" if h in ("./", "index.html") else h)} if h else {"item": url})}
         for i, (h, t) in enumerate(crumbs)]}
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in [*schema, crumb_ld])
     doc = f'''<!doctype html>
@@ -39,7 +39,14 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahşap iç kapı ve MAYT Kapı logosu">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{SITE}og-image.jpg">
+<meta name="twitter:image:alt" content="Ahşap iç kapı ve MAYT Kapı logosu">
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -49,7 +56,7 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="{pre}index.html" aria-label="MAYT Kapı ana sayfa">MAYT</a>
+<a class="brand" href="{pre or './'}" aria-label="MAYT Kapı ana sayfa">MAYT</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
 <nav class="menu" id="menu" aria-label="Ana menü">{nav}</nav>
 <a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp'tan teklif al</a>
@@ -289,7 +296,7 @@ for p in POSTS:
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"][:110], "description": p["desc"],
            "datePublished": DATE, "dateModified": DATE, "inLanguage": "tr-TR", "mainEntityOfPage": url,
            "image": SITE + "og-image.jpg", "author": {"@type": "Organization", "name": "MAYT Kapı", "url": SITE},
-           "publisher": {"@type": "Organization", "name": "MAYT Kapı", "logo": {"@type": "ImageObject", "url": SITE + "og-image.jpg"}}}
+           "publisher": {"@type": "Organization", "name": "MAYT Kapı"}}
     page(f"blog/{p['slug']}.html", p["title"], p["desc"], body, [art],
          [("index.html", "Ana sayfa"), ("blog/", "Blog"), ("", p["h1"].split(":")[0])], "blog/", "article",
          f'<meta property="article:published_time" content="{DATE}">\n')
@@ -365,10 +372,9 @@ page("ic-kapi-imalati.html", "İzmir İç Kapı İmalatı | Özel Ölçü Oda Ka
      [("index.html", "Ana sayfa"), ("", "İç kapı imalatı")], "ic-kapi-imalati.html")
 
 # ---------------- SITEMAP ----------------
-urls = [("", "1.0", "weekly"), ("koleksiyon.html", "0.9", "weekly"), ("ic-kapi-imalati.html", "0.9", "monthly"),
-        ("kapini-tasarla.html", "0.8", "monthly"), ("blog/", "0.7", "weekly"), ("sss.html", "0.6", "monthly")] + \
-       [(f"blog/{p['slug']}.html", "0.6", "monthly") for p in POSTS]
+urls = ["", "koleksiyon.html", "ic-kapi-imalati.html", "kapini-tasarla.html", "blog/", "sss.html"]
+urls += [f"blog/{post['slug']}.html" for post in POSTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in urls) + "</urlset>\n"
+    f"  <url><loc>{SITE}{url}</loc><lastmod>{DATE}</lastmod></url>\n" for url in urls) + "</urlset>\n"
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
 print("ok", len(POSTS), "posts")
