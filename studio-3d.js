@@ -240,7 +240,7 @@ function init() {
   // Arka oda (açıklıktan görünen)
   const BD = 3.6;
   const back = shellPlane(backWall, 6, WH, 0, WH / 2, -WZ - BD);
-  for (const s of [-1, 1]) shellPlane(backWall, BD, WH, s * 2.6, WH / 2, -WZ - BD / 2, -s * Math.PI / 2);
+  const backSides = [-1, 1].map(s => shellPlane(backWall, BD, WH, s * 2.6, WH / 2, -WZ - BD / 2, -s * Math.PI / 2));
   shellPlane(ceilMat, 5.2, BD, 0, WH, -WZ - BD / 2, 0, Math.PI / 2);
   // Ön oda (kameranın bulunduğu)
   const FD = 6;
@@ -386,12 +386,14 @@ function init() {
     }
     return grp;
   }
-  pottedPlant(-1.4, -WZ - BD + .5, 1.05, 1);
+  const salonBack = new THREE.Group(); // arka oda eşyaları (oda tipine göre değişir)
+  room.add(salonBack);
+  salonBack.add(pottedPlant(-1.4, -WZ - BD + .5, 1.05, 1));
   pottedPlant(-2.55, WZ + .35, .8, 5);   // ön oda, konsolun yanı
   const fabric = new THREE.MeshStandardMaterial({ color: "#7d8a86", roughness: 1 });
-  rbox(room, fabric, .9, .23, -WZ - BD + .45, 1.6, .2, .5, .05, 3);
-  rbox(room, fabric, .9, .5, -WZ - BD + .24, 1.6, .4, .14, .05, 3);
-  for (const sx of [-.75, .75]) rbox(room, fabric, .9 + sx, .36, -WZ - BD + .4, .14, .3, .6, .05, 3);
+  rbox(salonBack, fabric, .9, .23, -WZ - BD + .45, 1.6, .2, .5, .05, 3);
+  rbox(salonBack, fabric, .9, .5, -WZ - BD + .24, 1.6, .4, .14, .05, 3);
+  for (const sx of [-.75, .75]) rbox(salonBack, fabric, .9 + sx, .36, -WZ - BD + .4, .14, .3, .6, .05, 3);
 
   /* ---------- Kasa, pervaz, stop ---------- */
   const frame = new THREE.Group();
@@ -498,6 +500,7 @@ function init() {
 
   /* ---------- Kanat ---------- */
   const pivot = new THREE.Group();
+  let leafW = W, doorKind = "single"; // kapı tipi: single | glass | sliding | double
   pivot.position.set(hingeX, gapB, hingeZ);
   scene.add(pivot);
   const leafLocal = new THREE.Vector3(gapS, 0, leafZ - hingeZ); // kanat sol-alt köşesi (pivot içinde)
@@ -553,6 +556,23 @@ function init() {
     if (kind === "atlas") for (const [a, b] of [[106, 36], [232, 162], [358, 288]]) paths.push({ pts: [[20, a], [180, b]] });
     if (kind === "panel") for (const [t, b] of [[35, 188], [213, 365]]) paths.push({ pts: [[25, t], [175, t], [175, b], [25, b]], closed: true });
     if (kind === "line") for (const x of [35, 61, 87, 113, 139, 165]) paths.push({ pts: [[x, 31], [x, 370]] });
+    // Yeni MAYT desenleri (2026-12)
+    if (kind === "frame") paths.push({ pts: [[30, 40], [170, 40], [170, 360], [30, 360]], closed: true });
+    if (kind === "hline") for (const y of [80, 130, 180, 230, 280, 330]) paths.push({ pts: [[22, y], [178, y]] });
+    if (kind === "arch") {
+      const pts = [[40, 370], [40, 150]];
+      for (let i = 1; i < 24; i++) { const t = Math.PI - i / 24 * Math.PI; pts.push([100 + 60 * Math.cos(t), 150 - 60 * Math.sin(t)]); }
+      pts.push([160, 150], [160, 370]);
+      paths.push({ pts, closed: true });
+    }
+    if (kind === "grid") {
+      for (const x of [70, 130]) paths.push({ pts: [[x, 30], [x, 370]] });
+      for (const y of [100, 170, 240, 310]) paths.push({ pts: [[20, y], [180, y]] });
+    }
+    if (kind === "diamond") {
+      paths.push({ pts: [[100, 40], [170, 200], [100, 360], [30, 200]], closed: true });
+      paths.push({ pts: [[100, 105], [142, 200], [100, 295], [58, 200]], closed: true });
+    }
     if (kind === "custom") {
       // Çizim aracı: mm cinsinden çoklu çizgiler (kapı 900 × 2100, üstten ölçülü)
       let polys = [];
@@ -622,10 +642,12 @@ function init() {
 
   /* ---------- Menteşeler (gizli olmayan, çift boğumlu) ---------- */
   const hingeR = .0075;
+  const hingeParts = [];
   for (const y of [.25, 1.06, 1.86]) {
     const knuckle = .052, split = .0015;
     const lower = mesh(cylinder(hingeR, knuckle, 28), steel, frame, hingeX, y - knuckle / 2 - split / 2, hingeZ);
     const upper = mesh(cylinder(hingeR, knuckle, 28), steel, pivot, 0, y - gapB + knuckle / 2 + split / 2, 0);
+    hingeParts.push(lower, upper);
     const cap = new THREE.SphereGeometry(hingeR, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2);
     mesh(cap, steel, upper, 0, knuckle / 2, 0).scale.y = .45;
     const bottomCap = mesh(cap, steel, lower, 0, -knuckle / 2, 0);
@@ -635,10 +657,10 @@ function init() {
 
   /* ---------- Kilit karşılığı, kilit alın sacı ---------- */
   const edgeX = leafLocal.x + W;
-  rbox(pivot, steel, edgeX + .0006, 1.05 - gapB, leafLocal.z, .0012, .2, .02, .0005, 1);
+  const latchParts = [rbox(pivot, steel, edgeX + .0006, 1.05 - gapB, leafLocal.z, .0012, .2, .02, .0005, 1)];
   const latchBolt = rbox(pivot, steel, edgeX + .003, 1.05 - gapB + .012, leafLocal.z, .006, .018, .011, .002, 2);
   const latchX = latchBolt.position.x;
-  rbox(pivot, steel, edgeX + .0016, 1.05 - gapB - .045, leafLocal.z, .002, .012, .008, .0008, 1);
+  latchParts.push(latchBolt, rbox(pivot, steel, edgeX + .0016, 1.05 - gapB - .045, leafLocal.z, .002, .012, .008, .0008, 1));
 
   /* ---------- Kulp ---------- */
   const hardware = new THREE.Group();
@@ -660,9 +682,9 @@ function init() {
     disposeChildren(hardware);
     spindles.length = 0;
     handleKind = kind;
-    const hx = leafLocal.x + W - .07, hy = 1.05 - gapB;
+    const hx = leafLocal.x + leafW - .07, hy = 1.05 - gapB;
     handleAnchor.position.set(hx, hy, leafLocal.z + D / 2);
-    for (const s of [1, -1]) {
+    for (const s of (doorKind === "sliding" ? [1] : [1, -1])) { // sürgüde arka yüz duvara bakar
       // Arka yüz döndürülmez, aynalanır: kol iki yüzde de menteşe tarafını gösterir.
       const face = new THREE.Group();
       face.position.set(hx, 0, leafLocal.z + s * D / 2);
@@ -860,6 +882,158 @@ function init() {
     };
   })();
 
+  /* ---------- Kapı tipi: tek kanat / camlı / sürgülü / çift kanat ---------- */
+  // Kanat geometrisi: w genişlik, isteğe bağlı cam boşluğu, desen dokusu u0..u1 aralığından okunur.
+  const GLASS = { side: .15, bottom: .98, top: .2 }; // cam boşluğu kenar payları (m)
+  function doorLeafGeo(w, hole, u0 = 0, u1 = 1) {
+    const sh = new THREE.Shape();
+    sh.moveTo(R, R); sh.lineTo(w - R, R); sh.lineTo(w - R, H - R); sh.lineTo(R, H - R); sh.closePath();
+    if (hole) {
+      const x0 = GLASS.side, x1 = w - GLASS.side, y0 = GLASS.bottom, y1 = H - GLASS.top;
+      const hp = new THREE.Path();
+      hp.moveTo(x0, y0); hp.lineTo(x0, y1); hp.lineTo(x1, y1); hp.lineTo(x1, y0); hp.closePath();
+      sh.holes.push(hp);
+    }
+    const g = new THREE.ExtrudeGeometry(sh, { depth: D - 2 * R, bevelEnabled: true, bevelThickness: R, bevelSize: R, bevelSegments: 3, steps: 1 });
+    g.translate(0, 0, -(D - 2 * R) / 2);
+    const p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, u0 + p.getX(i) / w * (u1 - u0), p.getY(i) / H);
+    return g;
+  }
+  const geoCache = {};
+  const geoFor = (key, make) => geoCache[key] || (geoCache[key] = make());
+  // Buzlu cam + çıtalar (iki yüzde)
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: "#eef3f2", roughness: .42, transmission: .92, thickness: .006, ior: 1.5, metalness: 0, transparent: true, opacity: .96 });
+  const glassGroup = new THREE.Group();
+  pivot.add(glassGroup);
+  {
+    const gw = W - 2 * GLASS.side, gh = H - GLASS.top - GLASS.bottom;
+    const cx = leafLocal.x + W / 2, cy = GLASS.bottom + gh / 2;
+    mesh(new THREE.BoxGeometry(gw + .01, gh + .01, .006), glassMat, glassGroup, cx, cy, leafLocal.z, false);
+    const bead = .016;
+    for (const s of [1, -1]) {
+      const z = leafLocal.z + s * (D / 2 - .004);
+      rbox(glassGroup, leafFace, cx, cy + gh / 2 - bead / 2, z, gw, bead, .012, .002, 1);
+      rbox(glassGroup, leafFace, cx, cy - gh / 2 + bead / 2, z, gw, bead, .012, .002, 1);
+      rbox(glassGroup, leafFace, cx - gw / 2 + bead / 2, cy, z, bead, gh, .012, .002, 1);
+      rbox(glassGroup, leafFace, cx + gw / 2 - bead / 2, cy, z, bead, gh, .012, .002, 1);
+    }
+  }
+  // Çift kanat: ikinci kanat sağ kasaya menteşeli, ters yöne açılır
+  const pivot2 = new THREE.Group();
+  pivot2.position.set(-hingeX, gapB, hingeZ);
+  scene.add(pivot2);
+  const halfW = W / 2 - .0015;
+  const leaf2 = mesh(doorLeafGeo(halfW, false, .5 + .0015 / W, 1), [leafFace, leafEdge], pivot2, -gapS - halfW, 0, leafLocal.z);
+  for (const y of [.25, 1.06, 1.86]) {
+    mesh(cylinder(.0075, .052, 28), steel, pivot2, 0, y - gapB + .027, 0);
+    mesh(cylinder(.0075, .052, 28), steel, pivot2, 0, y - gapB - .027, 0);
+  }
+  pivot2.visible = false;
+  // Sürgü rayı: duvarın önünde, açıklığın üstünde; kanat sağa kayar
+  const slideRail = new THREE.Group();
+  scene.add(slideRail);
+  const slideZ = WZ + .07;                       // sürgü kanadının merkez düzlemi
+  const railMat = new THREE.MeshStandardMaterial({ color: "#2a2826", roughness: .4, metalness: .8, envMap: scene.environment });
+  rbox(slideRail, railMat, (W - .06) / 2, CH + JT + .06, slideZ, 2 * W + .1, .05, .035, .004, 2);
+  for (const x of [.12, W - .12]) rbox(slideRail, railMat, -W / 2 + x, CH + .02, slideZ, .03, .08, .012, .003, 1); // askı plakaları kanatla kayar → pivot'a eklenir
+  const slideHangers = slideRail.children.splice(1);
+  for (const h of slideHangers) { h.position.x -= hingeX; h.position.y -= gapB; h.position.z = leafLocal.z; pivot.add(h); }
+  slideRail.visible = false;
+  glassGroup.visible = false;
+  for (const h of slideHangers) h.visible = false;
+
+  function applyDoorKind(kind) {
+    if (!["single", "glass", "sliding", "double"].includes(kind)) kind = "single";
+    if (kind === doorKind && leaf.geometry) return;
+    doorKind = kind;
+    const double = kind === "double", sliding = kind === "sliding";
+    leafW = double ? halfW : W;
+    leaf.geometry = double ? geoFor("half", () => doorLeafGeo(halfW, false, 0, .5 - .0015 / W))
+      : kind === "glass" ? geoFor("glass", () => doorLeafGeo(W, true)) : leafGeo;
+    glassGroup.visible = kind === "glass";
+    pivot2.visible = double;
+    slideRail.visible = sliding;
+    for (const h of slideHangers) h.visible = sliding;
+    for (const h of hingeParts) h.visible = !sliding;
+    for (const l of latchParts) l.visible = !sliding && !double;
+    // sürgü kanadı duvarın önünde durur; diğerleri kasada
+    pivot.position.z = sliding ? slideZ - leafLocal.z : hingeZ;
+    pivot.position.x = hingeX;
+    pivot.rotation.y = 0;
+    lastHandle = ""; // kulp yeniden kurulsun (konum/yüz değişti)
+  }
+
+  /* ---------- Oda tipi: salon / yatak odası / banyo (arka oda) ---------- */
+  const bedroomBack = new THREE.Group(), bathBack = new THREE.Group();
+  room.add(bedroomBack, bathBack);
+  {
+    // Yatak: başlık, baza, şilte, nevresim, yastıklar + komodin ve gece lambası
+    const bz = -WZ - BD, bx = .35;
+    const head = new THREE.MeshStandardMaterial({ color: "#8d7f6f", roughness: 1 });
+    const linen = new THREE.MeshStandardMaterial({ color: "#efe9df", roughness: .95 });
+    const duvet = new THREE.MeshStandardMaterial({ color: "#b9a68c", roughness: 1 });
+    rbox(bedroomBack, head, bx, .62, bz + .06, 1.75, 1.1, .1, .03, 3);
+    rbox(bedroomBack, oak, bx, .17, bz + 1.1, 1.66, .26, 2.0, .01, 2);
+    rbox(bedroomBack, linen, bx, .38, bz + 1.1, 1.6, .18, 1.95, .05, 3);
+    rbox(bedroomBack, duvet, bx, .48, bz + 1.35, 1.7, .06, 1.45, .03, 3);
+    for (const sx of [-.4, .4]) rbox(bedroomBack, linen, bx + sx, .53, bz + .32, .62, .14, .36, .06, 3);
+    rbox(bedroomBack, oak, bx - 1.22, .28, bz + .3, .46, .56, .42, .01, 2);
+    const lampShade = new THREE.MeshStandardMaterial({ color: "#efe2c8", roughness: .9 });
+    mesh(cylinder(.012, .3, 12), brassLike(), bedroomBack, bx - 1.22, .71, bz + .3);
+    mesh(new THREE.CylinderGeometry(.1, .14, .18, 28, 1, true), lampShade, bedroomBack, bx - 1.22, .9, bz + .3);
+  }
+  function brassLike() { return new THREE.MeshStandardMaterial({ color: "#b08d57", roughness: .35, metalness: 1, envMap: scene.environment }); }
+  // Banyo: fayans duvar/zemin, lavabo dolabı, ayna, havlu
+  function tileCanvas(w, h, cols, rows, base, grout) {
+    const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
+    const g = c.getContext("2d");
+    g.fillStyle = grout; g.fillRect(0, 0, w, h);
+    const tw = w / cols, th = h / rows;
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      const n = (noise2(k * 3.1, r * 7.7) - .5) * 10;
+      const col = new THREE.Color(base).offsetHSL(0, 0, n / 255);
+      g.fillStyle = "#" + col.getHexString();
+      g.fillRect(k * tw + 1.5, r * th + 1.5, tw - 3, th - 3);
+    }
+    return c;
+  }
+  const tileWall = new THREE.MeshPhysicalMaterial({ map: canvasTexture(tileCanvas(512, 512, 4, 8, "#e9e7e2", "#bdb7ad"), true, 1), roughness: .25, clearcoat: .6 });
+  tileWall.map.repeat.set(6, 2.8);
+  const tileFloorMat = new THREE.MeshStandardMaterial({ map: canvasTexture(tileCanvas(512, 512, 4, 4, "#8f8a83", "#5d5850"), true, 1), roughness: .5 });
+  tileFloorMat.map.repeat.set(9, 6);
+  {
+    const fl = mesh(new THREE.PlaneGeometry(5.2, BD), tileFloorMat, bathBack, 0, .0015, -WZ - BD / 2, false);
+    fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true;
+    const bz = -WZ - BD, vx = -1.0;
+    const cab = new THREE.MeshPhysicalMaterial({ color: "#3e4a4c", roughness: .5, clearcoat: .3 });
+    const top = new THREE.MeshPhysicalMaterial({ color: "#f3f1ec", roughness: .15, clearcoat: .8 });
+    rbox(bathBack, cab, vx, .55, bz + .26, 1.0, .42, .48, .006, 2);         // asma lavabo dolabı
+    rbox(bathBack, top, vx, .775, bz + .27, 1.02, .03, .5, .004, 2);
+    const bowl = mesh(lathe([[0, 0], [.2, 0], [.21, .01], [.2, .11], [.19, .12], [0, .03]], 40), top, bathBack, vx, .79, bz + .28);
+    bowl.scale.set(1, 1, .7);
+    mesh(cylinder(.011, .2, 16), steel, bathBack, vx, .89, bz + .08);       // batarya
+    mesh(cylinder(.008, .12, 16), steel, bathBack, vx, .98, bz + .13).rotation.x = Math.PI / 2;
+    const mirror = new THREE.MeshStandardMaterial({ color: "#d9dee0", roughness: .04, metalness: 1, envMap: scene.environment, envMapIntensity: 1.4 });
+    rbox(bathBack, mirror, vx, 1.55, bz + .02, .8, .9, .012, .004, 1);
+    const towel = new THREE.MeshStandardMaterial({ color: "#c9b8a0", roughness: 1 });
+    mesh(cylinder(.008, .6, 12), steel, bathBack, -2.58, 1.2, bz + 1.6).rotation.x = Math.PI / 2;
+    rbox(bathBack, towel, -2.56, 1.0, bz + 1.6, .03, .42, .5, .01, 2);
+    bathBack.add(pottedPlant(-1.75, bz + .3, .55, 9));
+  }
+  const rooms = { salon: salonBack, yatak: bedroomBack, banyo: bathBack };
+  let roomKind = "";
+  function applyRoom(kind) {
+    if (!rooms[kind]) kind = "salon";
+    if (kind === roomKind) return;
+    roomKind = kind;
+    for (const [k, g] of Object.entries(rooms)) g.visible = k === kind;
+    const m = kind === "banyo" ? tileWall : backWall;
+    back.material = m;
+    for (const p of backSides) p.material = m;
+  }
+  applyRoom("salon");
+
   /* ---------- Senkron + kamera ---------- */
   let lastHandle = "", lastPattern = "", lastFinish = "", lastFrameKey = "", lastCasing = "";
   const cam = { yaw: -.21, pitch: .14, roll: 0, zoom: 1, panX: 0, panY: 0, swing: 0, detail: 0 };
@@ -887,6 +1061,8 @@ function init() {
     const frameColor = vars.getPropertyValue("--frame").trim() || shade;
     jamb.color.set(frameColor);
     skirting.color.set(vars.getPropertyValue("--skirting").trim() || "#ebe4d8");
+    applyDoorKind(stage.dataset.doorType || "single");
+    applyRoom(stage.dataset.roomType || "salon");
     if (lastHandle !== stage.dataset.handle) { lastHandle = stage.dataset.handle; buildHardware(lastHandle); }
     applyHandleFinish();
     if (lastFinish !== stage.dataset.finish) {
@@ -944,14 +1120,14 @@ function init() {
     const r = host.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    if (ray.intersectObject(pivot, true).length) document.getElementById("door-action")?.click();
+    if (ray.intersectObjects([pivot, pivot2], true).length) document.getElementById("door-action")?.click();
   });
   host.addEventListener("pointermove", e => {
     if (e.buttons || stage.dataset.view !== "3d" || e.pointerType !== "mouse") return;
     const r = host.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    host.style.cursor = ray.intersectObject(pivot, true).length ? "pointer" : "";
+    host.style.cursor = ray.intersectObjects([pivot, pivot2], true).length ? "pointer" : "";
   });
   // Görüntüyü PNG olarak indir (2B veya 3B, o anki kadraj)
   function capture(callback) {
@@ -961,6 +1137,24 @@ function init() {
     renderer.domElement.toBlob(callback, "image/png");
   }
   window.addEventListener("mayt:compare", event => capture(event.detail));
+  // AR / 3B paylaşım için kapıyı (kasa + kanat + donanım) kapalı hâlde GLB olarak dışa aktar
+  window.addEventListener("mayt:export-glb", async event => {
+    const done = event.detail;
+    const saved = { r: pivot.rotation.y, r2: pivot2.rotation.y, x: pivot.position.x };
+    try {
+      const { GLTFExporter } = await import("./vendor/three/GLTFExporter.js");
+      pivot.rotation.y = 0; pivot2.rotation.y = 0; pivot.position.x = hingeX;
+      scene.updateMatrixWorld(true);
+      const glb = await new GLTFExporter().parseAsync([frame, pivot, pivot2, slideRail], { binary: true, onlyVisible: true, maxTextureSize: 1024 });
+      done(new Blob([glb], { type: "model/gltf-binary" }));
+    } catch (err) {
+      console.error(err);
+      done(null);
+    } finally {
+      pivot.rotation.y = saved.r; pivot2.rotation.y = saved.r2; pivot.position.x = saved.x;
+      request();
+    }
+  });
   window.addEventListener("mayt:snapshot", () => {
     capture(b => {
       if (!b) return;
@@ -1028,7 +1222,11 @@ function init() {
     latchBolt.position.x = latchX - .0062 * Math.max(door.lever / PRESS, door.bump);
     moving += Math.abs(goal.swing - cam.swing) + Math.abs(door.leverGoal - door.lever) + door.bump + Math.abs(prevSwing - cam.swing) + Math.abs(swingVel);
     if (door.want && !door.unlatched) moving += 1;
-    pivot.rotation.y = cam.swing;
+    if (doorKind === "sliding") { // sürgü: kanat raya asılı, sağa kayar
+      pivot.rotation.y = 0;
+      pivot.position.x = hingeX + (cam.swing / OPEN) * (W - .06);
+    } else { pivot.rotation.y = cam.swing; pivot.position.x = hingeX; }
+    pivot2.rotation.y = -cam.swing;
     if (Math.abs(nightGoal - night) > 1e-3) {
       night += (nightGoal - night) * (reduce ? 1 : 1 - Math.exp(-dt * 4));
       if (Math.abs(nightGoal - night) < 2e-3) night = nightGoal;

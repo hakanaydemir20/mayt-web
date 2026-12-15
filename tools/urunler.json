@@ -1,0 +1,80 @@
+{
+  "_aciklama": "Ürün kategorileri ve ürün kartları. Yeni ürün eklemek için ilgili kategorinin 'urunler' listesine {\"ad\", \"gorsel\", \"aciklama\"} ekle, görseli gorseller/ klasörüne koy ve 'python tools/build_seo.py .' çalıştır. Görseli olmayan kategoriler sayfada 'fotoğraflar ekleniyor' notuyla görünür.",
+  "kategoriler": [
+    {
+      "slug": "koleksiyon.html",
+      "ad": "İç kapı",
+      "kisa": "Lake, panel, kaplama, melamin ve PVC iç kapılar; özel ölçü, kasa ve pervazla.",
+      "kapak": "gorseller/matrix-beyaz.jpg",
+      "hazir": true
+    },
+    {
+      "slug": "mutfak-dolabi.html",
+      "ad": "Mutfak",
+      "baslik": "İzmir'de özel ölçü mutfak dolabı",
+      "seo_title": "İzmir Mutfak Dolabı | Özel Ölçü Mutfak İmalatı — MAYT",
+      "seo_desc": "İzmir Buca'da özel ölçü mutfak dolabı imalatı: alt ve üst dolap, boy dolap, tezgâh ve tezgâh arası seçenekleri. Mutfağını 3B tasarla, teklif al.",
+      "kisa": "Ölçüne göre alt, üst ve boy dolaplar; tezgâh ve tezgâh arası seçenekleri.",
+      "giris": "Mutfağınızı duvar ölçülerinize, kullanım alışkanlıklarınıza ve tarzınıza göre üretiyoruz. Alt ve üst dolaplar, boy dolaplar, ankastre beyaz eşya yerleşimi, tezgâh ve tezgâh arası seçimleri keşif ve projelendirme aşamasında birlikte netleşir.",
+      "maddeler": ["İhtiyaca özel ölçülendirme", "Akıllı depolama çözümleri", "Dayanıklı malzeme seçenekleri", "Modern ve zamansız tasarımlar"],
+      "arac": {"href": "mutfak-tasarla.html", "metin": "Mutfağını 3B tasarla", "aciklama": "Ölçülerini gir; düz, L, U veya adalı mutfağın 3B olarak oluşsun, renk ve tezgâh seç."},
+      "kapak": "gorseller/mutfak-2.jpg",
+      "urunler": [
+        {"ad": "Siyah çerçeveli kapaklar, pirinç kulplar", "gorsel": "gorseller/mutfak-1.jpg", "aciklama": "Çerçeveli (shaker) siyah alt dolaplar, pirinç çubuk kulplar, açık renk üst dolaplar ve mermer görünümlü tezgâh."},
+        {"ad": "Ceviz ve antrasit, dolap altı aydınlatma", "gorsel": "gorseller/mutfak-2.jpg", "aciklama": "Ceviz dokulu üst dolaplar, antrasit alt dolaplar, ankastre fırın kolonu ve dolap altı LED aydınlatma."}
+      ]
+    },
+    {
+      "slug": "banyo-dolabi.html",
+      "ad": "Banyo",
+      "baslik": "Özel ölçü banyo dolabı",
+      "seo_title": "İzmir Banyo Dolabı | Özel Ölçü Lavabo Dolabı — MAYT",
+      "seo_desc": "İzmir'de özel ölçü banyo dolabı: lavabo dolabı, boy dolap ve tezgâh çözümleri. İstediğiniz renk ve modelde üretim, keşif ve montaj.",
+      "kisa": "Lavabo dolabı, boy dolap ve tezgâh; istediğin renk ve modelde.",
+      "giris": "Banyonuzu daha kullanışlı ve estetik hale getiren özel üretim çözümler sunuyoruz. Lavabo dolabı, boy dolap ve tezgâh ölçüye göre hazırlanır; nemli ortama uygun malzeme ve kenar koruması birlikte seçilir.",
+      "maddeler": ["İhtiyaca özel ölçülendirme", "Banyo dolabı ve tezgâh çözümleri", "Dayanıklı malzeme seçenekleri", "İstediğiniz renk ve model"],
+      "kapak": "gorseller/banyo-1.jpg",
+      "urunler": [
+        {"ad": "Antrasit ve bakır tonlu lavabo dolabı", "gorsel": "gorseller/banyo-1.jpg", "aciklama": "Tezgâh üstü lavabolu asma dolap, eşleşen boy dolap ve yuvarlak ayna."}
+      ]
+    },
+    {
+      "slug": "dolap-gardirop.html",
+      "ad": "Dolap ve gardırop",
+      "baslik": "Gardırop, giyinme odası, vestiyer ve TV ünitesi",
+      "seo_title": "İzmir Gardırop ve Giyinme Odası | Özel Ölçü Dolap — MAYT",
+      "seo_desc": "Özel ölçü gardırop, giyinme odası, vestiyer ve TV ünitesi imalatı. İzmir Buca'da keşif, 3B proje, üretim ve montaj.",
+      "kisa": "Gardırop, giyinme odası, vestiyer ve TV ünitesi; ölçüne göre.",
+      "giris": "Duvardan duvara gardırop, giyinme odası, antre vestiyeri ve TV ünitesi gibi dolapları mekânın ölçüsüne göre üretiyoruz. Kapak modeli, renk, ayna ve iç düzen (askı, raf, çekmece) projelendirme aşamasında birlikte belirlenir.",
+      "maddeler": ["Gardırop ve giyinme odası", "Vestiyer ve antre dolabı", "TV ünitesi", "İstediğiniz ölçü ve renkte üretim"],
+      "kapak": "gorseller/dekorasyon-1.jpg",
+      "urunler": [
+        {"ad": "Aynalı kapaklı beyaz dolap", "gorsel": "gorseller/dekorasyon-1.jpg", "aciklama": "Profilli beyaz kapaklar ve ayna dolgulu paneller."}
+      ]
+    },
+    {
+      "slug": "masa.html",
+      "ad": "Masa",
+      "baslik": "Özel ölçü ahşap masa",
+      "seo_title": "Özel Ölçü Ahşap Masa | Yemek ve Çalışma Masası — MAYT İzmir",
+      "seo_desc": "Mekânınıza göre özel ölçü yemek masası, çalışma masası ve sehpa üretimi. MAYT, İzmir Buca.",
+      "kisa": "Yemek, çalışma ve orta masası; ölçü, ağaç ve renk seçimiyle.",
+      "giris": "Yemek masası, çalışma masası ve sehpaları mekânınızın ölçüsüne ve kullanımınıza göre üretebiliriz. Ölçü, tabla malzemesi, ayak modeli ve renk birlikte belirlenir.",
+      "maddeler": ["Yemek masası", "Çalışma masası", "Orta ve yan sehpa", "Ölçü, malzeme ve renk seçimi"],
+      "kapak": "",
+      "urunler": []
+    },
+    {
+      "slug": "dekorasyon.html",
+      "ad": "Dekorasyon",
+      "baslik": "Duvar paneli, süpürgelik ve dekorasyon",
+      "seo_title": "Duvar Paneli ve Süpürgelik | Özel Üretim Dekorasyon — MAYT İzmir",
+      "seo_desc": "Duvar paneli, süpürgelik ve mekâna özel dekorasyon uygulamaları. MAYT, 1997'den beri İzmir Buca'da özel üretim.",
+      "kisa": "Duvar paneli, süpürgelik ve mekânı tamamlayan özel üretimler.",
+      "giris": "Mekânınızı tamamlayan, size özel üretilen dekorasyon çözümleri: duvar panelleri, süpürgelikler ve kapı, mutfak, dolap ile aynı renk ve dokuda tamamlayıcı parçalar.",
+      "maddeler": ["Duvar paneli", "Süpürgelik", "Kapı ve dolapla uyumlu renk", "İstediğiniz ölçü ve renkte üretim"],
+      "kapak": "",
+      "urunler": []
+    }
+  ]
+}

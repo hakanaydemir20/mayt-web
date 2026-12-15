@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Katalog: İç Kapı, Mutfak ve Banyo Modelleri | MAYT</title>
+<meta name="description" content="MAYT dijital kataloğu: lake, panel, kaplama, melamin ve PVC iç kapı modelleri ile mutfak, banyo ve dolap örnekleri. Sayfaları çevir ya da PDF olarak indir.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.mayt.com.tr/e-katalog.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="MAYT E-Katalog">
+<meta property="og:description" content="İç kapı, mutfak ve banyo modellerini sayfa sayfa incele ya da PDF olarak indir.">
+<meta property="og:url" content="https://www.mayt.com.tr/e-katalog.html">
+<meta property="og:image" content="https://www.mayt.com.tr/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.mayt.com.tr/"},{"@type":"ListItem","position":2,"name":"E-katalog","item":"https://www.mayt.com.tr/e-katalog.html"}]}</script>
+<script src="analitik.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="icerik.css">
+<style>
+.kat-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:10px 0 18px}.kat-top h1{margin:0}
+.kat-actions{display:flex;gap:10px;flex-wrap:wrap}
+.toc-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.toc-chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 .9rem "Hanken Grotesk",sans-serif;cursor:pointer;color:var(--ink)}.toc-chips button:hover{border-color:var(--orange)}
+.book-wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.nav-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;cursor:pointer;color:var(--ink-strong)}.nav-btn:disabled{opacity:.3;cursor:default}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1.414;perspective:2400px;filter:drop-shadow(0 18px 30px #3a2a1a33);max-height:80vh;margin:auto;width:100%}
+.book.single{grid-template-columns:1fr;aspect-ratio:.707}
+.pg{position:relative;background:#fbfaf4;overflow:hidden;border:1px solid #e6dfd2;padding:4.5% 5% 8%;display:flex;flex-direction:column;container-type:inline-size}
+.book:not(.single) .pg.l{border-right:0;box-shadow:inset -18px 0 24px -16px #0002}.book:not(.single) .pg.r{box-shadow:inset 18px 0 24px -16px #0002}
+.pg .num{position:absolute;bottom:2.5%;left:0;right:0;text-align:center;font-size:clamp(9px,2.2cqi,13px);color:var(--ink-soft)}
+.pg h2{font:500 clamp(15px,6cqi,34px)/1.1 "Zilla Slab",serif;margin:0 0 .3em;color:var(--ink-strong)}.pg .desc{font-size:clamp(9px,2.6cqi,14px);line-height:1.4;color:var(--ink-soft);margin:0 0 .8em}
+.pg .items{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4%;min-height:0}.pg .items.two{grid-template-columns:1fr}
+.pg .it{display:grid;grid-template-rows:1fr auto;min-height:0;text-decoration:none;color:inherit}.pg .it img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px;background:#e9e0d1}
+.pg .it b{display:block;font-size:clamp(9px,3cqi,15px);margin-top:.3em;color:var(--ink-strong)}.pg .it small{display:block;font-size:clamp(8px,2.3cqi,12px);color:var(--ink-soft);line-height:1.3;max-height:2.6em;overflow:hidden}
+.pg .it:hover b{color:var(--orange-2)}
+.pg.cover{padding:0;background:#211c19;color:#fff}.pg.cover img{width:100%;height:62%;object-fit:cover}.pg.cover .c-in{padding:6% 7%}.pg.cover .logo{font:700 clamp(26px,14cqi,72px)/1 "Zilla Slab",serif;letter-spacing:.12em}.pg.cover p{margin:.4em 0 0;font-size:clamp(10px,3.4cqi,18px);opacity:.85}.pg.cover .yr{color:#ffb27a;font-weight:700;letter-spacing:.08em;font-size:clamp(9px,2.8cqi,14px)}
+.pg .toc-l{list-style:none;padding:0;margin:.5em 0}.pg .toc-l li{display:flex;justify-content:space-between;border-bottom:1px solid #ddd5c8;padding:.5em 0;font-size:clamp(10px,3.4cqi,18px)}.pg .toc-l button{all:unset;cursor:pointer}.pg .toc-l button:hover{color:var(--orange-2)}
+.pg .lines{flex:1;background:repeating-linear-gradient(#fbfaf4 0 26px,#ddd5c8 26px 27px)}
+.flip{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.25,1);z-index:5}
+.flip .pg{position:absolute;inset:0;backface-visibility:hidden}.flip .back{transform:rotateY(180deg)}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0;color:var(--ink-soft);font-size:.95rem}
+.pager input{width:72px}
+@media(max-width:760px){.book-wrap{grid-template-columns:1fr}.book-wrap .nav-btn{display:none}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="kapini-tasarla.html" style="color:#ffb27a">door</a> and <a href="mutfak-tasarla.html" style="color:#ffb27a">kitchen</a> design tools in English.</div>
+<script>try{if(localStorage.getItem("mayt_lang")==="en")document.getElementById("en-note").hidden=false}catch(e){}</script>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./" aria-label="MAYT Kapı ana sayfa">MAYT</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="menu" id="menu" aria-label="Ana menü"><a href="./">Ana sayfa</a><a href="kategoriler.html">Ürünler</a><a href="koleksiyon.html">Kapılar</a><a href="kapini-tasarla.html">Kapını Tasarla</a><a href="mutfak-tasarla.html">Mutfak Tasarla</a><a href="blog/">Blog</a><a href="sss.html">SSS</a><a href="./#iletisim">İletişim</a></nav>
+<a class="btn" href="https://wa.me/905352418906" target="_blank" rel="noopener">WhatsApp'tan teklif al</a>
+</div></header>
+<main id="icerik" class="wrap">
+<nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="./">Ana sayfa</a></li><li><a href="kategoriler.html">Ürünler</a></li><li aria-current="page">E-katalog</li></ol></nav>
+<div class="kat-top"><div><h1>E-katalog</h1><p class="lead" style="margin:.3em 0 0">Sayfaları çevir, modele tıklayıp 3B stüdyoda dene ya da kataloğu PDF olarak indir.</p></div>
+<div class="kat-actions"><a class="btn" href="MAYT-katalog.pdf" download id="pdf">PDF indir</a><a class="btn btn-ghost" href="https://wa.me/905352418906?text=Merhaba%2C%20katalogdaki%20modeller%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sor</a></div></div>
+<div class="toc-chips" id="chips" aria-label="Bölümler"></div>
+<div class="book-wrap">
+<button class="nav-btn" id="prev" type="button" aria-label="Önceki sayfa">‹</button>
+<div class="book" id="book" aria-live="polite"></div>
+<button class="nav-btn" id="next" type="button" aria-label="Sonraki sayfa">›</button>
+</div>
+<div class="pager"><button class="nav-btn" id="prev2" type="button" aria-label="Önceki sayfa">‹</button><span id="pos"></span><button class="nav-btn" id="next2" type="button" aria-label="Sonraki sayfa">›</button></div>
+<noscript><p>Kataloğu görüntülemek için JavaScript gerekir. <a href="MAYT-katalog.pdf">PDF olarak indirin</a>.</p></noscript>
+</main>
+<footer class="site-foot"><div class="wrap"><p class="copy">© 2026 MAYT — Kapı · Mutfak · Dekorasyon. 1997'den beri İzmir Buca'da özel üretim.</p></div></footer>
+<script id="katalog-veri" type="application/json">{"sayfalar": [{"tur": "kapak"}, {"tur": "icindekiler"}, {"tur": "kapilar", "baslik": "Lake kapılar", "aciklama": "RAL renk seçenekleri, pürüzsüz yüzey ve CNC V-kanal desenler.", "ogeler": [{"ad": "A KARE", "tip": "lake", "gorsel": "gorseller/a-kare.webp", "renk": "Krem", "id": "catalog-a-kare"}, {"ad": "ARYA", "tip": "lake", "gorsel": "gorseller/arya.webp", "renk": "Beyaz", "id": "catalog-arya"}, {"ad": "DATÇA", "tip": "lake", "gorsel": "gorseller/datca.webp", "renk": "Krem", "id": "catalog-datca"}, {"ad": "DELTA", "tip": "lake", "gorsel": "gorseller/delta.webp", "renk": "Açık Meşe", "id": "catalog-delta"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "DERYA", "tip": "lake", "gorsel": "gorseller/derya.webp", "renk": "Açık Meşe", "id": "catalog-derya"}, {"ad": "EKSEN", "tip": "lake", "gorsel": "gorseller/eksen.webp", "renk": "Beyaz", "id": "catalog-eksen"}, {"ad": "ESİNTİ", "tip": "lake", "gorsel": "gorseller/esinti.webp", "renk": "Krem", "id": "catalog-esinti"}, {"ad": "KARAKAŞ", "tip": "lake", "gorsel": "gorseller/karakas.webp", "renk": "Krem", "id": "catalog-karakas"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "KARTEPE", "tip": "lake", "gorsel": "gorseller/kartepe.webp", "renk": "Açık Meşe", "id": "catalog-kartepe"}, {"ad": "KUMSAL", "tip": "lake", "gorsel": "gorseller/kumsal.webp", "renk": "Açık Meşe", "id": "catalog-kumsal"}, {"ad": "KILIÇ", "tip": "lake", "gorsel": "gorseller/kilic.webp", "renk": "Beyaz", "id": "catalog-kilic"}, {"ad": "LADİN", "tip": "lake", "gorsel": "gorseller/ladin.webp", "renk": "Beyaz", "id": "catalog-ladin"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "LİMA", "tip": "lake", "gorsel": "gorseller/lima.webp", "renk": "Krem", "id": "catalog-lima"}, {"ad": "MERCAN", "tip": "lake", "gorsel": "gorseller/mercan.webp", "renk": "Krem", "id": "catalog-mercan"}, {"ad": "MİLANO", "tip": "lake", "gorsel": "gorseller/milano.webp", "renk": "Krem", "id": "catalog-milano"}, {"ad": "NEO", "tip": "lake", "gorsel": "gorseller/neo.webp", "renk": "Beyaz", "id": "catalog-neo"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "OKİNOKS", "tip": "lake", "gorsel": "gorseller/okinoks.webp", "renk": "Beyaz", "id": "catalog-okinoks"}, {"ad": "OLİMPOS", "tip": "lake", "gorsel": "gorseller/olimpos.webp", "renk": "Naturel Meşe", "id": "catalog-olimpos"}, {"ad": "ORKA", "tip": "lake", "gorsel": "gorseller/orka.webp", "renk": "Krem", "id": "catalog-orka"}, {"ad": "PRAG", "tip": "lake", "gorsel": "gorseller/prag.webp", "renk": "Krem", "id": "catalog-prag"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "ROMA", "tip": "lake", "gorsel": "gorseller/roma.webp", "renk": "Krem", "id": "catalog-roma"}, {"ad": "RÜZGAR", "tip": "lake", "gorsel": "gorseller/ruzgar.webp", "renk": "Beyaz", "id": "catalog-ruzgar"}, {"ad": "S MODEL", "tip": "lake", "gorsel": "gorseller/s-model.webp", "renk": "Açık Meşe", "id": "catalog-s-model"}, {"ad": "MARİN SÜRGÜ", "tip": "lake", "gorsel": "gorseller/marin-surgu.webp", "renk": "Beyaz", "id": "catalog-marin-surgu"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "3 GÖBEK", "tip": "lake", "gorsel": "gorseller/3-gobek.webp", "renk": "Açık Meşe", "id": "catalog-3-gobek"}, {"ad": "GÜNEŞ", "tip": "lake", "gorsel": "gorseller/gunes.webp", "renk": "Krem", "id": "catalog-gunes"}, {"ad": "ÇAKMAK", "tip": "lake", "gorsel": "gorseller/cakmak.webp", "renk": "Krem", "id": "catalog-cakmak"}, {"ad": "İZMİR ÇITALI", "tip": "lake", "gorsel": "gorseller/izmir-citali.webp", "renk": "Açık Meşe", "id": "catalog-izmir-citali"}]}, {"tur": "kapilar", "baslik": "Lake kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "İZMİR", "tip": "lake", "gorsel": "gorseller/izmir.webp", "renk": "Beyaz", "id": "catalog-izmir"}]}, {"tur": "kapilar", "baslik": "Panel kapılar", "aciklama": "Çerçeve ve panel hatlarıyla klasikten moderne.", "ogeler": [{"ad": "ODESSA", "tip": "panel", "gorsel": "gorseller/odessa.webp", "renk": "Naturel Meşe", "id": "catalog-odessa"}, {"ad": "ANKARA", "tip": "panel", "gorsel": "gorseller/ankara.webp", "renk": "Naturel Meşe", "id": "catalog-ankara"}, {"ad": "RUSTİK", "tip": "panel", "gorsel": "gorseller/rustik.webp", "renk": "Krem", "id": "catalog-rustik"}, {"ad": "MADRİD", "tip": "panel", "gorsel": "gorseller/madrid.webp", "renk": "Beyaz", "id": "catalog-madrid"}]}, {"tur": "kapilar", "baslik": "Panel kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "ARTEMİS", "tip": "panel", "gorsel": "gorseller/artemis.webp", "renk": "Beyaz", "id": "catalog-artemis"}, {"ad": "DUBAİ", "tip": "panel", "gorsel": "gorseller/dubai.webp", "renk": "Açık Meşe", "id": "catalog-dubai"}, {"ad": "ARAS", "tip": "panel", "gorsel": "gorseller/aras.webp", "renk": "Krem", "id": "catalog-aras"}, {"ad": "OXFORD", "tip": "panel", "gorsel": "gorseller/oxford.webp", "renk": "Krem", "id": "catalog-oxford"}]}, {"tur": "kapilar", "baslik": "Panel kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "SARA", "tip": "panel", "gorsel": "gorseller/sara.webp", "renk": "Mavi, Beyaz", "id": "catalog-sara"}, {"ad": "SAFARI LINEA", "tip": "panel", "gorsel": "gorseller/safari-linea.webp", "renk": "Ceviz", "id": "catalog-safari-linea"}, {"ad": "SAFARİ S MODEL", "tip": "panel", "gorsel": "gorseller/safari-s-model.webp", "renk": "Krem", "id": "catalog-safari-s-model"}, {"ad": "SAFARİ", "tip": "panel", "gorsel": "gorseller/safari.webp", "renk": "Krem", "id": "catalog-safari"}]}, {"tur": "kapilar", "baslik": "Kaplama kapılar", "aciklama": "Ceviz ve meşe gibi doğal ağaç dokuları.", "ogeler": [{"ad": "ATLAS", "tip": "kaplama", "gorsel": "gorseller/atlas.webp", "renk": "Beyaz", "id": "catalog-atlas"}, {"ad": "KM 01", "tip": "kaplama", "gorsel": "gorseller/km-01.webp", "renk": "Ceviz", "id": "catalog-km-01"}, {"ad": "KM 02", "tip": "kaplama", "gorsel": "gorseller/km-02.webp", "renk": "Açık Meşe", "id": "catalog-km-02"}, {"ad": "KM 03", "tip": "kaplama", "gorsel": "gorseller/km-03.webp", "renk": "Ceviz", "id": "catalog-km-03"}]}, {"tur": "kapilar", "baslik": "Kaplama kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "KM 05", "tip": "kaplama", "gorsel": "gorseller/km-05.webp", "renk": "Krem", "id": "catalog-km-05"}, {"ad": "KM 06", "tip": "kaplama", "gorsel": "gorseller/km-06.webp", "renk": "Naturel Meşe", "id": "catalog-km-06"}, {"ad": "KM 07", "tip": "kaplama", "gorsel": "gorseller/km-07.webp", "renk": "Açık Meşe", "id": "catalog-km-07"}, {"ad": "KM 08", "tip": "kaplama", "gorsel": "gorseller/km-08.webp", "renk": "Beyaz", "id": "catalog-km-08"}]}, {"tur": "kapilar", "baslik": "Kaplama kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "KM 09", "tip": "kaplama", "gorsel": "gorseller/km-09.webp", "renk": "Açık Meşe", "id": "catalog-km-09"}, {"ad": "KM 04", "tip": "kaplama", "gorsel": "gorseller/km-04.webp", "renk": "Naturel Meşe", "id": "catalog-km-04"}]}, {"tur": "kapilar", "baslik": "Melamin kapılar", "aciklama": "Bakımı kolay, dayanıklı ve bütçe dostu yüzeyler.", "ogeler": [{"ad": "AKMEŞE", "tip": "melamin", "gorsel": "gorseller/akmese.webp", "renk": "Naturel Meşe", "id": "catalog-akmese"}, {"ad": "EFES DOĞAL CEVİZ", "tip": "melamin", "gorsel": "gorseller/efes-dogal-ceviz.webp", "renk": "Naturel Meşe", "id": "catalog-efes-dogal-ceviz"}, {"ad": "EFES İNCİ MEŞE", "tip": "melamin", "gorsel": "gorseller/efes-inci-mese.webp", "renk": "Naturel Meşe", "id": "catalog-efes-inci-mese"}, {"ad": "H MODEL", "tip": "melamin", "gorsel": "gorseller/h-model.webp", "renk": "Beyaz", "id": "catalog-h-model"}]}, {"tur": "kapilar", "baslik": "Melamin kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "KAPADOKYA METALİK CEVİZ", "tip": "melamin", "gorsel": "gorseller/kapadokya-metalik-ceviz.webp", "renk": "Beyaz", "id": "catalog-kapadokya-metalik-ceviz"}, {"ad": "KAPADOKYA İNCİ MEŞE", "tip": "melamin", "gorsel": "gorseller/kapadokya-inci-mese.webp", "renk": "Açık Meşe", "id": "catalog-kapadokya-inci-mese"}, {"ad": "ROMA", "tip": "melamin", "gorsel": "gorseller/rota.webp", "renk": "Krem", "id": "catalog-rota"}, {"ad": "BERGAMA", "tip": "melamin", "gorsel": "gorseller/bergama.webp", "renk": "Beyaz", "id": "catalog-bergama"}]}, {"tur": "kapilar", "baslik": "Melamin kapılar (devam)", "aciklama": "", "ogeler": [{"ad": "TEK GÖBEK", "tip": "melamin", "gorsel": "gorseller/tek-gobek.webp", "renk": "Krem", "id": "catalog-tek-gobek"}, {"ad": "ÇİFT GÖBEK DOKU", "tip": "melamin", "gorsel": "gorseller/cift-gobek-doku.webp", "renk": "Beyaz", "id": "catalog-cift-gobek-doku"}, {"ad": "ÇİFT GÖBEK", "tip": "melamin", "gorsel": "gorseller/cift-gobek.webp", "renk": "Krem", "id": "catalog-cift-gobek"}]}, {"tur": "kapilar", "baslik": "PVC kapılar", "aciklama": "Neme dayanıklı; banyo ve ıslak hacimler için uygun.", "ogeler": [{"ad": "MATRIX", "tip": "pvc", "gorsel": "gorseller/matrix-antrasit.webp", "renk": "Antrasit, Beyaz", "id": "catalog-matrix-antrasit"}, {"ad": "RİVA", "tip": "pvc", "gorsel": "gorseller/riva.webp", "renk": "Beyaz", "id": "catalog-riva"}, {"ad": "ÇİFT GÖBEK DOKU", "tip": "pvc", "gorsel": "gorseller/cift-gobek-doku-2.webp", "renk": "Beyaz", "id": "catalog-cift-gobek-doku-2"}, {"ad": "ÇİFT GÖBEK", "tip": "pvc", "gorsel": "gorseller/cift-gobek-2.webp", "renk": "Beyaz", "id": "catalog-cift-gobek-2"}]}, {"tur": "kategori", "baslik": "İzmir'de özel ölçü mutfak dolabı", "aciklama": "Mutfağınızı duvar ölçülerinize, kullanım alışkanlıklarınıza ve tarzınıza göre üretiyoruz. Alt ve üst dolaplar, boy dolaplar, ankastre beyaz eşya yerleşimi, tezgâh ve tezgâh arası seçimleri keşif ve projelendirme aşamasında birlikte netleşir.", "ogeler": [{"ad": "Siyah çerçeveli kapaklar, pirinç kulplar", "gorsel": "gorseller/mutfak-1.jpg", "aciklama": "Çerçeveli (shaker) siyah alt dolaplar, pirinç çubuk kulplar, açık renk üst dolaplar ve mermer görünümlü tezgâh."}, {"ad": "Ceviz ve antrasit, dolap altı aydınlatma", "gorsel": "gorseller/mutfak-2.jpg", "aciklama": "Ceviz dokulu üst dolaplar, antrasit alt dolaplar, ankastre fırın kolonu ve dolap altı LED aydınlatma."}], "link": "mutfak-dolabi.html"}, {"tur": "kategori", "baslik": "Özel ölçü banyo dolabı", "aciklama": "Banyonuzu daha kullanışlı ve estetik hale getiren özel üretim çözümler sunuyoruz. Lavabo dolabı, boy dolap ve tezgâh ölçüye göre hazırlanır; nemli ortama uygun malzeme ve kenar koruması birlikte seçilir.", "ogeler": [{"ad": "Antrasit ve bakır tonlu lavabo dolabı", "gorsel": "gorseller/banyo-1.jpg", "aciklama": "Tezgâh üstü lavabolu asma dolap, eşleşen boy dolap ve yuvarlak ayna."}], "link": "banyo-dolabi.html"}, {"tur": "kategori", "baslik": "Gardırop, giyinme odası, vestiyer ve TV ünitesi", "aciklama": "Duvardan duvara gardırop, giyinme odası, antre vestiyeri ve TV ünitesi gibi dolapları mekânın ölçüsüne göre üretiyoruz. Kapak modeli, renk, ayna ve iç düzen (askı, raf, çekmece) projelendirme aşamasında birlikte belirlenir.", "ogeler": [{"ad": "Aynalı kapaklı beyaz dolap", "gorsel": "gorseller/dekorasyon-1.jpg", "aciklama": "Profilli beyaz kapaklar ve ayna dolgulu paneller."}], "link": "dolap-gardirop.html"}, {"tur": "not"}, {"tur": "arka"}], "icindekiler": [{"baslik": "Lake kapılar", "sayfa": 3}, {"baslik": "Panel kapılar", "sayfa": 11}, {"baslik": "Kaplama kapılar", "sayfa": 14}, {"baslik": "Melamin kapılar", "sayfa": 17}, {"baslik": "PVC kapılar", "sayfa": 20}, {"baslik": "Mutfak", "sayfa": 21}, {"baslik": "Banyo", "sayfa": 22}, {"baslik": "Dolap ve gardırop", "sayfa": 23}]}</script>
+<script>
+const t=document.querySelector(".menu-toggle"),m=document.getElementById("menu");
+t.addEventListener("click",()=>{const o=m.classList.toggle("open");t.setAttribute("aria-expanded",String(o));});
+const DATA = JSON.parse(document.getElementById("katalog-veri").textContent);
+const P = DATA.sayfalar || [];
+const book = document.getElementById("book");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pageHTML(i){
+  const p = P[i];
+  if (!p) return `<div class="pg"></div>`;
+  const num = i > 0 && p.tur !== "arka" ? `<span class="num">${i + 1}</span>` : "";
+  if (p.tur === "kapak") return `<div class="pg cover"><img src="gorseller/mutfak-2.webp" alt=""><div class="c-in"><div class="logo">MAYT</div><p>Kapı · Mutfak · Dekorasyon</p><p class="yr">ÜRÜN KATALOĞU 2026</p></div></div>`;
+  if (p.tur === "icindekiler") return `<div class="pg"><h2>İçindekiler</h2><ul class="toc-l">${DATA.icindekiler.map(e => `<li><button type="button" data-go="${e.sayfa - 1}">${esc(e.baslik)}</button><span>${e.sayfa}</span></li>`).join("")}</ul><p class="desc">Renkler ekranda yaklaşık görünür; numuneleri Buca showroom'umuzda görebilirsiniz.</p>${num}</div>`;
+  if (p.tur === "not") return `<div class="pg"><h2>Notlar</h2><div class="lines"></div>${num}</div>`;
+  if (p.tur === "arka") return `<div class="pg cover"><div class="c-in" style="margin-top:30%"><div class="logo">MAYT</div><p>Seyhan Mah. 643. Sok. No:18<br>35380 Buca / İzmir</p><p>+90 535 241 89 06 · @mayt_tr</p><p style="margin-top:1em"><a href="kapini-tasarla.html" style="color:#ffb27a">Kapını 3B tasarla →</a><br><a href="mutfak-tasarla.html" style="color:#ffb27a">Mutfağını 3B tasarla →</a></p></div></div>`;
+  const door = p.tur === "kapilar";
+  const items = p.ogeler.map(it => door
+    ? `<a class="it" href="kapini-tasarla.html?p=${esc(it.id)}" title="${esc(it.ad)} modelini 3B stüdyoda dene"><img src="${esc(it.gorsel)}" alt="${esc(it.ad)} iç kapı" loading="lazy"><span><b>${esc(it.ad)}</b><small>${esc(it.renk)}</small></span></a>`
+    : `<a class="it" href="${esc(p.link)}"><img src="${esc(it.gorsel)}" alt="${esc(it.ad)}" loading="lazy"><span><b>${esc(it.ad)}</b><small>${esc(it.aciklama)}</small></span></a>`).join("");
+  return `<div class="pg"><h2>${esc(p.baslik)}</h2>${p.aciklama ? `<p class="desc">${esc(p.aciklama)}</p>` : ""}<div class="items${door ? "" : " two"}">${items}</div>${num}</div>`;
+}
+const single = () => innerWidth <= 760;
+let cur = 0, busy = false; // cur: sol sayfanın dizini (tekli görünümde gösterilen sayfa)
+function spreadStart(i){ return single() ? i : (i === 0 ? -1 : i - ((i + 1) % 2)); } // kapak tek başına sağda
+function render(){
+  book.classList.toggle("single", single());
+  if (single()) book.innerHTML = pageHTML(cur).replace('class="pg', 'class="pg r');
+  else {
+    const l = spreadStart(cur);
+    book.innerHTML = (l < 0 ? '<div class="pg l" style="visibility:hidden"></div>' : pageHTML(l).replace('class="pg', 'class="pg l')) + pageHTML(l + 1).replace('class="pg', 'class="pg r');
+  }
+  const last = P.length - 1;
+  const atEnd = single() ? cur >= last : spreadStart(cur) + 1 >= last;
+  for (const id of ["prev","prev2"]) document.getElementById(id).disabled = cur <= 0;
+  for (const id of ["next","next2"]) document.getElementById(id).disabled = atEnd;
+  const l = spreadStart(cur);
+  document.getElementById("pos").textContent = single() ? `${cur + 1} / ${P.length}` : `${Math.max(1, l + 1)}–${Math.min(P.length, l + 2)} / ${P.length}`;
+}
+function go(target, animate = true){
+  target = Math.max(0, Math.min(P.length - 1, target));
+  if (busy || target === cur) return;
+  const fwd = target > cur;
+  if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { cur = target; render(); return; }
+  busy = true;
+  const flip = document.createElement("div");
+  flip.className = "flip";
+  const half = single() ? "100%" : "50%";
+  Object.assign(flip.style, {width: half, left: single() ? "0" : fwd ? "50%" : "0", transformOrigin: fwd ? "left center" : "right center"});
+  if (single()) {
+    flip.innerHTML = pageHTML(cur).replace('class="pg', 'class="pg front') + `<div class="pg back"></div>`;
+    flip.style.transformOrigin = fwd ? "left center" : "right center";
+  } else {
+    const l = spreadStart(cur), nl = spreadStart(target);
+    flip.innerHTML = fwd
+      ? (l + 1 < P.length ? pageHTML(l + 1) : '<div class="pg"></div>').replace('class="pg', 'class="pg front') + pageHTML(nl).replace('class="pg', 'class="pg back')
+      : (l < 0 ? '<div class="pg"></div>' : pageHTML(l)).replace('class="pg', 'class="pg front') + pageHTML(nl + 1).replace('class="pg', 'class="pg back');
+  }
+  // alttaki sayfaları hedefe göre hazırla (çevrilen yaprağın arkasında görünenler)
+  const prev = cur;
+  cur = target; render(); cur = prev;
+  if (!single()) {
+    const l = spreadStart(prev), [L, R] = book.children;
+    if (fwd) L.outerHTML = l < 0 ? '<div class="pg l" style="visibility:hidden"></div>' : pageHTML(l).replace('class="pg', 'class="pg l');
+    else R.outerHTML = pageHTML(l + 1).replace('class="pg', 'class="pg r');
+  }
+  book.append(flip);
+  requestAnimationFrame(() => requestAnimationFrame(() => { flip.style.transform = `rotateY(${fwd ? -180 : 180}deg)`; }));
+  flip.addEventListener("transitionend", () => { cur = target; busy = false; render(); }, {once: true});
+}
+const step = d => go(single() ? cur + d : (spreadStart(cur) + (d > 0 ? 2 : -2) + (spreadStart(cur) < 0 && d > 0 ? 0 : 0)));
+document.getElementById("next").onclick = document.getElementById("next2").onclick = () => step(1);
+document.getElementById("prev").onclick = document.getElementById("prev2").onclick = () => step(-1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+let sx = null;
+book.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive: true});
+book.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+book.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(Number(b.dataset.go)); });
+const chips = document.getElementById("chips");
+for (const e of DATA.icindekiler || []) { const b = document.createElement("button"); b.type = "button"; b.textContent = e.baslik; b.onclick = () => go(e.sayfa - 1); chips.append(b); }
+document.getElementById("pdf").addEventListener("click", () => window.maytOlay?.("katalog_pdf"));
+let lastSingle = single();
+addEventListener("resize", () => { if (single() !== lastSingle) { lastSingle = single(); render(); } });
+render();
+</script>
+</body>
+</html>

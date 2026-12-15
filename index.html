@@ -328,6 +328,7 @@
   @media(prefers-reduced-motion:reduce){.design-cta-leaf,.design-cta-inlay,.design-cta-handle{animation:none}.design-cta-arrow{transition:none}}
 </style>
 <style>nav.menu a{white-space:nowrap}</style>
+<script src="analitik.js" defer></script>
 </head>
 <body>
 
@@ -341,6 +342,7 @@
       <a href="koleksiyon.html" data-i18n="nav_collection">Koleksiyon</a>
       <a href="ic-kapi-imalati.html" data-i18n="nav_making">İç Kapı İmalatı</a>
       <a href="kapini-tasarla.html" data-i18n="nav_design">Kapını Tasarla</a>
+      <a href="mutfak-tasarla.html" data-i18n="nav_kitchen">Mutfak Tasarla</a>
       <a href="blog/" data-i18n="nav_blog">Blog</a>
       <a href="sss.html" data-i18n="nav_faq">SSS</a>
       <a href="#hakkimizda" data-i18n="nav_about">Hakkımızda</a>
@@ -357,6 +359,7 @@
   <a href="koleksiyon.html" data-i18n="nav_collection">Koleksiyon</a>
       <a href="ic-kapi-imalati.html" data-i18n="nav_making">İç Kapı İmalatı</a>
       <a href="kapini-tasarla.html" data-i18n="nav_design">Kapını Tasarla</a>
+      <a href="mutfak-tasarla.html" data-i18n="nav_kitchen">Mutfak Tasarla</a>
       <a href="blog/" data-i18n="nav_blog">Blog</a>
       <a href="sss.html" data-i18n="nav_faq">SSS</a>
   <a href="#hakkimizda" data-i18n="nav_about">Hakkımızda</a>
@@ -568,10 +571,13 @@
         <a href="koleksiyon.html" data-i18n="nav_collection">Koleksiyon</a>
       <a href="ic-kapi-imalati.html" data-i18n="nav_making">İç Kapı İmalatı</a>
       <a href="kapini-tasarla.html" data-i18n="nav_design">Kapını Tasarla</a>
+      <a href="mutfak-tasarla.html" data-i18n="nav_kitchen">Mutfak Tasarla</a>
       <a href="blog/" data-i18n="nav_blog">Blog</a>
       <a href="sss.html" data-i18n="nav_faq">SSS</a>
         <a href="#hakkimizda" data-i18n="nav_about">Hakkımızda</a>
         <a href="#surec" data-i18n="nav_process">Süreç</a>
+        <a href="kategoriler.html" data-i18n="nav_products">Ürünler</a>
+        <a href="e-katalog.html" data-i18n="nav_catalog">E-katalog</a>
         <a href="#iletisim" data-i18n="nav_contact">İletişim</a>
         <a href="https://instagram.com/mayt_tr" target="_blank" rel="noopener">Instagram</a>
       </div>
@@ -589,86 +595,86 @@
 
 <script>
 const PRODUCTS = [
-  { name:"A KARE", group:"kapi", type:"lake", badge:"", img:"gorseller/a-kare.jpg", glass:false, colors:[{name:"Krem",hex:"#BCB5AC",img:"gorseller/a-kare.jpg"}] },
-  { name:"ARYA", group:"kapi", type:"lake", badge:"", img:"gorseller/arya.jpg", glass:false, colors:[{name:"Beyaz",hex:"#F1E8DF",img:"gorseller/arya.jpg"}] },
-  { name:"DATÇA", group:"kapi", type:"lake", badge:"", img:"gorseller/datca.jpg", glass:false, colors:[{name:"Krem",hex:"#C8C6C1",img:"gorseller/datca.jpg"}] },
-  { name:"DELTA", group:"kapi", type:"lake", badge:"", img:"gorseller/delta.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#9C9E88",img:"gorseller/delta.jpg"}] },
-  { name:"DERYA", group:"kapi", type:"lake", badge:"", img:"gorseller/derya.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#9B9087",img:"gorseller/derya.jpg"}] },
-  { name:"EKSEN", group:"kapi", type:"lake", badge:"", img:"gorseller/eksen.jpg", glass:false, colors:[{name:"Beyaz",hex:"#E0D4C7",img:"gorseller/eksen.jpg"}] },
-  { name:"ESİNTİ", group:"kapi", type:"lake", badge:"", img:"gorseller/esinti.jpg", glass:false, colors:[{name:"Krem",hex:"#B9B3AE",img:"gorseller/esinti.jpg"}] },
-  { name:"KARAKAŞ", group:"kapi", type:"lake", badge:"", img:"gorseller/karakas.jpg", glass:false, colors:[{name:"Krem",hex:"#C7C7C2",img:"gorseller/karakas.jpg"}] },
-  { name:"KARTEPE", group:"kapi", type:"lake", badge:"", img:"gorseller/kartepe.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#BCAF9C",img:"gorseller/kartepe.jpg"}] },
-  { name:"KUMSAL", group:"kapi", type:"lake", badge:"", img:"gorseller/kumsal.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#AEA7A0",img:"gorseller/kumsal.jpg"}] },
-  { name:"KILIÇ", group:"kapi", type:"lake", badge:"", img:"gorseller/kilic.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D0CDC9",img:"gorseller/kilic.jpg"}] },
-  { name:"LADİN", group:"kapi", type:"lake", badge:"", img:"gorseller/ladin.jpg", glass:false, colors:[{name:"Beyaz",hex:"#DDCEBC",img:"gorseller/ladin.jpg"}] },
-  { name:"LİMA", group:"kapi", type:"lake", badge:"", img:"gorseller/lima.jpg", glass:false, colors:[{name:"Krem",hex:"#B9B3AD",img:"gorseller/lima.jpg"}] },
-  { name:"MERCAN", group:"kapi", type:"lake", badge:"", img:"gorseller/mercan.jpg", glass:true, glassImg:"gorseller/mercan-camli.jpg", colors:[{name:"Krem",hex:"#CFC2B6",img:"gorseller/mercan.jpg"}] },
-  { name:"MİLANO", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/milano.jpg", glass:false, colors:[{name:"Krem",hex:"#C5C5C0",img:"gorseller/milano.jpg"}] },
-  { name:"NEO", group:"kapi", type:"lake", badge:"", img:"gorseller/neo.jpg", glass:false, colors:[{name:"Beyaz",hex:"#CED3D9",img:"gorseller/neo.jpg"}] },
-  { name:"OKİNOKS", group:"kapi", type:"lake", badge:"", img:"gorseller/okinoks.jpg", glass:false, colors:[{name:"Beyaz",hex:"#F7F2EA",img:"gorseller/okinoks.jpg"}] },
-  { name:"OLİMPOS", group:"kapi", type:"lake", badge:"", img:"gorseller/olimpos.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#7B7972",img:"gorseller/olimpos.jpg"}] },
-  { name:"ORKA", group:"kapi", type:"lake", badge:"", img:"gorseller/orka.jpg", glass:false, colors:[{name:"Krem",hex:"#C2B9AE",img:"gorseller/orka.jpg"}] },
-  { name:"PRAG", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/prag.jpg", glass:false, colors:[{name:"Krem",hex:"#B9B9B4",img:"gorseller/prag.jpg"}] },
-  { name:"ROMA", group:"kapi", type:"lake", badge:"", img:"gorseller/roma.jpg", glass:false, colors:[{name:"Krem",hex:"#C4BDB4",img:"gorseller/roma.jpg"}] },
-  { name:"RÜZGAR", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/ruzgar.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D4CDC1",img:"gorseller/ruzgar.jpg"}] },
-  { name:"S MODEL", group:"kapi", type:"lake", badge:"", img:"gorseller/s-model.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#B6A898",img:"gorseller/s-model.jpg"}] },
-  { name:"MARİN SÜRGÜ", group:"kapi", type:"lake", badge:"", img:"gorseller/marin-surgu.jpg", glass:false, colors:[{name:"Beyaz",hex:"#DDD1C4",img:"gorseller/marin-surgu.jpg"}] },
-  { name:"3 GÖBEK", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/3-gobek.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#A49685",img:"gorseller/3-gobek.jpg"}] },
-  { name:"GÜNEŞ", group:"kapi", type:"lake", badge:"", img:"gorseller/gunes.jpg", glass:false, colors:[{name:"Krem",hex:"#F7BC9C",img:"gorseller/gunes.jpg"}] },
-  { name:"ÇAKMAK", group:"kapi", type:"lake", badge:"", img:"gorseller/cakmak.jpg", glass:false, colors:[{name:"Krem",hex:"#BEB9B3",img:"gorseller/cakmak.jpg"}] },
-  { name:"AKMEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/akmese.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#8C7A6C",img:"gorseller/akmese.jpg"}] },
-  { name:"EFES DOĞAL CEVİZ", group:"kapi", type:"melamin", badge:"", img:"gorseller/efes-dogal-ceviz.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#AB7250",img:"gorseller/efes-dogal-ceviz.jpg"}] },
-  { name:"EFES İNCİ MEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/efes-inci-mese.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#978881",img:"gorseller/efes-inci-mese.jpg"}] },
-  { name:"H MODEL", group:"kapi", type:"melamin", badge:"", img:"gorseller/h-model.jpg", glass:false, colors:[{name:"Beyaz",hex:"#EBE6DE",img:"gorseller/h-model.jpg"}] },
-  { name:"KAPADOKYA METALİK CEVİZ", group:"kapi", type:"melamin", badge:"", img:"gorseller/kapadokya-metalik-ceviz.jpg", glass:false, colors:[{name:"Beyaz",hex:"#E1D4C8",img:"gorseller/kapadokya-metalik-ceviz.jpg"}] },
-  { name:"KAPADOKYA İNCİ MEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/kapadokya-inci-mese.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#AA998C",img:"gorseller/kapadokya-inci-mese.jpg"}] },
-  { name:"ROMA", group:"kapi", type:"melamin", badge:"", img:"gorseller/rota.jpg", glass:false, colors:[{name:"Krem",hex:"#CAB9A9",img:"gorseller/rota.jpg"}] },
-  { name:"BERGAMA", group:"kapi", type:"melamin", badge:"", img:"gorseller/bergama.jpg", glass:false, colors:[{name:"Beyaz",hex:"#CCC1B9",img:"gorseller/bergama.jpg"}] },
-  { name:"TEK GÖBEK", group:"kapi", type:"melamin", badge:"", img:"gorseller/tek-gobek.jpg", glass:false, colors:[{name:"Krem",hex:"#D0CACA",img:"gorseller/tek-gobek.jpg"}] },
-  { name:"ÇİFT GÖBEK DOKU", group:"kapi", type:"melamin", badge:"", img:"gorseller/cift-gobek-doku.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D7CBC3",img:"gorseller/cift-gobek-doku.jpg"}] },
-  { name:"ÇİFT GÖBEK", group:"kapi", type:"melamin", badge:"", img:"gorseller/cift-gobek.jpg", glass:false, colors:[{name:"Krem",hex:"#CEB096",img:"gorseller/cift-gobek.jpg"}] },
-  { name:"MATRIX", group:"kapi", type:"pvc", badge:"Yeni", img:"gorseller/matrix-antrasit.jpg", glass:false, colors:[{name:"Antrasit",hex:"#3A3A3A",img:"gorseller/matrix-antrasit.jpg"},{name:"Beyaz",hex:"#EFEADF",img:"gorseller/matrix-beyaz.jpg"}] },
-  { name:"RİVA", group:"kapi", type:"pvc", badge:"", img:"gorseller/riva.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D6D4D0",img:"gorseller/riva.jpg"}] },
-  { name:"ÇİFT GÖBEK DOKU", group:"kapi", type:"pvc", badge:"", img:"gorseller/cift-gobek-doku-2.jpg", glass:false, colors:[{name:"Beyaz",hex:"#DED7D1",img:"gorseller/cift-gobek-doku-2.jpg"}] },
-  { name:"ÇİFT GÖBEK", group:"kapi", type:"pvc", badge:"", img:"gorseller/cift-gobek-2.jpg", glass:false, colors:[{name:"Beyaz",hex:"#DED5CC",img:"gorseller/cift-gobek-2.jpg"}] },
-  { name:"ODESSA", group:"kapi", type:"panel", badge:"", img:"gorseller/odessa.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#88776F",img:"gorseller/odessa.jpg"}] },
-  { name:"ANKARA", group:"kapi", type:"panel", badge:"", img:"gorseller/ankara.jpg", glass:true, glassImg:"gorseller/ankara-camli.jpg", colors:[{name:"Naturel Meşe",hex:"#AA805F",img:"gorseller/ankara.jpg"}] },
-  { name:"RUSTİK", group:"kapi", type:"panel", badge:"", img:"gorseller/rustik.jpg", glass:true, glassImg:"gorseller/rustik-camli.jpg", colors:[{name:"Krem",hex:"#D0CAC2",img:"gorseller/rustik.jpg"}] },
-  { name:"MADRİD", group:"kapi", type:"panel", badge:"", img:"gorseller/madrid.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D2CFC5",img:"gorseller/madrid.jpg"}] },
-  { name:"ARTEMİS", group:"kapi", type:"panel", badge:"", img:"gorseller/artemis.jpg", glass:false, colors:[{name:"Beyaz",hex:"#DFDAD0",img:"gorseller/artemis.jpg"}] },
-  { name:"DUBAİ", group:"kapi", type:"panel", badge:"", img:"gorseller/dubai.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#ACA499",img:"gorseller/dubai.jpg"}] },
-  { name:"ARAS", group:"kapi", type:"panel", badge:"", img:"gorseller/aras.jpg", glass:false, colors:[{name:"Krem",hex:"#BEB6A6",img:"gorseller/aras.jpg"}] },
-  { name:"OXFORD", group:"kapi", type:"panel", badge:"", img:"gorseller/oxford.jpg", glass:false, colors:[{name:"Krem",hex:"#C8BAAA",img:"gorseller/oxford.jpg"}] },
-  { name:"SARA", group:"kapi", type:"panel", badge:"Popüler", img:"gorseller/sara.jpg", glass:false, colors:[{name:"Mavi",hex:"#A9C6DD",img:"gorseller/sara.jpg"},{name:"Beyaz",hex:"#EFEADF",img:"gorseller/sara-beyaz.jpg"}] },
-  { name:"SAFARI LINEA", group:"kapi", type:"panel", badge:"", img:"gorseller/safari-linea.jpg", glass:false, colors:[{name:"Ceviz",hex:"#5F5A57",img:"gorseller/safari-linea.jpg"}] },
-  { name:"SAFARİ S MODEL", group:"kapi", type:"panel", badge:"", img:"gorseller/safari-s-model.jpg", glass:false, colors:[{name:"Krem",hex:"#D4CBC4",img:"gorseller/safari-s-model.jpg"}] },
-  { name:"SAFARİ", group:"kapi", type:"panel", badge:"", img:"gorseller/safari.jpg", glass:false, colors:[{name:"Krem",hex:"#CCC0B1",img:"gorseller/safari.jpg"}] },
-  { name:"ATLAS", group:"kapi", type:"kaplama", badge:"", img:"gorseller/atlas.jpg", glass:false, colors:[{name:"Beyaz",hex:"#F1D0AA",img:"gorseller/atlas.jpg"}] },
-  { name:"KM 01", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-01.jpg", glass:false, colors:[{name:"Ceviz",hex:"#573F2F",img:"gorseller/km-01.jpg"}] },
-  { name:"KM 02", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-02.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#CBAB7E",img:"gorseller/km-02.jpg"}] },
-  { name:"KM 03", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-03.jpg", glass:false, colors:[{name:"Ceviz",hex:"#634936",img:"gorseller/km-03.jpg"}] },
-  { name:"KM 05", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-05.jpg", glass:false, colors:[{name:"Krem",hex:"#C4B1A0",img:"gorseller/km-05.jpg"}] },
-  { name:"KM 06", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-06.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#AD8054",img:"gorseller/km-06.jpg"}] },
-  { name:"KM 07", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-07.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#C59F76",img:"gorseller/km-07.jpg"}] },
-  { name:"KM 08", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-08.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D0D0CB",img:"gorseller/km-08.jpg"}] },
-  { name:"KM 09", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-09.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#B08F71",img:"gorseller/km-09.jpg"}] },
-  { name:"KM 04", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-04.jpg", glass:false, colors:[{name:"Naturel Meşe",hex:"#A06C3C",img:"gorseller/km-04.jpg"}] },
-  { name:"İZMİR ÇITALI", group:"kapi", type:"lake", badge:"", img:"gorseller/izmir-citali.jpg", glass:false, colors:[{name:"Açık Meşe",hex:"#B5A693",img:"gorseller/izmir-citali.jpg"}] },
-  { name:"İZMİR", group:"kapi", type:"lake", badge:"", img:"gorseller/izmir.jpg", glass:false, colors:[{name:"Beyaz",hex:"#D1CEC7",img:"gorseller/izmir.jpg"}] },
+  { name:"A KARE", group:"kapi", type:"lake", badge:"", img:"gorseller/a-kare.webp", glass:false, colors:[{name:"Krem",hex:"#BCB5AC",img:"gorseller/a-kare.webp"}] },
+  { name:"ARYA", group:"kapi", type:"lake", badge:"", img:"gorseller/arya.webp", glass:false, colors:[{name:"Beyaz",hex:"#F1E8DF",img:"gorseller/arya.webp"}] },
+  { name:"DATÇA", group:"kapi", type:"lake", badge:"", img:"gorseller/datca.webp", glass:false, colors:[{name:"Krem",hex:"#C8C6C1",img:"gorseller/datca.webp"}] },
+  { name:"DELTA", group:"kapi", type:"lake", badge:"", img:"gorseller/delta.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#9C9E88",img:"gorseller/delta.webp"}] },
+  { name:"DERYA", group:"kapi", type:"lake", badge:"", img:"gorseller/derya.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#9B9087",img:"gorseller/derya.webp"}] },
+  { name:"EKSEN", group:"kapi", type:"lake", badge:"", img:"gorseller/eksen.webp", glass:false, colors:[{name:"Beyaz",hex:"#E0D4C7",img:"gorseller/eksen.webp"}] },
+  { name:"ESİNTİ", group:"kapi", type:"lake", badge:"", img:"gorseller/esinti.webp", glass:false, colors:[{name:"Krem",hex:"#B9B3AE",img:"gorseller/esinti.webp"}] },
+  { name:"KARAKAŞ", group:"kapi", type:"lake", badge:"", img:"gorseller/karakas.webp", glass:false, colors:[{name:"Krem",hex:"#C7C7C2",img:"gorseller/karakas.webp"}] },
+  { name:"KARTEPE", group:"kapi", type:"lake", badge:"", img:"gorseller/kartepe.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#BCAF9C",img:"gorseller/kartepe.webp"}] },
+  { name:"KUMSAL", group:"kapi", type:"lake", badge:"", img:"gorseller/kumsal.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#AEA7A0",img:"gorseller/kumsal.webp"}] },
+  { name:"KILIÇ", group:"kapi", type:"lake", badge:"", img:"gorseller/kilic.webp", glass:false, colors:[{name:"Beyaz",hex:"#D0CDC9",img:"gorseller/kilic.webp"}] },
+  { name:"LADİN", group:"kapi", type:"lake", badge:"", img:"gorseller/ladin.webp", glass:false, colors:[{name:"Beyaz",hex:"#DDCEBC",img:"gorseller/ladin.webp"}] },
+  { name:"LİMA", group:"kapi", type:"lake", badge:"", img:"gorseller/lima.webp", glass:false, colors:[{name:"Krem",hex:"#B9B3AD",img:"gorseller/lima.webp"}] },
+  { name:"MERCAN", group:"kapi", type:"lake", badge:"", img:"gorseller/mercan.webp", glass:true, glassImg:"gorseller/mercan-camli.webp", colors:[{name:"Krem",hex:"#CFC2B6",img:"gorseller/mercan.webp"}] },
+  { name:"MİLANO", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/milano.webp", glass:false, colors:[{name:"Krem",hex:"#C5C5C0",img:"gorseller/milano.webp"}] },
+  { name:"NEO", group:"kapi", type:"lake", badge:"", img:"gorseller/neo.webp", glass:false, colors:[{name:"Beyaz",hex:"#CED3D9",img:"gorseller/neo.webp"}] },
+  { name:"OKİNOKS", group:"kapi", type:"lake", badge:"", img:"gorseller/okinoks.webp", glass:false, colors:[{name:"Beyaz",hex:"#F7F2EA",img:"gorseller/okinoks.webp"}] },
+  { name:"OLİMPOS", group:"kapi", type:"lake", badge:"", img:"gorseller/olimpos.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#7B7972",img:"gorseller/olimpos.webp"}] },
+  { name:"ORKA", group:"kapi", type:"lake", badge:"", img:"gorseller/orka.webp", glass:false, colors:[{name:"Krem",hex:"#C2B9AE",img:"gorseller/orka.webp"}] },
+  { name:"PRAG", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/prag.webp", glass:false, colors:[{name:"Krem",hex:"#B9B9B4",img:"gorseller/prag.webp"}] },
+  { name:"ROMA", group:"kapi", type:"lake", badge:"", img:"gorseller/roma.webp", glass:false, colors:[{name:"Krem",hex:"#C4BDB4",img:"gorseller/roma.webp"}] },
+  { name:"RÜZGAR", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/ruzgar.webp", glass:false, colors:[{name:"Beyaz",hex:"#D4CDC1",img:"gorseller/ruzgar.webp"}] },
+  { name:"S MODEL", group:"kapi", type:"lake", badge:"", img:"gorseller/s-model.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#B6A898",img:"gorseller/s-model.webp"}] },
+  { name:"MARİN SÜRGÜ", group:"kapi", type:"lake", badge:"", img:"gorseller/marin-surgu.webp", glass:false, colors:[{name:"Beyaz",hex:"#DDD1C4",img:"gorseller/marin-surgu.webp"}] },
+  { name:"3 GÖBEK", group:"kapi", type:"lake", badge:"Popüler", img:"gorseller/3-gobek.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#A49685",img:"gorseller/3-gobek.webp"}] },
+  { name:"GÜNEŞ", group:"kapi", type:"lake", badge:"", img:"gorseller/gunes.webp", glass:false, colors:[{name:"Krem",hex:"#F7BC9C",img:"gorseller/gunes.webp"}] },
+  { name:"ÇAKMAK", group:"kapi", type:"lake", badge:"", img:"gorseller/cakmak.webp", glass:false, colors:[{name:"Krem",hex:"#BEB9B3",img:"gorseller/cakmak.webp"}] },
+  { name:"AKMEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/akmese.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#8C7A6C",img:"gorseller/akmese.webp"}] },
+  { name:"EFES DOĞAL CEVİZ", group:"kapi", type:"melamin", badge:"", img:"gorseller/efes-dogal-ceviz.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#AB7250",img:"gorseller/efes-dogal-ceviz.webp"}] },
+  { name:"EFES İNCİ MEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/efes-inci-mese.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#978881",img:"gorseller/efes-inci-mese.webp"}] },
+  { name:"H MODEL", group:"kapi", type:"melamin", badge:"", img:"gorseller/h-model.webp", glass:false, colors:[{name:"Beyaz",hex:"#EBE6DE",img:"gorseller/h-model.webp"}] },
+  { name:"KAPADOKYA METALİK CEVİZ", group:"kapi", type:"melamin", badge:"", img:"gorseller/kapadokya-metalik-ceviz.webp", glass:false, colors:[{name:"Beyaz",hex:"#E1D4C8",img:"gorseller/kapadokya-metalik-ceviz.webp"}] },
+  { name:"KAPADOKYA İNCİ MEŞE", group:"kapi", type:"melamin", badge:"", img:"gorseller/kapadokya-inci-mese.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#AA998C",img:"gorseller/kapadokya-inci-mese.webp"}] },
+  { name:"ROMA", group:"kapi", type:"melamin", badge:"", img:"gorseller/rota.webp", glass:false, colors:[{name:"Krem",hex:"#CAB9A9",img:"gorseller/rota.webp"}] },
+  { name:"BERGAMA", group:"kapi", type:"melamin", badge:"", img:"gorseller/bergama.webp", glass:false, colors:[{name:"Beyaz",hex:"#CCC1B9",img:"gorseller/bergama.webp"}] },
+  { name:"TEK GÖBEK", group:"kapi", type:"melamin", badge:"", img:"gorseller/tek-gobek.webp", glass:false, colors:[{name:"Krem",hex:"#D0CACA",img:"gorseller/tek-gobek.webp"}] },
+  { name:"ÇİFT GÖBEK DOKU", group:"kapi", type:"melamin", badge:"", img:"gorseller/cift-gobek-doku.webp", glass:false, colors:[{name:"Beyaz",hex:"#D7CBC3",img:"gorseller/cift-gobek-doku.webp"}] },
+  { name:"ÇİFT GÖBEK", group:"kapi", type:"melamin", badge:"", img:"gorseller/cift-gobek.webp", glass:false, colors:[{name:"Krem",hex:"#CEB096",img:"gorseller/cift-gobek.webp"}] },
+  { name:"MATRIX", group:"kapi", type:"pvc", badge:"Yeni", img:"gorseller/matrix-antrasit.webp", glass:false, colors:[{name:"Antrasit",hex:"#3A3A3A",img:"gorseller/matrix-antrasit.webp"},{name:"Beyaz",hex:"#EFEADF",img:"gorseller/matrix-beyaz.webp"}] },
+  { name:"RİVA", group:"kapi", type:"pvc", badge:"", img:"gorseller/riva.webp", glass:false, colors:[{name:"Beyaz",hex:"#D6D4D0",img:"gorseller/riva.webp"}] },
+  { name:"ÇİFT GÖBEK DOKU", group:"kapi", type:"pvc", badge:"", img:"gorseller/cift-gobek-doku-2.webp", glass:false, colors:[{name:"Beyaz",hex:"#DED7D1",img:"gorseller/cift-gobek-doku-2.webp"}] },
+  { name:"ÇİFT GÖBEK", group:"kapi", type:"pvc", badge:"", img:"gorseller/cift-gobek-2.webp", glass:false, colors:[{name:"Beyaz",hex:"#DED5CC",img:"gorseller/cift-gobek-2.webp"}] },
+  { name:"ODESSA", group:"kapi", type:"panel", badge:"", img:"gorseller/odessa.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#88776F",img:"gorseller/odessa.webp"}] },
+  { name:"ANKARA", group:"kapi", type:"panel", badge:"", img:"gorseller/ankara.webp", glass:true, glassImg:"gorseller/ankara-camli.webp", colors:[{name:"Naturel Meşe",hex:"#AA805F",img:"gorseller/ankara.webp"}] },
+  { name:"RUSTİK", group:"kapi", type:"panel", badge:"", img:"gorseller/rustik.webp", glass:true, glassImg:"gorseller/rustik-camli.webp", colors:[{name:"Krem",hex:"#D0CAC2",img:"gorseller/rustik.webp"}] },
+  { name:"MADRİD", group:"kapi", type:"panel", badge:"", img:"gorseller/madrid.webp", glass:false, colors:[{name:"Beyaz",hex:"#D2CFC5",img:"gorseller/madrid.webp"}] },
+  { name:"ARTEMİS", group:"kapi", type:"panel", badge:"", img:"gorseller/artemis.webp", glass:false, colors:[{name:"Beyaz",hex:"#DFDAD0",img:"gorseller/artemis.webp"}] },
+  { name:"DUBAİ", group:"kapi", type:"panel", badge:"", img:"gorseller/dubai.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#ACA499",img:"gorseller/dubai.webp"}] },
+  { name:"ARAS", group:"kapi", type:"panel", badge:"", img:"gorseller/aras.webp", glass:false, colors:[{name:"Krem",hex:"#BEB6A6",img:"gorseller/aras.webp"}] },
+  { name:"OXFORD", group:"kapi", type:"panel", badge:"", img:"gorseller/oxford.webp", glass:false, colors:[{name:"Krem",hex:"#C8BAAA",img:"gorseller/oxford.webp"}] },
+  { name:"SARA", group:"kapi", type:"panel", badge:"Popüler", img:"gorseller/sara.webp", glass:false, colors:[{name:"Mavi",hex:"#A9C6DD",img:"gorseller/sara.webp"},{name:"Beyaz",hex:"#EFEADF",img:"gorseller/sara-beyaz.webp"}] },
+  { name:"SAFARI LINEA", group:"kapi", type:"panel", badge:"", img:"gorseller/safari-linea.webp", glass:false, colors:[{name:"Ceviz",hex:"#5F5A57",img:"gorseller/safari-linea.webp"}] },
+  { name:"SAFARİ S MODEL", group:"kapi", type:"panel", badge:"", img:"gorseller/safari-s-model.webp", glass:false, colors:[{name:"Krem",hex:"#D4CBC4",img:"gorseller/safari-s-model.webp"}] },
+  { name:"SAFARİ", group:"kapi", type:"panel", badge:"", img:"gorseller/safari.webp", glass:false, colors:[{name:"Krem",hex:"#CCC0B1",img:"gorseller/safari.webp"}] },
+  { name:"ATLAS", group:"kapi", type:"kaplama", badge:"", img:"gorseller/atlas.webp", glass:false, colors:[{name:"Beyaz",hex:"#F1D0AA",img:"gorseller/atlas.webp"}] },
+  { name:"KM 01", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-01.webp", glass:false, colors:[{name:"Ceviz",hex:"#573F2F",img:"gorseller/km-01.webp"}] },
+  { name:"KM 02", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-02.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#CBAB7E",img:"gorseller/km-02.webp"}] },
+  { name:"KM 03", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-03.webp", glass:false, colors:[{name:"Ceviz",hex:"#634936",img:"gorseller/km-03.webp"}] },
+  { name:"KM 05", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-05.webp", glass:false, colors:[{name:"Krem",hex:"#C4B1A0",img:"gorseller/km-05.webp"}] },
+  { name:"KM 06", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-06.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#AD8054",img:"gorseller/km-06.webp"}] },
+  { name:"KM 07", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-07.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#C59F76",img:"gorseller/km-07.webp"}] },
+  { name:"KM 08", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-08.webp", glass:false, colors:[{name:"Beyaz",hex:"#D0D0CB",img:"gorseller/km-08.webp"}] },
+  { name:"KM 09", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-09.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#B08F71",img:"gorseller/km-09.webp"}] },
+  { name:"KM 04", group:"kapi", type:"kaplama", badge:"", img:"gorseller/km-04.webp", glass:false, colors:[{name:"Naturel Meşe",hex:"#A06C3C",img:"gorseller/km-04.webp"}] },
+  { name:"İZMİR ÇITALI", group:"kapi", type:"lake", badge:"", img:"gorseller/izmir-citali.webp", glass:false, colors:[{name:"Açık Meşe",hex:"#B5A693",img:"gorseller/izmir-citali.webp"}] },
+  { name:"İZMİR", group:"kapi", type:"lake", badge:"", img:"gorseller/izmir.webp", glass:false, colors:[{name:"Beyaz",hex:"#D1CEC7",img:"gorseller/izmir.webp"}] },
 ];
 
 const SECTIONS = {
-  mutfak:{ imgs:["gorseller/mutfak-1.jpg","gorseller/mutfak-2.jpg"],
+  mutfak:{ imgs:["gorseller/mutfak-1.webp","gorseller/mutfak-2.webp"],
     tr:{ intro:"Size özel tasarlanan, yıllarca keyifle kullanacağınız mutfaklar.",
       items:["İhtiyaca özel ölçülendirme","Akıllı depolama çözümleri","Dayanıklı malzeme seçenekleri","Modern ve zamansız tasarımlar"] },
     en:{ intro:"Kitchens tailored to you, to enjoy for years.",
       items:["Custom measuring to your needs","Smart storage solutions","Durable material options","Modern and timeless designs"] } },
-  banyo:{ imgs:["gorseller/banyo-1.jpg"],
+  banyo:{ imgs:["gorseller/banyo-1.webp"],
     tr:{ intro:"Banyonuzu daha kullanışlı ve estetik hale getiren özel üretim çözümler.",
       items:["İhtiyaca özel ölçülendirme","Banyo dolabı ve tezgâh çözümleri","Dayanıklı malzeme seçenekleri","İstediğiniz renk ve model"] },
     en:{ intro:"Custom-made solutions that make your bathroom more functional and elegant.",
       items:["Custom measuring to your needs","Bathroom cabinet and countertop solutions","Durable material options","Color and model of your choice"] } },
-  dekorasyon:{ imgs:["gorseller/dekorasyon-1.jpg"],
+  dekorasyon:{ imgs:["gorseller/dekorasyon-1.webp"],
     tr:{ intro:"Mekânınızı tamamlayan, size özel üretilen dekorasyon çözümleri.",
       items:["TV Ünitesi","Vestiyer","Gardırop & Giyinme Odası","Duvar Paneli & Süpürgelik","İstediğiniz ölçü ve renkte üretim"] },
     en:{ intro:"Bespoke decoration solutions that complete your space.",
@@ -679,7 +685,7 @@ let LANG = "tr";
 try{ const s=localStorage.getItem("mayt_lang"); if(s==="tr"||s==="en") LANG=s; }catch(e){}
 const I18N = {
  tr:{
-  nav_tag:"Kapı · Mutfak · Dekorasyon", nav_collection:"Koleksiyon",nav_making:"İç Kapı İmalatı",nav_design:"Kapını Tasarla",nav_blog:"Blog",nav_faq:"SSS", nav_about:"Hakkımızda", nav_process:"Süreç", nav_contact:"İletişim",
+  nav_tag:"Kapı · Mutfak · Dekorasyon", nav_collection:"Koleksiyon",nav_making:"İç Kapı İmalatı",nav_design:"Kapını Tasarla",nav_kitchen:"Mutfak Tasarla",nav_products:"Ürünler",nav_catalog:"E-katalog",nav_blog:"Blog",nav_faq:"SSS", nav_about:"Hakkımızda", nav_process:"Süreç", nav_contact:"İletişim",
   btn_quote:"Teklif Al", btn_quote_wa:"WhatsApp'tan Teklif Al",
   hero_eyebrow:"İzmir · 1997'den beri", hero_title:"İzmir’de <em>özel ölçü iç kapı</em> üretimi.",
   hero_lead:"1997’den beri iç kapılarınızı ölçünüze göre üretiyor, tasarımdan montaja kadar yanınızda oluyoruz.",
@@ -726,7 +732,7 @@ const I18N = {
   form_hello:"Merhaba, MAYT'a ulaşmak istiyorum.", form_name_lbl:"Ad", form_prod_lbl:"İlgilendiğim ürün", form_msg_lbl:"Mesaj"
  },
  en:{
-  nav_tag:"Doors · Kitchens · Decor", nav_collection:"Collection",nav_making:"Interior Doors",nav_design:"Design Your Door",nav_blog:"Blog",nav_faq:"FAQ", nav_about:"About", nav_process:"Process", nav_contact:"Contact",
+  nav_tag:"Doors · Kitchens · Decor", nav_collection:"Collection",nav_making:"Interior Doors",nav_design:"Design Your Door",nav_kitchen:"Design Your Kitchen",nav_products:"Products",nav_catalog:"E-catalogue",nav_blog:"Blog",nav_faq:"FAQ", nav_about:"About", nav_process:"Process", nav_contact:"Contact",
   btn_quote:"Get a Quote", btn_quote_wa:"Get a Quote on WhatsApp",
   hero_eyebrow:"İzmir · Since 1997", hero_title:"<em>Made-to-measure interior doors</em> in İzmir.",
   hero_lead:"Since 1997, we’ve made interior doors to measure and supported customers from design through installation.",

@@ -3,14 +3,19 @@ import json, sys, os, html
 ROOT = sys.argv[1]
 SITE = "https://www.mayt.com.tr/"
 DATE = "2026-12-11"
+DATE_NEW = "2026-12-16"
+TR_MONTHS = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+def tr_date(d):
+    y, m, g = d.split("-")
+    return f"{int(g)} {TR_MONTHS[int(m)]} {y}"
 WA = "https://wa.me/905352418906"
 BIZ = {"@type": "HomeAndConstructionBusiness", "@id": SITE + "#business", "name": "MAYT Kapı", "url": SITE,
        "telephone": "+905352418906", "image": SITE + "og-image.jpg",
        "address": {"@type": "PostalAddress", "streetAddress": "Seyhan Mah. 643. Sok. No:18", "addressLocality": "Buca",
                    "addressRegion": "İzmir", "postalCode": "35380", "addressCountry": "TR"}}
 
-NAV = [("./", "Ana sayfa"), ("koleksiyon.html", "Koleksiyon"), ("ic-kapi-imalati.html", "İç Kapı İmalatı"),
-       ("kapini-tasarla.html", "Kapını Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("./#iletisim", "İletişim")]
+NAV = [("./", "Ana sayfa"), ("kategoriler.html", "Ürünler"), ("koleksiyon.html", "Kapılar"),
+       ("kapini-tasarla.html", "Kapını Tasarla"), ("mutfak-tasarla.html", "Mutfak Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("./#iletisim", "İletişim")]
 
 def page(path, title, desc, body, schema, crumbs, active, og_type="website", extra_head=""):
     depth = path.count("/")
@@ -47,7 +52,8 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{SITE}og-image.jpg">
 <meta name="twitter:image:alt" content="Ahşap iç kapı ve MAYT Kapı logosu">
-{extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
+{extra_head}<script src="{pre}analitik.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}icerik.css">
@@ -55,6 +61,8 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
+<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="{pre}kapini-tasarla.html" style="color:#ffb27a">door</a> and <a href="{pre}mutfak-tasarla.html" style="color:#ffb27a">kitchen</a> design tools in English.</div>
+<script>try{{if(localStorage.getItem("mayt_lang")==="en")document.getElementById("en-note").hidden=false}}catch(e){{}}</script>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{pre or './'}" aria-label="MAYT Kapı ana sayfa">MAYT</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
@@ -68,7 +76,8 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
 <div><h2>MAYT Kapı</h2><address>Seyhan Mah. 643. Sok. No:18<br>35380 Buca / İzmir<br><a href="tel:+905352418906">+90 535 241 89 06</a></address></div>
-<div><h2>Kapılar</h2><ul><li><a href="{pre}koleksiyon.html">İç kapı modelleri</a></li><li><a href="{pre}ic-kapi-imalati.html">Özel ölçü iç kapı imalatı</a></li><li><a href="{pre}kapini-tasarla.html">Kapını 3B tasarla</a></li></ul></div>
+<div><h2>Ürünler</h2><ul><li><a href="{pre}koleksiyon.html">İç kapı modelleri</a></li><li><a href="{pre}ic-kapi-imalati.html">Özel ölçü iç kapı imalatı</a></li><li><a href="{pre}mutfak-dolabi.html">Mutfak</a></li><li><a href="{pre}banyo-dolabi.html">Banyo</a></li><li><a href="{pre}dolap-gardirop.html">Dolap ve gardırop</a></li><li><a href="{pre}e-katalog.html">E-katalog</a></li></ul></div>
+<div><h2>Tasarla</h2><ul><li><a href="{pre}kapini-tasarla.html">Kapını 3B tasarla</a></li><li><a href="{pre}mutfak-tasarla.html">Mutfağını 3B tasarla</a></li></ul></div>
 <div><h2>Rehberler</h2><ul><li><a href="{pre}blog/">Blog</a></li><li><a href="{pre}blog/oda-kapisi-olculeri.html">Oda kapısı ölçüleri</a></li><li><a href="{pre}blog/ahsap-kapi-mi-lake-kapi-mi.html">Ahşap mı, lake mi?</a></li><li><a href="{pre}sss.html">Sık sorulan sorular</a></li></ul></div>
 <div><h2>İletişim</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/mayt_tr" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://maps.google.com/?q=MAYT+Kap%C4%B1+Dekorasyon+%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi</a></li></ul></div>
 </div>
@@ -93,8 +102,8 @@ def cta(pre, title="Kapınızı birlikte planlayalım", text="Ölçü, model ve 
 
 # ---------------- BLOG YAZILARI ----------------
 POSTS = []
-def post(slug, title, h1, desc, tag, minutes, intro, toc, content, related):
-    POSTS.append(dict(slug=slug, title=title, h1=h1, desc=desc, tag=tag, minutes=minutes, intro=intro, toc=toc, content=content, related=related))
+def post(slug, title, h1, desc, tag, minutes, intro, toc, content, related, date=DATE):
+    POSTS.append(dict(slug=slug, title=title, h1=h1, desc=desc, tag=tag, minutes=minutes, intro=intro, toc=toc, content=content, related=related, date=date))
 
 post("ic-mekan-kapi-secimi", "İç Mekan Kapı Seçimi: 9 Adımda Doğru Kapı | MAYT",
  "İç mekan kapı seçimi: 9 adımda doğru kapıyı bulun",
@@ -282,11 +291,86 @@ post("kapi-bakimi-ve-temizligi", "İç Kapı Bakımı ve Temizliği: Lake ve Ah�
 <p>Banyo kapılarında duş sonrası havalandırma, kapının ömrünü uzatır. Kalorifer peteğine çok yakın kapılarda sürekli sıcak hava yüzeyi yorabilir. Islak zemin temizliğinde kapı altına su birikmemesine dikkat edin.</p>''',
  ["ahsap-kapi-mi-lake-kapi-mi", "ic-mekan-kapi-secimi", "ozel-olcu-kapi-imalati"])
 
+
+post("mutfak-olcusu-nasil-alinir", "Mutfak Ölçüsü Nasıl Alınır? Mutfak Dolabı İçin 6 Adım | MAYT",
+ "Mutfak ölçüsü nasıl alınır? Mutfak dolabı yaptırmadan önce 6 adım",
+ "Mutfak dolabı yaptırmadan önce duvar uzunlukları, tavan yüksekliği, pencere, su-gider, doğalgaz, priz ve kolon ölçüleri nasıl alınır? Adım adım rehber.",
+ "Ölçü", 6,
+ "Mutfak dolabı teklifinin doğru olması, ölçülerin doğru alınmasına bağlıdır. Kesin ölçü keşif sırasında üretici tarafından alınsa da, önceden aldığınız ölçüler yerleşimi planlamanızı ve ön teklif almanızı kolaylaştırır. Bu rehberde metre ve bir kâğıtla alabileceğiniz ölçüleri sırayla anlatıyoruz.",
+ [("duvar", "1. Duvar uzunlukları"), ("tavan", "2. Tavan yüksekliği"), ("pencere", "3. Pencere ve kapı"), ("tesisat", "4. Su ve gider"), ("gaz", "5. Ocak, doğalgaz ve prizler"), ("kolon", "6. Kolon ve girintiler"), ("olculer", "Yaygın mutfak dolabı ölçüleri")],
+ '''<h2 id="duvar">1. Duvar uzunlukları</h2>
+<p>Dolap gelecek her duvarı köşeden köşeye ölçün. Ölçüyü tezgâh hizasında, yerden yaklaşık 90 cm yükseklikte alın; duvarlar her zaman tam düz olmadığı için alttan ve üstten de birer ölçü almak iyi olur. Kâğıda kabaca mutfağın planını çizip her duvara bir harf verin (A, B, C).</p>
+<h2 id="tavan">2. Tavan yüksekliği</h2>
+<p>Yerden tavana olan yüksekliği birkaç noktadan ölçün ve en kısa değeri not edin. Üst dolapların ve boy dolapların yüksekliği buna göre belirlenir. Asma tavan, kartonpiyer veya kiriş varsa onların altına kadar ölçün.</p>
+<h2 id="pencere">3. Pencere ve kapı</h2>
+<p>Pencerenin köşeye uzaklığını, genişliğini ve denizlik (pencere altı) yüksekliğini ölçün. Mutfak kapısının yerini, genişliğini ve açılış yönünü de not edin. Pencere kanadı içeri açılıyorsa batarya ve üst dolaplarla çakışmaması gerekir.</p>
+<h2 id="tesisat">4. Su ve gider</h2>
+<p>Soğuk ve sıcak su çıkışları ile gider borusunun köşeye uzaklığını ve yerden yüksekliğini ölçün. Evye ve bulaşık makinesi genellikle bu noktaya yakın yerleştirilir. Çıkışların fotoğrafını metre görünecek şekilde çekmek, uzaktan ön değerlendirme için çok işe yarar.</p>
+<h2 id="gaz">5. Ocak, doğalgaz ve prizler</h2>
+<p>Doğalgaz vanasının, aspiratör veya davlumbaz bacasının ve prizlerin konumunu ve yüksekliğini not edin. Buzdolabı, fırın, bulaşık makinesi ve tezgâh üstü cihazlar için yeterli priz olup olmadığını kontrol edin.</p>
+<div class="note">Doğalgaz tesisatında yapılacak her değişiklik yetkili firma tarafından yapılmalıdır.</div>
+<h2 id="kolon">6. Kolon ve girintiler</h2>
+<p>Duvardaki kolon, kiriş, boru kutusu ve girintilerin enini, derinliğini ve köşeye uzaklığını ölçün. Küçük bir çıkıntı bile dolap modüllerinin ölçüsünü değiştirebilir.</p>
+<h2 id="olculer">Yaygın mutfak dolabı ölçüleri</h2>
+<p>Aşağıdaki değerler uygulamada sık görülen aralıklardır; projenize göre değişebilir.</p>
+<table><thead><tr><th>Ölçü</th><th>Yaygın değer</th></tr></thead><tbody>
+<tr><td>Alt dolap derinliği</td><td>yaklaşık 56–60 cm (tezgâhla 60–62 cm)</td></tr>
+<tr><td>Tezgâh yüksekliği</td><td>yaklaşık 85–95 cm</td></tr>
+<tr><td>Tezgâh ile üst dolap arası</td><td>yaklaşık 55–65 cm</td></tr>
+<tr><td>Üst dolap derinliği</td><td>yaklaşık 30–35 cm</td></tr>
+<tr><td>Modül genişlikleri</td><td>30, 40, 45, 60, 80, 90 cm gibi</td></tr>
+</tbody></table>
+<p>Ölçülerinizi aldıktan sonra <a href="../mutfak-tasarla.html">Mutfak Tasarla</a> aracımıza girerek düz, L, U veya adalı mutfağınızı 3B olarak görebilir, seçimlerinizle birlikte teklif isteyebilirsiniz.</p>''',
+ ["oda-kapisi-olculeri", "ozel-olcu-kapi-imalati", "kapi-bakimi-ve-temizligi"], DATE_NEW)
+
+post("surgulu-kapi-mi-acilir-kapi-mi", "Sürgülü Kapı mı, Açılır Kapı mı? İç Kapı Tipleri | MAYT",
+ "Sürgülü kapı mı, açılır kapı mı? İç kapı tiplerini karşılaştırdık",
+ "Tek kanat, çift kanat, duvar önü sürgülü ve gömme sürgülü iç kapıların farkları: yer kazancı, ses, kullanım ve montaj açısından hangi kapı tipi seçilmeli?",
+ "Rehber", 5,
+ "İç kapı seçerken model ve renkten önce kapının nasıl açılacağına karar vermek gerekir. Açılır (menteşeli) kapı en yaygın çözümdür; ancak dar koridorlarda, küçük odalarda ya da geniş geçişlerde sürgülü veya çift kanatlı kapılar daha iyi sonuç verebilir.",
+ [("acilir", "Açılır (menteşeli) kapı"), ("cift", "Çift kanatlı kapı"), ("surgu", "Duvar önü sürgülü kapı"), ("gomme", "Gömme (cep) sürgülü kapı"), ("tablo", "Karşılaştırma"), ("karar", "Nasıl karar verilir?")],
+ '''<h2 id="acilir">Açılır (menteşeli) kapı</h2>
+<p>Kanat bir taraftaki menteşeler üzerinde döner. Kasa ve conta sayesinde kapandığında açıklığı iyi kapatır; ses ve ışık geçişini sınırlamak için en uygun tiptir. Ancak kanadın açılacağı alanın (kanat genişliği kadar bir çeyrek daire) boş kalması gerekir.</p>
+<h2 id="cift">Çift kanatlı kapı</h2>
+<p>Geniş salon ve yemek odası geçişlerinde kullanılır. İki kanat birlikte açıldığında geniş bir açıklık sağlar; günlük kullanımda tek kanat açılıp diğeri sabit tutulabilir. Her kanat daha dar olduğu için açılma alanı da küçülür.</p>
+<h2 id="surgu">Duvar önü sürgülü kapı</h2>
+<p>Kanat, açıklığın üstündeki raya asılır ve duvarın önünde yana kayar. Açılma alanı gerektirmediği için dar koridorlarda ve küçük odalarda yer kazandırır. Kanadın kayacağı duvarda priz, anahtar veya tablo olmamalıdır. Kanat ile duvar arasında boşluk kaldığından ses yalıtımı açılır kapıya göre daha sınırlıdır.</p>
+<h2 id="gomme">Gömme (cep) sürgülü kapı</h2>
+<p>Kanat, duvarın içine yerleştirilen bir kasetin içine kayar; açıkken görünmez. Hem yer kazandırır hem temiz bir görünüm sunar, fakat duvar içinde kaset için uygun kalınlık ve genellikle inşaat/tadilat aşamasında planlama gerekir.</p>
+<h2 id="tablo">Karşılaştırma</h2>
+<table><thead><tr><th></th><th>Açılır</th><th>Çift kanat</th><th>Duvar önü sürgü</th><th>Gömme sürgü</th></tr></thead><tbody>
+<tr><td>Açılma alanı</td><td>Gerekir</td><td>Daha az gerekir</td><td>Gerekmez</td><td>Gerekmez</td></tr>
+<tr><td>Ses ve ışık kesme</td><td>İyi</td><td>İyi</td><td>Sınırlı</td><td>Orta</td></tr>
+<tr><td>Uygulama</td><td>Standart</td><td>Geniş açıklık</td><td>Mevcut duvara uygulanabilir</td><td>Duvar içi kaset gerekir</td></tr>
+<tr><td>Uygun yer</td><td>Yatak odası, banyo</td><td>Salon geçişi</td><td>Dar koridor, mutfak, kiler</td><td>Yeni yapı, tadilat</td></tr>
+</tbody></table>
+<h2 id="karar">Nasıl karar verilir?</h2>
+<ul><li>Kanadın açılacağı alanda mobilya veya geçiş varsa sürgülü kapıyı düşünün.</li><li>Yatak odası ve banyoda mahremiyet ve ses öncelikliyse açılır kapı daha uygundur.</li><li>Geniş geçişlerde çift kanat hem ferah hem dengeli bir görünüm verir.</li></ul>
+<p><a href="../kapini-tasarla.html">Kapını Tasarla</a> aracında tek kanat, camlı, sürgülü ve çift kanat seçeneklerini 3B olarak deneyebilirsiniz.</p>''',
+ ["ic-mekan-kapi-secimi", "oda-kapisi-olculeri", "camli-ic-kapi"], DATE_NEW)
+
+post("camli-ic-kapi", "Camlı İç Kapı: Buzlu Cam, Işık ve Güvenlik | MAYT",
+ "Camlı iç kapı: ne zaman tercih edilir, nelere dikkat edilir?",
+ "Camlı iç kapı modelleri: buzlu ve şeffaf cam farkı, ışık geçişi, mahremiyet, temperli ve lamine cam güvenliği, mutfak ve salon kapılarında kullanım.",
+ "Tasarım", 5,
+ "Camlı iç kapılar, ışığı bir odadan diğerine taşıyarak koridorları ve iç mekânları aydınlatır. Doğru cam seçimiyle mahremiyet korunurken mekân daha ferah görünür. Bu yazıda camlı kapıların nerelerde işe yaradığını ve nelere dikkat etmek gerektiğini özetliyoruz.",
+ [("nerede", "Nerelerde kullanılır?"), ("cam", "Cam türleri"), ("guvenlik", "Güvenlik"), ("tasarim", "Tasarım ipuçları")],
+ '''<h2 id="nerede">Nerelerde kullanılır?</h2>
+<p>Penceresiz veya az ışık alan koridorlarda, mutfak ve salon geçişlerinde ve çalışma odalarında camlı kapılar ışığı paylaştırır. Yatak odası ve banyoda ise mahremiyet için buzlu cam ya da camsız modeller daha uygundur.</p>
+<h2 id="cam">Cam türleri</h2>
+<ul><li><strong>Buzlu (kumlanmış veya asitlenmiş) cam:</strong> Işığı geçirir, görüntüyü bulanıklaştırır; mahremiyet ile aydınlığı dengeler.</li><li><strong>Şeffaf cam:</strong> Mekânları görsel olarak birleştirir; salon ve mutfak geçişlerinde tercih edilir.</li><li><strong>Desenli ve füme cam:</strong> Dekoratif etki için kullanılır; füme cam ışığı daha az geçirir.</li></ul>
+<h2 id="guvenlik">Güvenlik</h2>
+<p>Kapılarda kırıldığında keskin parçalara ayrılmayan güvenlik camlarının kullanılması önerilir. Temperli cam darbelere daha dayanıklıdır ve kırıldığında küçük parçalara ayrılır; lamine cam ise kırıldığında ara katman sayesinde bir arada kalır. Çocukların olduğu evlerde cam seçimi mutlaka üreticiyle birlikte yapılmalıdır.</p>
+<h2 id="tasarim">Tasarım ipuçları</h2>
+<ul><li>Cam oranı kapının karakterini belirler: üst yarıda cam klasik, dar dikey cam şeritler modern bir görünüm verir.</li><li>Cam çıtası kapıyla aynı renkte seçilirse sade, zıt renkte seçilirse çerçeveli bir etki oluşur.</li><li>Lake kapılarda cam boşluğu, V-kanal desenlerle birlikte de tasarlanabilir.</li></ul>
+<p>Camlı kapının mekânınızda nasıl duracağını <a href="../kapini-tasarla.html">Kapını Tasarla</a> aracında "Camlı" seçeneğiyle görebilirsiniz.</p>''',
+ ["surgulu-kapi-mi-acilir-kapi-mi", "kapi-modelleri-ve-renk-trendleri", "ic-mekan-kapi-secimi"], DATE_NEW)
+
 BY = {p["slug"]: p for p in POSTS}
 for p in POSTS:
     toc = '<nav class="toc" aria-label="İçindekiler"><strong>İçindekiler</strong><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in p["toc"]) + "</ol></nav>"
     rel = "".join(f'<li><a href="{r}.html">{BY[r]["h1"][:1].upper() + BY[r]["h1"][1:]}</a></li>' for r in p["related"])
-    body = f'''<div class="hero"><p class="meta"><strong>{p["tag"]}</strong> · <time datetime="{DATE}">11 Aralık 2026</time> · {p["minutes"]} dk okuma</p>
+    body = f'''<div class="hero"><p class="meta"><strong>{p["tag"]}</strong> · <time datetime="{p["date"]}">{tr_date(p["date"])}</time> · {p["minutes"]} dk okuma</p>
 <h1>{p["h1"][:1].upper() + p["h1"][1:]}</h1><p class="lead">{p["intro"]}</p></div>
 <div class="layout"><article class="prose">{toc}{p["content"]}{cta("../")}</article>
 <aside class="side"><div class="card"><h2>İlgili yazılar</h2><ul>{rel}</ul></div>
@@ -294,12 +378,12 @@ for p in POSTS:
 <div class="card"><h2>Showroom</h2><p>Seyhan Mah. 643. Sok. No:18, Buca / İzmir</p><a href="https://maps.google.com/?q=MAYT+Kap%C4%B1+Dekorasyon+%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi al →</a></div></aside></div>'''
     url = SITE + f"blog/{p['slug']}.html"
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"][:110], "description": p["desc"],
-           "datePublished": DATE, "dateModified": DATE, "inLanguage": "tr-TR", "mainEntityOfPage": url,
+           "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "tr-TR", "mainEntityOfPage": url,
            "image": SITE + "og-image.jpg", "author": {"@type": "Organization", "name": "MAYT Kapı", "url": SITE},
            "publisher": {"@type": "Organization", "name": "MAYT Kapı"}}
     page(f"blog/{p['slug']}.html", p["title"], p["desc"], body, [art],
          [("index.html", "Ana sayfa"), ("blog/", "Blog"), ("", p["h1"].split(":")[0])], "blog/", "article",
-         f'<meta property="article:published_time" content="{DATE}">\n')
+         f'<meta property="article:published_time" content="{p["date"]}">\n')
 
 # Blog ana sayfa
 cards = "".join(f'<a class="post" href="{p["slug"]}.html"><span class="tag">{p["tag"]}</span><h2>{p["h1"][:1].upper() + p["h1"][1:]}</h2><p>{p["desc"]}</p><span class="more">Okumaya devam et →</span></a>' for p in POSTS)
@@ -308,7 +392,7 @@ page("blog/index.html", "İç Kapı Blogu: Oda Kapısı, Ahşap Kapı Rehberleri
      f'''<div class="hero"><h1>İç kapı rehberleri</h1><p class="lead">İç mekan kapı seçerken aklınıza takılan ölçü, malzeme, renk ve bakım sorularını İzmir'de 1997'den beri kapı üreten ekibimizin deneyimiyle yanıtlıyoruz.</p></div>
 <div class="grid">{cards}</div>''',
      [{"@context": "https://schema.org", "@type": "Blog", "name": "MAYT İç Kapı Blogu", "url": SITE + "blog/", "inLanguage": "tr-TR",
-       "blogPost": [{"@type": "BlogPosting", "headline": p["h1"], "url": SITE + f"blog/{p['slug']}.html", "datePublished": DATE} for p in POSTS]}],
+       "blogPost": [{"@type": "BlogPosting", "headline": p["h1"], "url": SITE + f"blog/{p['slug']}.html", "datePublished": p["date"]} for p in POSTS]}],
      [("index.html", "Ana sayfa"), ("", "Blog")], "blog/")
 
 # ---------------- SSS ----------------
@@ -371,10 +455,75 @@ page("ic-kapi-imalati.html", "İzmir İç Kapı İmalatı | Özel Ölçü Oda Ka
            {"@type": "Offer", "itemOffered": {"@type": "Product", "name": n}} for n in ["Lake iç kapı", "Ahşap kaplama iç kapı", "Panel kapı", "Melamin kapı", "PVC kapı", "Yangına dayanıklı kapı"]]}}],
      [("index.html", "Ana sayfa"), ("", "İç kapı imalatı")], "ic-kapi-imalati.html")
 
+
+# ---------------- ÜRÜN KATEGORİLERİ (tools/urunler.json) ----------------
+CATS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "urunler.json"), encoding="utf-8"))["kategoriler"]
+def img_tag(src, alt, pre="", eager=False):
+    webp = src[:-4] + ".webp" if src.endswith(".jpg") else ""
+    load = "eager" if eager else "lazy"
+    inner = f'<img src="{pre}{src}" alt="{html.escape(alt)}" loading="{load}" decoding="async" width="900" height="1200">'
+    return f'<picture><source srcset="{pre}{webp}" type="image/webp">{inner}</picture>' if webp and os.path.exists(os.path.join(ROOT, webp)) else inner
+CAT_CSS = '''<style>
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:24px 0}
+.cat-card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;color:var(--ink);text-decoration:none}
+.cat-card:hover{border-color:var(--orange)}.cat-card picture,.cat-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cat-card .ph{display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#efe5d4,#d9c7ad);font:600 1.6rem "Zilla Slab",serif;color:var(--walnut)}
+.cat-card div{padding:14px 16px}.cat-card h2,.cat-card h3{margin:0 0 6px;font-size:1.3rem}.cat-card p{margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+.tool-card{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--r);background:var(--cream);margin:18px 0}
+.tool-card p{margin:0}.empty{padding:22px;border:1px dashed var(--line);border-radius:var(--r);color:var(--ink-soft)}
+</style>
+'''
+cat_cards = ""
+for c in CATS:
+    pic = img_tag(c["kapak"], c["ad"]) if c.get("kapak") else f'<span class="ph">{c["ad"]}</span>'
+    cat_cards += f'<a class="cat-card" href="{c["slug"]}">{pic}<div><h2>{c["ad"]}</h2><p>{c["kisa"]}</p></div></a>'
+page("kategoriler.html", "Ürünler: Kapı, Mutfak, Banyo, Dolap, Masa | MAYT İzmir",
+     "MAYT ürün kategorileri: iç kapı, mutfak dolabı, banyo dolabı, gardırop ve giyinme odası, masa ve dekorasyon. 1997'den beri İzmir Buca'da özel ölçü üretim.",
+     f'''<div class="hero"><h1>Ürünlerimiz</h1><p class="lead">Kapıdan mutfağa, banyodan gardıroba kadar mekânınızı tamamlayan ahşap ürünleri ölçünüze göre üretiyoruz. Bir kategori seçin, örnek işlere ve seçeneklere göz atın.</p></div>
+<div class="cat-grid">{cat_cards}</div>
+<div class="tool-card"><p><strong>Kararsız mısınız?</strong> Tüm modelleri <a href="e-katalog.html">e-katalogda</a> sayfa sayfa inceleyin ya da PDF olarak indirin.</p><a class="btn" href="e-katalog.html">E-kataloğu aç</a></div>
+{cta("")}''',
+     [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "MAYT ürün kategorileri", "url": SITE + "kategoriler.html", "inLanguage": "tr-TR",
+       "hasPart": [{"@type": "WebPage", "name": c["ad"], "url": SITE + c["slug"]} for c in CATS]}],
+     [("index.html", "Ana sayfa"), ("", "Ürünler")], "kategoriler.html", extra_head=CAT_CSS)
+
+for c in CATS:
+    if c.get("hazir"):
+        continue
+    items = c.get("urunler", [])
+    if items:
+        grid = '<div class="cat-grid">' + "".join(
+            f'<article class="cat-card">{img_tag(u["gorsel"], u["ad"])}<div><h3>{html.escape(u["ad"])}</h3><p>{html.escape(u["aciklama"])}</p></div></article>' for u in items) + "</div>"
+    else:
+        grid = '<p class="empty">Bu kategoriye örnek iş fotoğrafları ekleniyor. Fikirlerinizi ve ölçülerinizi WhatsApp\'tan gönderin; size uygun seçenekleri birlikte planlayalım.</p>'
+    tool = ""
+    if c.get("arac"):
+        a = c["arac"]
+        tool = f'<div class="tool-card"><p><strong>{a["metin"]}.</strong> {a["aciklama"]}</p><a class="btn" href="{a["href"]}">{a["metin"]}</a></div>'
+    bullets = "".join(f"<li>{m}</li>" for m in c.get("maddeler", []))
+    others = "".join(f'<li><a href="{o["slug"]}">{o["ad"]}</a></li>' for o in CATS if o is not c)
+    schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": c["baslik"], "url": SITE + c["slug"], "inLanguage": "tr-TR",
+               "about": {"@type": "Service", "name": c["baslik"], "provider": BIZ, "areaServed": {"@type": "City", "name": "İzmir"}},
+               **({"mainEntity": {"@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "item": {"@type": "CreativeWork", "name": u["ad"], "image": SITE + u["gorsel"], "description": u["aciklama"]}}
+                   for i, u in enumerate(items)]}} if items else {})}]
+    page(c["slug"], c["seo_title"], c["seo_desc"],
+         f'''<div class="hero"><h1>{c["baslik"]}</h1><p class="lead">{c["giris"]}</p>
+<p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp'tan bilgi al</a><a class="btn btn-ghost" href="e-katalog.html">E-katalog</a></p></div>
+{tool}
+<div class="layout"><div class="prose"><h2>Örnek işler</h2>{grid}
+<h2>Neler yapıyoruz?</h2><ul>{bullets}</ul>
+<h2>Süreç</h2><ol class="steps"><li><strong>Keşif.</strong> Mekânınızı ölçer, ihtiyaçlarınızı dinleriz.</li><li><strong>Projelendirme.</strong> Malzeme, renk ve yerleşimi netleştiririz; isteğe bağlı 3B görsel hazırlarız.</li><li><strong>Üretim.</strong> Atölyemizde ölçünüze göre üretiriz.</li><li><strong>Montaj.</strong> Ustalarımız kurar, kullanıma hazır teslim eder.</li></ol>
+{cta("", "Projenizi birlikte planlayalım", "Ölçülerinizi ve beğendiğiniz örnekleri WhatsApp'tan gönderin; keşif randevusu için sizinle iletişime geçelim.")}</div>
+<aside class="side"><div class="card"><h2>Diğer kategoriler</h2><ul>{others}</ul></div>
+<div class="card"><h2>Showroom</h2><p>Seyhan Mah. 643. Sok. No:18, Buca / İzmir</p><a href="https://maps.google.com/?q=MAYT+Kap%C4%B1+Dekorasyon+%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi al →</a></div></aside></div>''',
+         schema, [("index.html", "Ana sayfa"), ("kategoriler.html", "Ürünler"), ("", c["ad"])], "kategoriler.html", extra_head=CAT_CSS)
+
 # ---------------- SITEMAP ----------------
-urls = ["", "koleksiyon.html", "ic-kapi-imalati.html", "kapini-tasarla.html", "blog/", "sss.html"]
+urls = ["", "koleksiyon.html", "ic-kapi-imalati.html", "kapini-tasarla.html", "mutfak-tasarla.html", "kategoriler.html", "e-katalog.html", "blog/", "sss.html"]
+urls += [c["slug"] for c in CATS if not c.get("hazir")]
 urls += [f"blog/{post['slug']}.html" for post in POSTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{SITE}{url}</loc><lastmod>{DATE}</lastmod></url>\n" for url in urls) + "</urlset>\n"
+    f"  <url><loc>{SITE}{url}</loc><lastmod>{DATE_NEW}</lastmod></url>\n" for url in urls) + "</urlset>\n"
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
 print("ok", len(POSTS), "posts")
