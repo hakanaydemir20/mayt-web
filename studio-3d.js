@@ -556,23 +556,6 @@ function init() {
     if (kind === "atlas") for (const [a, b] of [[106, 36], [232, 162], [358, 288]]) paths.push({ pts: [[20, a], [180, b]] });
     if (kind === "panel") for (const [t, b] of [[35, 188], [213, 365]]) paths.push({ pts: [[25, t], [175, t], [175, b], [25, b]], closed: true });
     if (kind === "line") for (const x of [35, 61, 87, 113, 139, 165]) paths.push({ pts: [[x, 31], [x, 370]] });
-    // Yeni MAYT desenleri (2026-12)
-    if (kind === "frame") paths.push({ pts: [[30, 40], [170, 40], [170, 360], [30, 360]], closed: true });
-    if (kind === "hline") for (const y of [80, 130, 180, 230, 280, 330]) paths.push({ pts: [[22, y], [178, y]] });
-    if (kind === "arch") {
-      const pts = [[40, 370], [40, 150]];
-      for (let i = 1; i < 24; i++) { const t = Math.PI - i / 24 * Math.PI; pts.push([100 + 60 * Math.cos(t), 150 - 60 * Math.sin(t)]); }
-      pts.push([160, 150], [160, 370]);
-      paths.push({ pts, closed: true });
-    }
-    if (kind === "grid") {
-      for (const x of [70, 130]) paths.push({ pts: [[x, 30], [x, 370]] });
-      for (const y of [100, 170, 240, 310]) paths.push({ pts: [[20, y], [180, y]] });
-    }
-    if (kind === "diamond") {
-      paths.push({ pts: [[100, 40], [170, 200], [100, 360], [30, 200]], closed: true });
-      paths.push({ pts: [[100, 105], [142, 200], [100, 295], [58, 200]], closed: true });
-    }
     if (kind === "custom") {
       // Çizim aracı: mm cinsinden çoklu çizgiler (kapı 900 × 2100, üstten ölçülü)
       let polys = [];
@@ -682,9 +665,22 @@ function init() {
     disposeChildren(hardware);
     spindles.length = 0;
     handleKind = kind;
-    const hx = leafLocal.x + leafW - .07, hy = 1.05 - gapB;
+    const hy = 1.05 - gapB;
+    if (doorKind === "sliding") {
+      // Cep sürgü: kanadın görünen ucuna yakın, iki yüzde gömme kulp (seçilen kulp modeli diğer tiplerde kullanılır)
+      const fx = leafLocal.x + .05;
+      handleAnchor.position.set(fx, hy, leafLocal.z + D / 2);
+      const cupDark = new THREE.MeshStandardMaterial({ color: "#1d1d1d", roughness: .6 });
+      for (const s of [1, -1]) {
+        const z = leafLocal.z + s * (D / 2 + .0006);
+        rbox(hardware, handleMat, fx, hy, z, .036, .17, .0016, .0008, 1);
+        rbox(hardware, cupDark, fx, hy, z + s * .0004, .026, .15, .0016, .0008, 1);
+      }
+      return;
+    }
+    const hx = leafLocal.x + leafW - .07;
     handleAnchor.position.set(hx, hy, leafLocal.z + D / 2);
-    for (const s of (doorKind === "sliding" ? [1] : [1, -1])) { // sürgüde arka yüz duvara bakar
+    for (const s of [1, -1]) {
       // Arka yüz döndürülmez, aynalanır: kol iki yüzde de menteşe tarafını gösterir.
       const face = new THREE.Group();
       face.position.set(hx, 0, leafLocal.z + s * D / 2);
@@ -884,12 +880,13 @@ function init() {
 
   /* ---------- Kapı tipi: tek kanat / camlı / sürgülü / çift kanat ---------- */
   // Kanat geometrisi: w genişlik, isteğe bağlı cam boşluğu, desen dokusu u0..u1 aralığından okunur.
-  const GLASS = { side: .15, bottom: .98, top: .2 }; // cam boşluğu kenar payları (m)
+  const GLASS = { bottom: .98, top: .2 }; // cam boşluğu alt/üst payı (m); yan pay kanat genişliğine göre
+  const glassSide = w => w > .6 ? .15 : .1;
   function doorLeafGeo(w, hole, u0 = 0, u1 = 1) {
     const sh = new THREE.Shape();
     sh.moveTo(R, R); sh.lineTo(w - R, R); sh.lineTo(w - R, H - R); sh.lineTo(R, H - R); sh.closePath();
     if (hole) {
-      const x0 = GLASS.side, x1 = w - GLASS.side, y0 = GLASS.bottom, y1 = H - GLASS.top;
+      const x0 = glassSide(w), x1 = w - glassSide(w), y0 = GLASS.bottom, y1 = H - GLASS.top;
       const hp = new THREE.Path();
       hp.moveTo(x0, y0); hp.lineTo(x0, y1); hp.lineTo(x1, y1); hp.lineTo(x1, y0); hp.closePath();
       sh.holes.push(hp);
@@ -902,66 +899,64 @@ function init() {
   }
   const geoCache = {};
   const geoFor = (key, make) => geoCache[key] || (geoCache[key] = make());
-  // Buzlu cam + çıtalar (iki yüzde)
+  // Buzlu cam + çıtalar (iki yüzde); x0: kanadın yerel sol kenarı, w: kanat genişliği
   const glassMat = new THREE.MeshPhysicalMaterial({ color: "#eef3f2", roughness: .42, transmission: .92, thickness: .006, ior: 1.5, metalness: 0, transparent: true, opacity: .96 });
-  const glassGroup = new THREE.Group();
-  pivot.add(glassGroup);
-  {
-    const gw = W - 2 * GLASS.side, gh = H - GLASS.top - GLASS.bottom;
-    const cx = leafLocal.x + W / 2, cy = GLASS.bottom + gh / 2;
-    mesh(new THREE.BoxGeometry(gw + .01, gh + .01, .006), glassMat, glassGroup, cx, cy, leafLocal.z, false);
+  function makeGlass(parent, x0, w) {
+    const grp = new THREE.Group();
+    parent.add(grp);
+    const gw = w - 2 * glassSide(w), gh = H - GLASS.top - GLASS.bottom;
+    const cx = x0 + w / 2, cy = GLASS.bottom + gh / 2;
+    mesh(new THREE.BoxGeometry(gw + .01, gh + .01, .006), glassMat, grp, cx, cy, leafLocal.z, false);
     const bead = .016;
     for (const s of [1, -1]) {
       const z = leafLocal.z + s * (D / 2 - .004);
-      rbox(glassGroup, leafFace, cx, cy + gh / 2 - bead / 2, z, gw, bead, .012, .002, 1);
-      rbox(glassGroup, leafFace, cx, cy - gh / 2 + bead / 2, z, gw, bead, .012, .002, 1);
-      rbox(glassGroup, leafFace, cx - gw / 2 + bead / 2, cy, z, bead, gh, .012, .002, 1);
-      rbox(glassGroup, leafFace, cx + gw / 2 - bead / 2, cy, z, bead, gh, .012, .002, 1);
+      rbox(grp, leafFace, cx, cy + gh / 2 - bead / 2, z, gw, bead, .012, .002, 1);
+      rbox(grp, leafFace, cx, cy - gh / 2 + bead / 2, z, gw, bead, .012, .002, 1);
+      rbox(grp, leafFace, cx - gw / 2 + bead / 2, cy, z, bead, gh, .012, .002, 1);
+      rbox(grp, leafFace, cx + gw / 2 - bead / 2, cy, z, bead, gh, .012, .002, 1);
     }
+    grp.visible = false;
+    return grp;
   }
+  const halfW = W / 2 - .0015;
+  const glassFull = makeGlass(pivot, leafLocal.x, W);
+  const glassHalf = makeGlass(pivot, leafLocal.x, halfW);
   // Çift kanat: ikinci kanat sağ kasaya menteşeli, ters yöne açılır
   const pivot2 = new THREE.Group();
   pivot2.position.set(-hingeX, gapB, hingeZ);
   scene.add(pivot2);
-  const halfW = W / 2 - .0015;
-  const leaf2 = mesh(doorLeafGeo(halfW, false, .5 + .0015 / W, 1), [leafFace, leafEdge], pivot2, -gapS - halfW, 0, leafLocal.z);
+  const leaf2X = -gapS - halfW;
+  const leaf2 = mesh(doorLeafGeo(halfW, false, .5 + .0015 / W, 1), [leafFace, leafEdge], pivot2, leaf2X, 0, leafLocal.z);
+  const glassHalf2 = makeGlass(pivot2, leaf2X, halfW);
   for (const y of [.25, 1.06, 1.86]) {
     mesh(cylinder(.0075, .052, 28), steel, pivot2, 0, y - gapB + .027, 0);
     mesh(cylinder(.0075, .052, 28), steel, pivot2, 0, y - gapB - .027, 0);
   }
   pivot2.visible = false;
-  // Sürgü rayı: duvarın önünde, açıklığın üstünde; kanat sağa kayar
-  const slideRail = new THREE.Group();
-  scene.add(slideRail);
-  const slideZ = WZ + .07;                       // sürgü kanadının merkez düzlemi
-  const railMat = new THREE.MeshStandardMaterial({ color: "#2a2826", roughness: .4, metalness: .8, envMap: scene.environment });
-  rbox(slideRail, railMat, (W - .06) / 2, CH + JT + .06, slideZ, 2 * W + .1, .05, .035, .004, 2);
-  for (const x of [.12, W - .12]) rbox(slideRail, railMat, -W / 2 + x, CH + .02, slideZ, .03, .08, .012, .003, 1); // askı plakaları kanatla kayar → pivot'a eklenir
-  const slideHangers = slideRail.children.splice(1);
-  for (const h of slideHangers) { h.position.x -= hingeX; h.position.y -= gapB; h.position.z = leafLocal.z; pivot.add(h); }
-  slideRail.visible = false;
-  glassGroup.visible = false;
-  for (const h of slideHangers) h.visible = false;
 
-  function applyDoorKind(kind) {
-    if (!["single", "glass", "sliding", "double"].includes(kind)) kind = "single";
-    if (kind === doorKind && leaf.geometry) return;
-    doorKind = kind;
+  // Kapı tipi: single | sliding (duvar içi / cep sürgü: kanat sağdaki duvarın içine kayar) | double; cam her tipte açılıp kapanır
+  let doorGlass = false;
+  function applyDoorKind(kind, glassOn) {
+    if (!["single", "sliding", "double"].includes(kind)) kind = "single";
+    glassOn = Boolean(glassOn);
+    if (kind === doorKind && glassOn === doorGlass && leaf.userData.kindSet) return;
+    leaf.userData.kindSet = true;
+    doorKind = kind; doorGlass = glassOn;
     const double = kind === "double", sliding = kind === "sliding";
     leafW = double ? halfW : W;
-    leaf.geometry = double ? geoFor("half", () => doorLeafGeo(halfW, false, 0, .5 - .0015 / W))
-      : kind === "glass" ? geoFor("glass", () => doorLeafGeo(W, true)) : leafGeo;
-    glassGroup.visible = kind === "glass";
+    leaf.geometry = double
+      ? geoFor("half" + glassOn, () => doorLeafGeo(halfW, glassOn, 0, .5 - .0015 / W))
+      : glassOn ? geoFor("glass", () => doorLeafGeo(W, true)) : leafGeo;
+    leaf2.geometry = geoFor("half2" + glassOn, () => doorLeafGeo(halfW, glassOn, .5 + .0015 / W, 1));
+    glassFull.visible = glassOn && !double;
+    glassHalf.visible = glassHalf2.visible = glassOn && double;
     pivot2.visible = double;
-    slideRail.visible = sliding;
-    for (const h of slideHangers) h.visible = sliding;
     for (const h of hingeParts) h.visible = !sliding;
     for (const l of latchParts) l.visible = !sliding && !double;
-    // sürgü kanadı duvarın önünde durur; diğerleri kasada
-    pivot.position.z = sliding ? slideZ - leafLocal.z : hingeZ;
-    pivot.position.x = hingeX;
+    // cep sürgüde kanat duvar kalınlığının ortasına alınır (duvarın içine kayarken görünmez)
+    pivot.position.set(hingeX, gapB, sliding ? -leafLocal.z : hingeZ);
     pivot.rotation.y = 0;
-    lastHandle = ""; // kulp yeniden kurulsun (konum/yüz değişti)
+    lastHandle = ""; // kulp yeniden kurulsun (konum/tip değişti)
   }
 
   /* ---------- Oda tipi: salon / yatak odası / banyo (arka oda) ---------- */
@@ -1061,19 +1056,19 @@ function init() {
     const frameColor = vars.getPropertyValue("--frame").trim() || shade;
     jamb.color.set(frameColor);
     skirting.color.set(vars.getPropertyValue("--skirting").trim() || "#ebe4d8");
-    applyDoorKind(stage.dataset.doorType || "single");
+    applyDoorKind(stage.dataset.doorType || "single", stage.dataset.glass === "1");
     applyRoom(stage.dataset.roomType || "salon");
     if (lastHandle !== stage.dataset.handle) { lastHandle = stage.dataset.handle; buildHardware(lastHandle); }
     applyHandleFinish();
     if (lastFinish !== stage.dataset.finish) {
       lastFinish = stage.dataset.finish;
-      const wood = lastFinish === "walnut";
+      const wood = lastFinish === "walnut", matte = lastFinish === "matte";
       leafEdge.map = wood ? grain : null;
       leafFace.map = faceMap;
       composeFace(wood);
       for (const m of [leafFace, leafEdge]) {
-        m.roughness = wood ? .58 : .34;
-        m.clearcoat = wood ? .25 : .6;
+        m.roughness = wood ? .58 : matte ? .7 : .34;
+        m.clearcoat = wood ? .25 : matte ? .04 : .6;
         m.clearcoatRoughness = wood ? .45 : .18;
         m.needsUpdate = true;
       }
@@ -1145,7 +1140,7 @@ function init() {
       const { GLTFExporter } = await import("./vendor/three/GLTFExporter.js");
       pivot.rotation.y = 0; pivot2.rotation.y = 0; pivot.position.x = hingeX;
       scene.updateMatrixWorld(true);
-      const glb = await new GLTFExporter().parseAsync([frame, pivot, pivot2, slideRail], { binary: true, onlyVisible: true, maxTextureSize: 1024 });
+      const glb = await new GLTFExporter().parseAsync([frame, pivot, pivot2], { binary: true, onlyVisible: true, maxTextureSize: 1024 });
       done(new Blob([glb], { type: "model/gltf-binary" }));
     } catch (err) {
       console.error(err);
@@ -1222,9 +1217,9 @@ function init() {
     latchBolt.position.x = latchX - .0062 * Math.max(door.lever / PRESS, door.bump);
     moving += Math.abs(goal.swing - cam.swing) + Math.abs(door.leverGoal - door.lever) + door.bump + Math.abs(prevSwing - cam.swing) + Math.abs(swingVel);
     if (door.want && !door.unlatched) moving += 1;
-    if (doorKind === "sliding") { // sürgü: kanat raya asılı, sağa kayar
+    if (doorKind === "sliding") { // cep sürgü: kanat sağdaki duvarın içine kayar, ucu görünür kalır
       pivot.rotation.y = 0;
-      pivot.position.x = hingeX + (cam.swing / OPEN) * (W - .06);
+      pivot.position.x = hingeX + (cam.swing / OPEN) * (W - .07);
     } else { pivot.rotation.y = cam.swing; pivot.position.x = hingeX; }
     pivot2.rotation.y = -cam.swing;
     if (Math.abs(nightGoal - night) > 1e-3) {

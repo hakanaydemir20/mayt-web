@@ -1,6 +1,6 @@
 # MAYT WEB
 
-MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapını Tasarla ve Mutfak Tasarla 3B araçları, ürün kategorileri, e-katalog, blog ve SSS.
+MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapını Tasarla 3B aracı, ürün kategorileri, e-katalog, blog ve SSS.
 
 ## 🔗 Siteyi görüntüle
 
@@ -8,7 +8,6 @@ MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapın�
 
 - [Ana sayfa](https://hakanaydemir20.github.io/mayt-web/)
 - [Kapını Tasarla (2B/3B stüdyo, AR)](https://hakanaydemir20.github.io/mayt-web/kapini-tasarla.html)
-- [Mutfak Tasarla (ölçü rehberi + 3B mutfak)](https://hakanaydemir20.github.io/mayt-web/mutfak-tasarla.html)
 - [Ürünler (kategoriler)](https://hakanaydemir20.github.io/mayt-web/kategoriler.html)
 - [E-katalog](https://hakanaydemir20.github.io/mayt-web/e-katalog.html) · [PDF](https://hakanaydemir20.github.io/mayt-web/MAYT-katalog.pdf)
 - [İç kapı imalatı](https://hakanaydemir20.github.io/mayt-web/ic-kapi-imalati.html)
@@ -20,12 +19,10 @@ MAYT Kapı (İzmir, Buca, 1997'den beri) web sitesi: iç kapı imalatı, Kapın�
 | Yol | İçerik |
 |---|---|
 | `index.html`, `koleksiyon.html` | Ana sayfa ve koleksiyon |
-| `kapini-tasarla.html`, `studio-3d.js`, `sketch-editor.js`, `studio-catalog-*.js` | Kapı tasarım stüdyosu (Three.js r180, yerel `vendor/three`); kapı tipi, oda tipi, AR (`vendor/model-viewer`, `vendor/three/GLTFExporter.js`) |
-| `fiyatlar.js` | Fiyat tahmini tablosu (boşken fiyat kutusu gizli) |
-| `mutfak-tasarla.html`, `mutfak-3d.js` | Mutfak ölçü rehberi ve 3B mutfak oluşturucu |
+| `kapini-tasarla.html`, `studio-3d.js`, `sketch-editor.js`, `studio-catalog-*.js` | Kapı tasarım stüdyosu (Three.js r180, yerel `vendor/three`); kapı tipi (tek / cep sürgü / çift) + cam, oda tipi, AR (`vendor/model-viewer`, `vendor/three/GLTFExporter.js`) |
 | `kategoriler.html`, `mutfak-dolabi.html`, `banyo-dolabi.html`, `dolap-gardirop.html`, `masa.html`, `dekorasyon.html` | Ürün kategorileri (veri: `tools/urunler.json`) |
 | `e-katalog.html`, `MAYT-katalog.pdf`, `tools/build_katalog.py` | Dijital katalog ve PDF: `python tools/build_katalog.py .` (Pillow + reportlab) |
-| `i18n-araclar.js` | Tasarım araçları için İngilizce (TR/EN anahtarı) |
+| `i18n-araclar.js` | Kapını Tasarla için İngilizce (TR/EN anahtarı) |
 | `analitik.js` | Olay ölçümü; varsayılan kapalı, GoatCounter veya GA4 ile açılır |
 | `icerik/`, `videolar/` | Flow/Nano Banana prompt rehberi ve üretilecek videolar |
 | `blog/`, `ic-kapi-imalati.html`, `sss.html`, `icerik.css` | SEO içerik sayfaları |

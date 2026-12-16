@@ -15,7 +15,7 @@ BIZ = {"@type": "HomeAndConstructionBusiness", "@id": SITE + "#business", "name"
                    "addressRegion": "İzmir", "postalCode": "35380", "addressCountry": "TR"}}
 
 NAV = [("./", "Ana sayfa"), ("kategoriler.html", "Ürünler"), ("koleksiyon.html", "Kapılar"),
-       ("kapini-tasarla.html", "Kapını Tasarla"), ("mutfak-tasarla.html", "Mutfak Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("./#iletisim", "İletişim")]
+       ("kapini-tasarla.html", "Kapını Tasarla"), ("blog/", "Blog"), ("sss.html", "SSS"), ("./#iletisim", "İletişim")]
 
 def page(path, title, desc, body, schema, crumbs, active, og_type="website", extra_head=""):
     depth = path.count("/")
@@ -61,7 +61,7 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="{pre}kapini-tasarla.html" style="color:#ffb27a">door</a> and <a href="{pre}mutfak-tasarla.html" style="color:#ffb27a">kitchen</a> design tools in English.</div>
+<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="{pre}kapini-tasarla.html" style="color:#ffb27a">door design tool</a> in English.</div>
 <script>try{{if(localStorage.getItem("mayt_lang")==="en")document.getElementById("en-note").hidden=false}}catch(e){{}}</script>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{pre or './'}" aria-label="MAYT Kapı ana sayfa">MAYT</a>
@@ -77,7 +77,7 @@ def page(path, title, desc, body, schema, crumbs, active, og_type="website", ext
 <div class="foot-grid">
 <div><h2>MAYT Kapı</h2><address>Seyhan Mah. 643. Sok. No:18<br>35380 Buca / İzmir<br><a href="tel:+905352418906">+90 535 241 89 06</a></address></div>
 <div><h2>Ürünler</h2><ul><li><a href="{pre}koleksiyon.html">İç kapı modelleri</a></li><li><a href="{pre}ic-kapi-imalati.html">Özel ölçü iç kapı imalatı</a></li><li><a href="{pre}mutfak-dolabi.html">Mutfak</a></li><li><a href="{pre}banyo-dolabi.html">Banyo</a></li><li><a href="{pre}dolap-gardirop.html">Dolap ve gardırop</a></li><li><a href="{pre}e-katalog.html">E-katalog</a></li></ul></div>
-<div><h2>Tasarla</h2><ul><li><a href="{pre}kapini-tasarla.html">Kapını 3B tasarla</a></li><li><a href="{pre}mutfak-tasarla.html">Mutfağını 3B tasarla</a></li></ul></div>
+<div><h2>Tasarla</h2><ul><li><a href="{pre}kapini-tasarla.html">Kapını 3B tasarla</a></li></ul></div>
 <div><h2>Rehberler</h2><ul><li><a href="{pre}blog/">Blog</a></li><li><a href="{pre}blog/oda-kapisi-olculeri.html">Oda kapısı ölçüleri</a></li><li><a href="{pre}blog/ahsap-kapi-mi-lake-kapi-mi.html">Ahşap mı, lake mi?</a></li><li><a href="{pre}sss.html">Sık sorulan sorular</a></li></ul></div>
 <div><h2>İletişim</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/mayt_tr" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://maps.google.com/?q=MAYT+Kap%C4%B1+Dekorasyon+%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi</a></li></ul></div>
 </div>
@@ -320,7 +320,7 @@ post("mutfak-olcusu-nasil-alinir", "Mutfak Ölçüsü Nasıl Alınır? Mutfak Do
 <tr><td>Üst dolap derinliği</td><td>yaklaşık 30–35 cm</td></tr>
 <tr><td>Modül genişlikleri</td><td>30, 40, 45, 60, 80, 90 cm gibi</td></tr>
 </tbody></table>
-<p>Ölçülerinizi aldıktan sonra <a href="../mutfak-tasarla.html">Mutfak Tasarla</a> aracımıza girerek düz, L, U veya adalı mutfağınızı 3B olarak görebilir, seçimlerinizle birlikte teklif isteyebilirsiniz.</p>''',
+<p>Ölçülerinizi ve tesisat noktalarının fotoğraflarını WhatsApp\'tan gönderebilirsiniz. Mutfağınızı ölçülerinize göre çizip 3B görselle birlikte sunuyoruz; kesin ölçüleri keşifte ustamız alır.</p>''',
  ["oda-kapisi-olculeri", "ozel-olcu-kapi-imalati", "kapi-bakimi-ve-temizligi"], DATE_NEW)
 
 post("surgulu-kapi-mi-acilir-kapi-mi", "Sürgülü Kapı mı, Açılır Kapı mı? İç Kapı Tipleri | MAYT",
@@ -520,7 +520,7 @@ for c in CATS:
          schema, [("index.html", "Ana sayfa"), ("kategoriler.html", "Ürünler"), ("", c["ad"])], "kategoriler.html", extra_head=CAT_CSS)
 
 # ---------------- SITEMAP ----------------
-urls = ["", "koleksiyon.html", "ic-kapi-imalati.html", "kapini-tasarla.html", "mutfak-tasarla.html", "kategoriler.html", "e-katalog.html", "blog/", "sss.html"]
+urls = ["", "koleksiyon.html", "ic-kapi-imalati.html", "kapini-tasarla.html", "kategoriler.html", "e-katalog.html", "blog/", "sss.html"]
 urls += [c["slug"] for c in CATS if not c.get("hazir")]
 urls += [f"blog/{post['slug']}.html" for post in POSTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

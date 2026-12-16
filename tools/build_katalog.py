@@ -124,7 +124,7 @@ for n, pg in enumerate(pages, 1):
         y = wrap(pdf, "Seyhan Mah. 643. Sok. No:18, 35380 Buca / İzmir", 50, H * .6 - 34, W - 100, size=13, lead=20, color=INK)
         y = wrap(pdf, "WhatsApp ve telefon: +90 535 241 89 06", 50, y - 4, W - 100, size=13, lead=20, color=INK)
         y = wrap(pdf, "Instagram: @mayt_tr · Web: mayt.com.tr", 50, y - 4, W - 100, size=13, lead=20, color=INK)
-        wrap(pdf, "Kapını ve mutfağını sitemizde 3B tasarlayabilir, tasarımını tek tıkla teklif talebine dönüştürebilirsin.", 50, y - 20, W - 100)
+        wrap(pdf, "Kapını sitemizde 3B tasarlayabilir, tasarımını tek tıkla WhatsApp'tan teklif talebine dönüştürebilirsin.", 50, y - 20, W - 100)
     if t not in ("kapak", "arka"):
         pdf.setFont("DV", 9); pdf.setFillColorRGB(*MUTED); pdf.drawCentredString(W / 2, 24, f"MAYT · Ürün Kataloğu 2026 · {n}")
     pdf.showPage()

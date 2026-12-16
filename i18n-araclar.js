@@ -1,5 +1,5 @@
 /*
-  Kapını Tasarla ve Mutfak Tasarla için İngilizce dil desteği.
+  Kapını Tasarla için İngilizce dil desteği.
   Dil, ana sayfadaki seçimle aynı yerde saklanır (localStorage "mayt_lang").
   Türkçe metinler sayfada kalır; EN seçilince metin düğümleri ve etiketler bu sözlükle çevrilir,
   sonradan eklenen metinler de (adımlar, durum mesajları) MutationObserver ile çevrilir.
@@ -9,11 +9,10 @@
   const D = {
     // ortak
     "Ana sayfa": "Home", "Ürünler": "Products", "Koleksiyon": "Collection", "E-katalog": "E-catalogue", "Blog": "Blog", "SSS": "FAQ", "Site": "Site",
-    "Kapını Tasarla": "Design Your Door", "Mutfak Tasarla": "Design Your Kitchen", "İç Kapı İmalatı": "Interior Doors",
+    "Kapını Tasarla": "Design Your Door", "İç Kapı İmalatı": "Interior Doors",
     "Görselle birlikte gönder": "Send with image", "Tasarım linkini kopyala": "Copy design link", "Görüntüyü indir": "Download image",
     "Kapat": "Close", "×": "×", "Geri": "Back", "İleri": "Next", "Otomatik": "Auto", "Tümü": "All", "Özel": "Custom",
     "Link kopyalandı. Açan kişi aynı kapıyı görür.": "Link copied. Anyone who opens it sees the same door.",
-    "Link kopyalandı. Açan kişi aynı mutfağı görür.": "Link copied. Anyone who opens it sees the same kitchen.",
     "Kopyalanamadı. Adres çubuğundaki linki paylaşabilirsin.": "Couldn't copy. You can share the link in the address bar.",
     "Adres çubuğundaki linki kopyalayabilirsin.": "You can copy the link from the address bar.",
     "Tasarım görüntüsü hazırlanıyor…": "Preparing the design image…",
@@ -21,7 +20,6 @@
     "Görüntü alınamadı.": "Couldn't capture the image.",
     "Paylaşım menüsünden WhatsApp'ı seçtiysen teklifin bize ulaştı.": "If you picked WhatsApp in the share menu, your request has reached us.",
     "Görsel indirildi (mayt-kapi-tasarimi.png). Açılan WhatsApp sohbetine ekleyip gönder.": "Image downloaded (mayt-kapi-tasarimi.png). Attach it in the WhatsApp chat that opens and send.",
-    "Görsel indirildi (mayt-mutfak-tasarimi.png). Açılan WhatsApp sohbetine ekleyip gönder.": "Image downloaded (mayt-mutfak-tasarimi.png). Attach it in the WhatsApp chat that opens and send.",
     "Yaklaşık fiyat": "Approximate price", "Kesin fiyat keşif ve ölçüden sonra verilir.": "The final price is given after the site visit and measurement.",
     // Kapını Tasarla
     "Kapı önizlemesi": "Door preview", "Önden görünüm": "Front view", "Üç boyutlu görünüm": "3D view", "Görünüm": "View", "2B": "2D", "3B": "3D",
@@ -37,6 +35,14 @@
     "Kapıya tıkla: aç/kapat · Tekerlek: yakınlaştır · Orta tuş + sürükle: döndür · Shift + orta tuş: yatır · Ctrl + orta tuş / sağ tuş: kaydır · Çift tık: sıfırla": "Click the door: open/close · Wheel: zoom · Middle button + drag: orbit · Shift + middle: tilt · Ctrl + middle / right button: pan · Double-click: reset",
     "Dokunmatik: tek parmak döndür · iki parmak yakınlaştır/kaydır": "Touch: one finger orbits · two fingers zoom/pan",
     "Referans kanat · 900 × 2100 × 42 mm": "Reference leaf · 900 × 2100 × 42 mm",
+    "Kapı modeli": "Door model", "Modeller": "Models", "Kendi çizimin": "Your drawing", "Beyaz · RAL 9016": "White · RAL 9016", "Mat beyaz": "Matte white",
+    "Başka renk (RAL kodu)": "Other colour (RAL code)", "Sürgülü (duvar içi)": "Sliding (pocket)",
+    "Kanat duvarın içine kayar (cep sürgü). Sürgüde gömme kulp kullanılır; seçtiğin kulp diğer tiplerde geçerli.": "The leaf slides into the wall (pocket door). Sliding doors use a flush pull; the handle you pick applies to the other types.",
+    "Önizlemede buzlu cam gösterilir. Yarım cam, boydan cam, küçük WC camı, menfez gibi seçenekleri görüşmede birlikte belirleriz.": "The preview shows frosted glass. We'll agree on options such as half glass, full-height glass, a small WC window or a vent when we talk.",
+    "Adet ve süpürgelik": "Quantity and skirting", "Kaç kapı?": "How many doors?",
+    "Ölçüleri keşifte ustamız alır; kapıların ölçüsü farklıysa görüşmede not ederiz.": "Our craftsman measures on site; if your doors differ in size we note it when we talk.",
+    "Kapınızla uyumlu süpürgelik ister misiniz?": "Would you like skirting to match your door?", "Evet": "Yes", "Hayır": "No",
+    "Kapı gerçek boyutunda (900 × 2100 mm referans) yerleşir. ": "The door is placed at real size (900 × 2100 mm reference). ",
     "Tasarım seçimleri": "Design options", "Kapı tipi": "Door type", "Tek kanat": "Single leaf", "Camlı": "Glazed", "Sürgülü": "Sliding", "Çift kanat": "Double leaf",
     "Camlı (buzlu cam)": "Glazed (frosted glass)", "Sürgülü (duvar önü ray)": "Sliding (wall-mounted track)",
     "Buzlu cam; cam türü ve ölçüsü üretimde netleşir.": "Frosted glass; the glass type and size are finalised in production.",
@@ -84,49 +90,7 @@
     "Otomatik yakalama (uç, orta, merkez, yatay/dikey)": "Auto snap (end, mid, centre, horizontal/vertical)", "Ekrana sığdır (F)": "Fit to screen (F)",
     "Kapı çizim alanı, 900 × 2100 mm": "Door drawing area, 900 × 2100 mm", "Ölçü (mm) ↵": "Size (mm) ↵", "Ölçü gir, mm": "Enter size, mm",
     "Kapı 900 × 2100 mm · kesik çizgi 50 mm güvenli kenar payı · çizim 45° V-oluk merkez hattıdır. Tekerlek: yakınlaştır · Orta tuş: kaydır · Sağ tık: komutu bitir.": "Door 900 × 2100 mm · dashed line is the 50 mm safe margin · drawing is the 45° V-groove centre line. Wheel: zoom · Middle button: pan · Right-click: finish command.",
-    "Vazgeç": "Cancel", "Çizimi oluştur": "Apply drawing",
-    // Mutfak Tasarla
-    "Mutfak ölçüsü nasıl alınır?": "How to measure your kitchen", "Adımlar": "Steps", "Ölçülerini gir →": "Enter your measurements →",
-    "Önce ölçülerini nasıl alacağını adım adım gör, sonra ölçülerini gir: düz, L, U veya adalı mutfağın 3B olarak oluşsun. Kapak rengini, tezgâhı, kulpu ve tezgâh arasını seç; tasarımını tek tıkla teklif talebine dönüştür.": "First see step by step how to take your measurements, then enter them: your straight, L, U or island kitchen is built in 3D. Choose door colour, worktop, handles and splashback, and turn your design into a quote request in one click.",
-    "Duvar uzunlukları": "Wall lengths", "Tavan yüksekliği": "Ceiling height", "Pencere ve kapı": "Window and door", "Su ve gider": "Water and drain",
-    "Ocak, doğalgaz ve prizler": "Hob, gas and sockets", "Kolon ve girintiler": "Columns and recesses",
-    "Dolap gelecek her duvarı köşeden köşeye ölç. Ölçüyü tezgâh hizasında, yerden yaklaşık 90 cm yükseklikte al.": "Measure every wall that will get cabinets from corner to corner, at worktop height (about 90 cm from the floor).",
-    "Duvar A: arka duvar": "Wall A: back wall", "Duvar B ve C: yan duvarlar (L ve U mutfakta)": "Walls B and C: side walls (L and U kitchens)",
-    "Sıva bitmeden ölçüyorsan seramik ve sıva payı için her duvardan 2–3 cm düş.": "If plastering isn't finished, deduct 2–3 cm per wall for plaster and tiles.",
-    "Yerden tavana yüksekliği birkaç noktadan ölç, en kısa değeri yaz. Üst dolapların ve boy dolapların yüksekliği buna göre belirlenir.": "Measure floor-to-ceiling height at several points and note the lowest. Wall and tall cabinet heights depend on it.",
-    "Asma tavan ya da kartonpiyer varsa onun altına kadar ölç.": "If there is a suspended ceiling or cornice, measure to its underside.",
-    "Pencerenin köşeye uzaklığını, genişliğini ve denizlik yüksekliğini ölç. Mutfak kapısının yerini ve açılış yönünü not et.": "Measure the window's distance from the corner, its width and sill height. Note the kitchen door position and swing direction.",
-    "Pencere kanadı içeri açılıyorsa tezgâh üstündeki batarya ve dolap kanatlarıyla çakışmamalı.": "If the window opens inwards it must clear the tap and cabinet doors.",
-    "Soğuk, sıcak su ve gider çıkışlarının köşeye uzaklığını ve yerden yüksekliğini ölç. Evye ve bulaşık makinesi bu noktaya göre yerleşir.": "Measure the cold/hot water and drain outlets' distance from the corner and height from the floor. The sink and dishwasher are placed accordingly.",
-    "Çıkışların fotoğrafını metreyle birlikte çek, WhatsApp'tan gönder.": "Photograph the outlets with a tape measure and send it on WhatsApp.",
-    "Doğalgaz vanasının, aspiratör (baca) çıkışının ve prizlerin konumunu ve yerden yüksekliğini ölç.": "Measure the position and height of the gas valve, extractor outlet and sockets.",
-    "Gaz vanası ve ocak arası mesafe": "Distance between gas valve and hob", "Tezgâh üstü ve buzdolabı prizleri": "Worktop and fridge sockets",
-    "Doğalgaz tesisatında değişiklik gerekiyorsa yetkili firmaya yaptırılmalıdır.": "Any change to the gas installation must be done by an authorised company.",
-    "Duvardaki kolon, kiriş, boru kutusu ve girintilerin enini, derinliğini ve köşeye uzaklığını ölç.": "Measure the width, depth and corner distance of columns, beams, pipe boxes and recesses.",
-    "Kolonlar dolap modüllerini değiştirir; küçük bir çıkıntı bile not edilmeli.": "Columns change the cabinet modules; note even small projections.",
-    "Üstten görünüş (plan)": "Top view (plan)", "Önden görünüş (duvar)": "Front view (wall)", "Önden görünüş: pencere": "Front view: window", "Önden görünüş: tesisat": "Front view: plumbing",
-    "Önden görünüş: ocak, doğalgaz, priz": "Front view: hob, gas, sockets", "Üstten görünüş: kolon ve girinti": "Top view: column and recess",
-    "Gider": "Drain", "Soğuk · Sıcak": "Cold · Hot", "Gaz vanası": "Gas valve", "Prizler (tezgâh üstü)": "Sockets (above worktop)", "Aspiratör çıkışı": "Extractor outlet",
-    "3B mutfak önizlemesi": "3D kitchen preview", "Sürükle: döndür · Tekerlek / iki parmak: yakınlaştır": "Drag: rotate · Wheel / two fingers: zoom", "Köşeden": "Corner", "Üstten": "Top",
-    "3B mutfak yükleniyor…": "Loading 3D kitchen…", "Gece ışığı": "Night lighting",
-    "Ölçüler ve seçimler": "Measurements and options", "Mutfak şekli": "Kitchen layout", "L": "L", "U": "U", "Adalı": "Island",
-    "Ölçüler (cm)": "Measurements (cm)", "Duvar A": "Wall A", "Duvar B": "Wall B", "Duvar C": "Wall C", "Tavan": "Ceiling", "Ada uzunluğu": "Island length",
-    "Duvar A arka duvardır; B solda, C sağda. Ölçüleri köşeden köşeye, tezgâh hizasında al.": "Wall A is the back wall; B is on the left, C on the right. Measure corner to corner at worktop height.",
-    "Pencere ve beyaz eşya": "Window and appliances", "Duvar A'da pencere var": "There's a window on wall A", "Köşeye uzaklık (cm)": "Distance from corner (cm)", "Pencere genişliği (cm)": "Window width (cm)",
-    "Boy dolap içinde buzdolabı": "Fridge in a tall unit", "Ankastre bulaşık makinesi": "Built-in dishwasher",
-    "Evye pencerenin önüne, bulaşık makinesi evyenin yanına, ocak ve fırın en uygun boşluğa yerleşir; aradaki boşluklar 30–60 cm modüllerle dolar.": "The sink goes under the window, the dishwasher next to it, the hob and oven in the best free space; gaps fill with 30–60 cm modules.",
-    "Hazır renk temaları": "Colour themes", "Renk teması": "Colour theme", "Beyaz & meşe": "White & oak", "Antrasit & mermer": "Anthracite & marble", "Adaçayı & pirinç": "Sage & brass",
-    "Lacivert & beyaz": "Navy & white", "Ceviz & granit": "Walnut & granite",
-    "Tezgâh": "Worktop", "Beyaz mermer": "White marble", "Calacatta": "Calacatta", "Siyah granit": "Black granite", "Masif meşe": "Solid oak", "Beton gri": "Concrete grey",
-    "Kapak rengi": "Door colour", "Kaşmir": "Cashmere", "Zeytin": "Olive", "Lacivert": "Navy", "Ceviz tonu": "Walnut tone",
-    "Üst dolaplar farklı renk olsun": "Different colour for wall cabinets", "Üst dolap rengi": "Wall cabinet colour", "Alt dolaplarla aynı": "Same as base cabinets",
-    "Kapak modeli": "Door style", "Düz kapak": "Slab", "Çerçeveli": "Shaker", "Çizgili": "Fluted",
-    "Kulp": "Handles", "Gola": "Gola", "Siyah çubuk": "Black bar", "İnox çubuk": "Steel bar", "Pirinç çubuk": "Brass bar", "Bas-aç": "Push-open",
-    "Tezgâh arası": "Splashback", "Beyaz metro": "White metro", "Yeşil zellige": "Green zellige", "Tezgâhla aynı": "Same as worktop", "Boyalı cam": "Painted glass",
-    "Önizlemedir; renkler ekrana göre değişir. Malzeme numunelerini showroom'da görebilir, ölçüyü keşifte netleştirebilirsin.": "This is a preview; colours vary by screen. See material samples in the showroom and confirm measurements during the site visit.",
-    "WhatsApp’tan mutfak teklifi iste": "Request a kitchen quote on WhatsApp",
-    "3B görünüm yüklenemedi. Seçimlerini yapıp teklif isteyebilirsin.": "The 3D view couldn't load. You can still make your choices and request a quote.",
-    "Bu tarayıcıda 3B görünüm açılamıyor. Seçimlerini yapıp teklif isteyebilirsin.": "3D isn't available in this browser. You can still make your choices and request a quote."
+    "Vazgeç": "Cancel", "Çizimi oluştur": "Apply drawing"
   };
   const RULES = [
     [/^(.+) · Koleksiyon$/, m => m[1] + " · Collection"],
@@ -176,7 +140,7 @@
     });
     if (lang !== "en") return;
     document.documentElement.lang = "en";
-    const titles = { "Kapını Tasarla: 3B İç Kapı Tasarım Aracı | MAYT": "Design Your Door: 3D Interior Door Configurator | MAYT", "Mutfak Tasarla: 3B Mutfak Planlama ve Ölçü Rehberi | MAYT": "Design Your Kitchen: 3D Kitchen Planner and Measuring Guide | MAYT" };
+    const titles = { "Kapını Tasarla: 3B İç Kapı Tasarım Aracı | MAYT": "Design Your Door: 3D Interior Door Configurator | MAYT" };
     if (titles[document.title]) document.title = titles[document.title];
     // bağlama özel çeviri: data-en taşıyan öğenin son metni
     document.querySelectorAll("[data-en]").forEach(e => { const t = [...e.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.trim()); if (t) t.nodeValue = e.dataset.en; });

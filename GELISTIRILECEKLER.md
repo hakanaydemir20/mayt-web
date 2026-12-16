@@ -11,6 +11,24 @@ Canlı site: https://hakanaydemir20.github.io/mayt-web/
 Yerel çalıştırma: proje klasöründe `python -m http.server 8095` → http://127.0.0.1:8095/
 Büyük dosyalar (`index.html`, `koleksiyon.html`) baştan sona okunmaz; `grep` ile ilgili kısım bulunur.
 
+## REVİZE — 17.12.2026 (Burcu'nun manuel incelemesi, website_analiz.docx)
+_Uygulayan: burcu-bot (Claude)._
+- [x] Ölçü alanları kaldırıldı (ölçüyü usta alır); yalnızca **adet** kaldı. Fiyat kutusu ve `fiyatlar.js` kaldırıldı (sitede fiyat olmayacak).
+- [x] WhatsApp mesajı sadeleşti: model, renk, kapı tipi + camlı/camsız, kulp, adet, süpürgelik isteği. Kasa, ölçü ve link yok.
+- [x] "Görselle birlikte gönder" ve "Tasarım linkini kopyala" kaldırıldı (seçim yine adres çubuğunda tutuluyor; e-katalogdan model açmak için).
+- [x] Kapı tipi: tek kanat / sürgülü / çift kanat. **Cam artık ayrı bir seçenek** ("Camlı" kutusu), her tipte çalışıyor. Cam çeşitleri (yarım, boydan, WC camı, menfez, asansör cam) sitede tek tek sunulmuyor; notta görüşmede belirleneceği yazıyor.
+- [x] Sürgülü kapı **duvar içi (cep)**: kanat sağdaki duvarın içine kayar, ray görünmez, iki yüzde gömme kulp. Sürgüden başka tipe geçince seçilen kulp geri geliyor (kulp artık zorla değiştirilmiyor).
+- [x] **Hazır desenlerin tümü kaldırıldı** (Düz, Atlas, İki panelli, Dikey çizgili + 5 yeni). Sadece koleksiyon modelleriyle çalışılıyor; ilk model varsayılan. "Kendi desenini oluştur" duruyor.
+- [x] "Desen ailesi" filtresi kaldırıldı, "Model ara" kaldı.
+- [x] Standart renkler: Beyaz (RAL 9016), Kırık beyaz (RAL 9010), Mat beyaz, Antrasit (RAL 7016). RAL kodu girişi "Başka renk" altında duruyor.
+- [x] Kasa modeli, kasa rengi ve süpürgelik rengi seçimleri kaldırıldı. Yerine "Kapınızla uyumlu süpürgelik ister misiniz?" sorusu: ayarlarda Evet/Hayır + ilk etkileşimden ~7 sn sonra yandan kayan kart (oturum başına bir kez). Cevap mesaja yazılıyor; "Evet" 3B'de süpürgeliği kapı renginde gösteriyor.
+- [x] **Mutfak Tasarla kaldırıldı** (sayfa, `mutfak-3d.js`, menü ve footer linkleri, kategori sayfasındaki araç kutusu). Mutfak ölçüsü yazısının sonu WhatsApp'a yönlendiriyor.
+- [ ] Kulp renkleri kulp modelleriyle birlikte güncellenecek (🙋 model listesi).
+- [ ] Koleksiyon modeli → 3B desen aktarımı eksik (🙋 hangi modellerde neyin yanlış olduğu).
+- [ ] E-katalog: şimdilik mevcut sürüm duruyor; 🙋 Burcu'nun tasarladığı katalog (PDF) gelince sayfa ona göre kurulacak.
+- [ ] Blog yazıları doğruluk kontrolü (🙋 Burcu).
+- [ ] Ana sayfa giriş animasyonu geliştirilecek (🙋 ne yönde: hız, sahneler, görseller).
+
 ## 1. MÜŞTERİ KAZANDIRACAK İŞLER (öncelikli)
 - [x] **Tasarımdan teklife:** Kapını Tasarla'da seçilen model/renk/desen/kol/ölçü tek tıkla WhatsApp veya form ile teklif talebine dönüşsün; tasarımın görüntüsü (mevcut `mayt:snapshot`) eklensin.
   - _burcu-bot (Claude), 16.12.2026:_ "Ölçü ve adet" alanları eklendi (2B ölçü etiketleri de güncelleniyor). WhatsApp mesajına ölçü, adet ve tasarım linki giriyor. "Görselle birlikte gönder": telefonda paylaşım menüsüyle görsel + mesaj; bilgisayarda görsel iner, WhatsApp sohbeti açılır. Görüntü `mayt:compare` ile alınıyor, 3B modül yüklü değilse otomatik yükleniyor. Form yerine WhatsApp kullanıldı.
@@ -65,7 +83,7 @@ Etiketler: 🤖 AI yapar · 🙋 Manuel/fiziksel (sahip yapar) · 🤝 Birlikte
 - [ ] 🤝 **Kapı animasyonları (Google Flow + Nano Banana):** AI prompt ve sahne senaryolarını hazırlar; üretim Google Flow stüdyosunda manuel yapılır; çıkan videoları AI siteye yerleştirir.
   - _burcu-bot (Claude), 16.12.2026:_ 5 sahnelik prompt rehberi: `icerik/kapi-animasyon-promptlari.md`; videolar için `videolar/` klasörü açıldı. **Bekleyen:** 🙋 Flow'da üretim; videolar gelince siteye yerleştirilecek.
 
-## 6. MUTFAK TASARLA (3D MUTFAK OLUŞTURUCU)
+## 6. MUTFAK TASARLA (3D MUTFAK OLUŞTURUCU) — 17.12.2026'da kaldırıldı (mutfaklar 3ds Max ile çiziliyor)
 Kapını Tasarla'ya benzer; ölç → gir → mutfak oluşsun.
 
 - [x] 🤖 **Ölçü alma animasyonu:** Mutfak yaptırmak isteyenlere hangi ölçüleri alacağını adım adım gösteren animasyon (duvar uzunlukları, tavan yüksekliği, pencere/kapı yeri ve ölçüsü, su/gider, ocak/doğalgaz ve priz konumları, kolon/girinti). Sonunda "Ölçülerini gir" butonu oluşturucuya götürür.

@@ -49,12 +49,12 @@
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="kapini-tasarla.html" style="color:#ffb27a">door</a> and <a href="mutfak-tasarla.html" style="color:#ffb27a">kitchen</a> design tools in English.</div>
+<div id="en-note" hidden style="background:#262321;color:#fbfaf4;padding:8px 16px;font-size:.9rem;text-align:center">This page is available in Turkish only. Use your browser's translate option, or try our <a href="kapini-tasarla.html" style="color:#ffb27a">door design tool</a> in English.</div>
 <script>try{if(localStorage.getItem("mayt_lang")==="en")document.getElementById("en-note").hidden=false}catch(e){}</script>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="./" aria-label="MAYT Kapı ana sayfa">MAYT</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
-<nav class="menu" id="menu" aria-label="Ana menü"><a href="./">Ana sayfa</a><a href="kategoriler.html">Ürünler</a><a href="koleksiyon.html">Kapılar</a><a href="kapini-tasarla.html">Kapını Tasarla</a><a href="mutfak-tasarla.html">Mutfak Tasarla</a><a href="blog/">Blog</a><a href="sss.html">SSS</a><a href="./#iletisim">İletişim</a></nav>
+<nav class="menu" id="menu" aria-label="Ana menü"><a href="./">Ana sayfa</a><a href="kategoriler.html">Ürünler</a><a href="koleksiyon.html">Kapılar</a><a href="kapini-tasarla.html">Kapını Tasarla</a><a href="blog/">Blog</a><a href="sss.html">SSS</a><a href="./#iletisim">İletişim</a></nav>
 <a class="btn" href="https://wa.me/905352418906" target="_blank" rel="noopener">WhatsApp'tan teklif al</a>
 </div></header>
 <main id="icerik" class="wrap">
@@ -86,7 +86,7 @@ function pageHTML(i){
   if (p.tur === "kapak") return `<div class="pg cover"><img src="gorseller/mutfak-2.webp" alt=""><div class="c-in"><div class="logo">MAYT</div><p>Kapı · Mutfak · Dekorasyon</p><p class="yr">ÜRÜN KATALOĞU 2026</p></div></div>`;
   if (p.tur === "icindekiler") return `<div class="pg"><h2>İçindekiler</h2><ul class="toc-l">${DATA.icindekiler.map(e => `<li><button type="button" data-go="${e.sayfa - 1}">${esc(e.baslik)}</button><span>${e.sayfa}</span></li>`).join("")}</ul><p class="desc">Renkler ekranda yaklaşık görünür; numuneleri Buca showroom'umuzda görebilirsiniz.</p>${num}</div>`;
   if (p.tur === "not") return `<div class="pg"><h2>Notlar</h2><div class="lines"></div>${num}</div>`;
-  if (p.tur === "arka") return `<div class="pg cover"><div class="c-in" style="margin-top:30%"><div class="logo">MAYT</div><p>Seyhan Mah. 643. Sok. No:18<br>35380 Buca / İzmir</p><p>+90 535 241 89 06 · @mayt_tr</p><p style="margin-top:1em"><a href="kapini-tasarla.html" style="color:#ffb27a">Kapını 3B tasarla →</a><br><a href="mutfak-tasarla.html" style="color:#ffb27a">Mutfağını 3B tasarla →</a></p></div></div>`;
+  if (p.tur === "arka") return `<div class="pg cover"><div class="c-in" style="margin-top:30%"><div class="logo">MAYT</div><p>Seyhan Mah. 643. Sok. No:18<br>35380 Buca / İzmir</p><p>+90 535 241 89 06 · @mayt_tr</p><p style="margin-top:1em"><a href="kapini-tasarla.html" style="color:#ffb27a">Kapını 3B tasarla →</a></p></div></div>`;
   const door = p.tur === "kapilar";
   const items = p.ogeler.map(it => door
     ? `<a class="it" href="kapini-tasarla.html?p=${esc(it.id)}" title="${esc(it.ad)} modelini 3B stüdyoda dene"><img src="${esc(it.gorsel)}" alt="${esc(it.ad)} iç kapı" loading="lazy"><span><b>${esc(it.ad)}</b><small>${esc(it.renk)}</small></span></a>`
